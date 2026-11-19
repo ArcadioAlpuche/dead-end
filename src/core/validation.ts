@@ -4,6 +4,14 @@ import { KANE_FACT_IDS } from './npcContact.ts';
 import { canStand } from './spatial.ts';
 
 export function validateWorld(world: WorldDefinition): void {
+    if (!world.setting || !Number.isInteger(world.setting.year) || world.setting.year < 1800
+        || world.setting.season !== 'autumn' || !Array.isArray(world.setting.historicalContext)
+        || (world.setting.exactDate !== null && (typeof world.setting.exactDate !== 'string' || !world.setting.exactDate.trim()))
+        || (world.setting.city !== null && (typeof world.setting.city !== 'string' || !world.setting.city.trim()))
+        || (world.setting.region !== null && (typeof world.setting.region !== 'string' || !world.setting.region.trim()))
+        || world.setting.historicalContext.some(item => typeof item !== 'string' || !item.trim())) {
+        throw new Error('Invalid world setting');
+    }
     for (const [id, definition] of Object.entries(world.cases)) {
         if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || id === 'constructor' || id === 'prototype'
             || definition.id !== id || !definition.title.trim() || !definition.client.trim()
@@ -50,6 +58,9 @@ export function validateWorld(world: WorldDefinition): void {
         if (!conversation.npcId || npcIds.has(conversation.npcId)) throw new Error('Missing or duplicate NPC ID');
         npcIds.add(conversation.npcId);
         if (!conversation.name.trim() || !conversation.unknownLabel?.trim()
+            || !Array.isArray(conversation.understoodLanguages) || !conversation.understoodLanguages.includes('en')
+            || new Set(conversation.understoodLanguages).size !== conversation.understoodLanguages.length
+            || conversation.understoodLanguages.some(language => typeof language !== 'string' || !/^[a-z]{2}(?:-[A-Z]{2})?$/.test(language))
             || !Number.isInteger(conversation.patience) || conversation.patience < 1) throw new Error(`Invalid NPC profile: ${conversation.npcId}`);
         if (conversation.priorKaneKnowledge && (!Array.isArray(conversation.priorKaneKnowledge)
             || new Set(conversation.priorKaneKnowledge).size !== conversation.priorKaneKnowledge.length

@@ -8,7 +8,7 @@ const daniel = { id: 'daniel-mercer', kind: 'person', identity: 'named' } as con
 // not an omniscient verdict. Proposed Chapter 1 secrets are deliberately absent.
 export const npcConversations: Readonly<Record<string, ConversationDefinition>> = {
     reception: {
-        npcId: 'receptionist', name: 'Arthur Finch', unknownLabel: 'Hotel Clerk', personality: 'An anxious, mild-mannered desk clerk.', patience: 3,
+        npcId: 'receptionist', name: 'Arthur Finch', unknownLabel: 'Hotel Clerk', understoodLanguages: ['en'], personality: 'A guarded hotel clerk who suspects questionable activity but avoids involvement.', patience: 3,
         greeting: 'Welcome to the Bellweather. The clock runs slow. The bill does not.',
         returningGreeting: 'Welcome back to the Bellweather.',
         disclosureReply: 'The clerk nods and returns his attention to you.',
@@ -82,7 +82,7 @@ export const npcConversations: Readonly<Record<string, ConversationDefinition>> 
         },
     },
     porter: {
-        npcId: 'thomas-bell', name: 'Thomas Bell', unknownLabel: 'Hotel Porter', personality: 'A guarded, experienced porter.', patience: 2,
+        npcId: 'thomas-bell', name: 'Thomas Bell', unknownLabel: 'Hotel Porter', understoodLanguages: ['en'], personality: 'A guarded, experienced porter.', patience: 2,
         greeting: 'I carry bags, not rumors.', returningGreeting: 'Back again? Ask about the hotel, if you must.',
         disclosureReply: 'The porter nods once.',
         rememberedAccusationGreeting: 'You made your accusation. Keep it to something I can answer.',
@@ -112,7 +112,7 @@ export const npcConversations: Readonly<Record<string, ConversationDefinition>> 
         },
     },
     client: {
-        npcId: 'evelyn-mercer', name: 'Evelyn Mercer', unknownLabel: 'Prospective Client', personality: 'Controlled, persuasive and professionally courteous.', patience: 4,
+        npcId: 'evelyn-mercer', name: 'Evelyn Mercer', unknownLabel: 'Prospective Client', understoodLanguages: ['en'], personality: 'Controlled, persuasive and professionally courteous.', patience: 4,
         priorKaneKnowledge: ['name', 'occupation'],
         greeting: 'Mr. Kane. I hope you will consider my request.',
         returningGreeting: 'Mr. Kane. Have you considered my request?',

@@ -137,7 +137,7 @@ export class GameSession {
         const definition = this.world.conversations[conversation.id];
         // This boundary precedes transcript, memory, authored testimony and responder dispatch.
         const route = routeConversationInput(text, definition.npcId, [], this.conversationContext?.topicId ?? null,
-            definition, this.conversationContext);
+            definition, this.conversationContext, this.world.setting);
         if (route.kind === 'clarify') {
             this.publish({ conversation: { ...conversation, error: route.message } });
             return false;

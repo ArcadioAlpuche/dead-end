@@ -13,7 +13,7 @@ The planning documents retain the future chapter proposal. `architecture.md` rec
 
 ## Concept and tone
 
-Dead End is a chapter-based, single-player detective RPG set in a fictional American city in the late 1940s. The detective has a fixed identity, appearance, history, and personality: a flawed, somewhat sarcastic private investigator with an established life in the city. His name, specific biography, city name, exact year, and mature-content boundaries remain open. Do not replace the approved character with a player-created avatar.
+Dead End is a chapter-based, single-player detective RPG set in a fictional American city in **autumn 1947**, amid postwar America and the early Cold War. The exact opening date, city name and region remain unresolved. The detective has a fixed identity, appearance, history, and personality: a flawed, somewhat sarcastic private investigator with an established life in the city. His specific biography and mature-content boundaries remain open. Do not replace the approved character with a player-created avatar.
 
 The player determines his investigations, actions, relationships, and decisions. His voice can shape delivery, but must preserve what the player actually means. A cautious question must not become an accusation; a refusal must not become consent; sarcasm must not silently disclose confidential information. Show consequential interpretations for explicit confirmation.
 
@@ -138,5 +138,5 @@ No provider is selected. A hosted implementation would keep credentials on a ser
 2. Approve what qualifies as deliberate protection for B and how the player confirms disclosures without spoiler warnings.
 3. Approve withdrawal recovery for the prototype; resolve reopening versus mandatory late-game gates before release.
 4. Confirm the commercial chapter-access outline; do not encode a five-chapter count or fixed unlock threshold yet.
-5. Set the detective's fixed identity, city, exact year, and thematic boundaries before final dialogue and art.
+5. Resolve the city, exact opening date, remaining biography details, and thematic boundaries before final dialogue and art. Autumn 1947 and Kane's identity are established.
 6. Approve eventual AI budgets and fallback policy only after the authored case works end to end.

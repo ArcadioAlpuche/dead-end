@@ -1,7 +1,8 @@
 import type { ActionRequest } from './actions.ts';
 import type { ConversationContext, ConversationReferent, ConversationTopic } from './conversation.ts';
-import type { ConversationDefinition, KaneFactId } from './model.ts';
+import type { ConversationDefinition, KaneFactId, WorldSetting } from './model.ts';
 import { classifyMessage } from './conversation.ts';
+import { conversationLimitMessage } from './conversationLimits.ts';
 
 export interface DisclosureRoute {
     readonly phrase: string;
@@ -163,7 +164,10 @@ function routeContextualQuestion(text: string, context: ConversationContext): Co
 }
 
 export function routeConversationInput(text: string, recipientId: string, disclosures: readonly DisclosureRoute[] = [],
-    activeTopic: string | null = null, profile?: ConversationDefinition, context?: ConversationContext | null): ConversationRoute {
+    activeTopic: string | null = null, profile?: ConversationDefinition, context?: ConversationContext | null,
+    setting?: WorldSetting): ConversationRoute {
+    const limit = conversationLimitMessage(text, profile?.npcId === recipientId ? profile : undefined, setting);
+    if (limit) return { kind: 'clarify', message: limit };
     const normalized = normalize(text);
     // Trusted authored routes identify information, never extract arbitrary world mutations.
     const matches = disclosures.filter(route => normalize(route.phrase) === normalized);

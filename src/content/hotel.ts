@@ -2,9 +2,11 @@ import type { WorldDefinition } from '../core/model.ts';
 import { cases } from './cases.ts';
 import { npcConversations } from './npcs.ts';
 import { bellweatherEntrance, townBuildings } from './townLayout.ts';
+import { worldSetting } from './worldSetting.ts';
 
 // Prototype story details are deliberately observations and attributed claims, not a case solution.
 export const hotel: WorldDefinition = {
+    setting: worldSetting,
     cases,
     locations: {
         town: {

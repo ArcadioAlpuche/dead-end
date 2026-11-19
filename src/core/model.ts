@@ -30,6 +30,7 @@ export interface ConversationDefinition {
     readonly npcId: string;
     readonly name: string;
     readonly unknownLabel: string;
+    readonly understoodLanguages: readonly string[];
     readonly greeting: string;
     readonly returningGreeting?: string;
     readonly disclosureReply?: string;
@@ -118,10 +119,19 @@ export interface LocationDefinition {
     readonly interactions: readonly Interaction[];
 }
 export interface WorldDefinition {
+    readonly setting: WorldSetting;
     readonly cases: Readonly<Record<string, CaseDefinition>>;
     readonly locations: Readonly<Record<LocationId, LocationDefinition>>;
     readonly records: Readonly<Record<string, RecordDefinition>>;
     readonly conversations: Readonly<Record<string, ConversationDefinition>>;
+}
+export interface WorldSetting {
+    readonly year: number;
+    readonly season: 'autumn';
+    readonly exactDate: string | null;
+    readonly city: string | null;
+    readonly region: string | null;
+    readonly historicalContext: readonly string[];
 }
 export interface SavedGame {
     readonly version: 6;
