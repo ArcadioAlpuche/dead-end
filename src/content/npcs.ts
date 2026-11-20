@@ -21,6 +21,14 @@ export const npcConversations: Readonly<Record<string, ConversationDefinition>> 
         rapport: 'The clerk adjusts his cuffs. “The desk keeps me busy. I prefer the quiet hours.”',
         smallTalk: '“The weather? It makes the front door stick. Coffee helps.”',
         irrelevant: '“I cannot help you with that. Ask me about the hotel.”',
+        fallbacks: {
+            pleasantry: ['“Good day. Is there something you need?”', '“Thank you. What can I help you with?”'],
+            observation: ['“Thank you. We try to keep things in order.”', '“That is kind of you to say.”'],
+            personal: ['“Busy enough, thank you.”', '“I have work to see to, but go ahead.”'],
+            'general-question': ['“I am afraid I cannot help with that.”', '“That is beyond what I can tell you.”'],
+            'investigation-question': ['“Ask me something specific about the hotel. I do not discuss guests casually.”',
+                '“Please be precise. I would rather not speculate about the guests.”'],
+        },
         topics: {
             introduction: { id: 'introduction', stance: 'claim', establishesIdentity: true,
                 line: { speaker: 'Arthur Finch', text: 'Arthur Finch. I keep the front desk.' },
@@ -91,6 +99,13 @@ export const npcConversations: Readonly<Record<string, ConversationDefinition>> 
         accusationReply: 'You can accuse me all day. It will not make me confess to your guess.',
         rapport: '“I have worked hotels long enough to know when to mind my business.”',
         smallTalk: '“Weather changes. Bags do not carry themselves.”', irrelevant: '“That has nothing to do with my work.”',
+        fallbacks: {
+            pleasantry: ['“Afternoon.”', '“Yes?”'],
+            observation: ['“Hm. Thank you.”', '“I will take that as a compliment.”'],
+            personal: ['“Busy.”', '“I manage.”'],
+            'general-question': ['“Not my department.”', '“I cannot help you there.”'],
+            'investigation-question': ['“Ask the desk for hotel details.”', '“I carry bags. Ask a sharper question.”'],
+        },
         topics: {
             introduction: { id: 'introduction', stance: 'claim', establishesIdentity: true,
                 line: { speaker: 'Thomas Bell', text: 'Thomas Bell. I carry bags here.' },
@@ -123,6 +138,13 @@ export const npcConversations: Readonly<Record<string, ConversationDefinition>> 
         accusationReply: 'That is a serious claim. I cannot answer an allegation without particulars.',
         rapport: '“I keep my private life private, Mr. Kane. I hope you understand.”',
         smallTalk: '“The weather has been rather unkind to this city.”', irrelevant: '“I cannot see how that helps us.”',
+        fallbacks: {
+            pleasantry: ['“Good day, Mr. Kane.”', '“Thank you, Mr. Kane.”'],
+            observation: ['“You are kind to say so.”', '“Thank you.”'],
+            personal: ['“I would rather keep our talk to the matter at hand.”', '“There is little I wish to add about myself.”'],
+            'general-question': ['“I do not have an answer for that.”', '“I cannot help with that question.”'],
+            'investigation-question': ['“Please be specific about what you need to know.”', '“I cannot speak for the hotel staff.”'],
+        },
         topics: {
             introduction: { id: 'introduction', stance: 'claim', establishesIdentity: true,
                 line: { speaker: 'Evelyn Mercer', text: 'Evelyn Mercer.' },

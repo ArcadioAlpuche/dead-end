@@ -47,7 +47,7 @@ Potentially consequential disclosures and decisions must pass the existing pre-d
 
 Authored dialogue and deterministic safeguards remain useful for canonical information, safe fallback, and reliable case progression. The long-term design may use an optional, replaceable AI provider to improve natural-language understanding and expression within each NPC's permitted context. A live AI connection must never be necessary to complete the game or obtain essential case information. The offline/authored path must retain free-form input and provide understandable clarification when it cannot interpret a message.
 
-The current implementation accepts typed text through a bounded authored grammar, Phase 2A profile-driven question templates, Phase 2B transient context for a small set of follow-ups, and Phase 2C period/language limits. It blocks unrecognized or potentially consequential messages before NPC dispatch. Subject aliases and a few spelling corrections improve offline recognition without claiming broad natural-language comprehension. That limitation is an implementation status, not a revision of the free-form design goal.
+The current implementation accepts typed text through a bounded authored grammar, Phase 2A profile-driven question templates, Phase 2B transient context for a small set of follow-ups, Phase 2C period/language limits, and Phase 2D bounded authored fallbacks. It blocks remaining unrecognized or potentially consequential messages before NPC dispatch. Subject aliases and a few spelling corrections improve offline recognition without claiming broad natural-language comprehension. That limitation is an implementation status, not a revision of the free-form design goal.
 
 ### Phase 2B contextual references
 
@@ -61,13 +61,19 @@ The approved setting is autumn 1947 in postwar America during the early Cold War
 
 Authored topic stances already distinguish Arthur's direct sighting from Evelyn's claim and Thomas Bell's evasion. A statement in dialogue remains attributed testimony, not a verified case fact. Arthur is a guarded hotel employee who suspects questionable activity but avoids involvement; this does not make him a conspirator. He has not identified the midnight visitor as Daniel. A possible hurried appearance is not yet part of his established testimony; this phase does not add it to dialogue or evidence.
 
+### Phase 2D bounded natural fallbacks
+
+After period/language limits, protected actions, explicit Kane disclosures, accusations, contextual follow-ups, and authored topics have been considered, a small set of complete, low-stakes utterances can receive NPC-authored replies. Categories cover pleasantries, harmless observations, personal questions, general questions, and nonspecific hotel inquiries. Replies vary between two authored lines per NPC; they do not add testimony, evidence, identity, disclosures, or case state. Meaningful exchanges can clear existing irritation. Fallbacks leave the current referential conversation context intact and are not saved as a transcript.
+
+This is intentionally bounded recognition, not a general interpretation engine. Mixed clauses, unsupported names or locations, uncertain disclosures, accusations beyond the existing exact form, and questions that could imply unestablished case facts remain private clarifications. For example, “Can I ask about the guests?” receives Arthur's cautious request for a specific question, but “Did you see anyone leave?” remains unsupported because his sighting does not establish a departure. Phase 2C period and language limits still run before these fallbacks. Future broader handling of harmless unsupported wording must retain the same authority boundary.
+
+The first browser refinement also accepts a whole-utterance hotel compliment such as “Nice hotel you've got here” and a harmless personal question such as “What's your favorite food?”, including ordinary contraction and final-punctuation variants. “You're hiding something” remains a private request to clarify intent: the existing explicit accusation route creates durable memory, and this criticism must not do so implicitly. Speculation about what might happen in 1950 is not treated as a known future event, but remains unsupported; a question about what *did* happen in 1950 still reaches the Phase 2C historical limit.
+
 ### Phase 2A intent-recognition regression case
 
 At the Bellweather front desk, the player asked Arthur: “What do you know about Daniel Mercer?” Before Phase 2A, the boundary returned its generic “Not sent” Room 407/last-night clarification. The Phase 2A recognizer now routes it to Arthur's limited authored response: he cannot identify the person he saw as Daniel. It does not route to Evelyn's assignment claim, grant Arthur testimony, reveal unsupported case facts, or treat the question as a disclosure. This exact wording remains in the automated regression table.
 
-### Future conversation work (not implemented in Phase 2C)
-
-**Phase 2D — Natural fallback behavior.** Unrecognized input still produces a private “Not sent” clarification, which can break immersion. A later pass should distinguish harmless unsupported questions from ambiguous or potentially consequential statements. Harmless questions should receive appropriate in-character responses when they can be dispatched safely; uncertain disclosures and actions must continue through the pre-dispatch safety boundary.
+### Future conversation work
 
 **Phase 3 — Character-aware responses.** Accepted introductions and Kane disclosures can currently receive a generic acknowledgment, such as “The clerk nods and returns his attention to you.” Future responses should follow each NPC's authored personality, knowledge, circumstances, and relationship with Kane. Randomized generic acknowledgments would not satisfy this requirement. Response text must still have no authority to create facts or state changes.
 

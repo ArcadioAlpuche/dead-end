@@ -3,6 +3,8 @@ import type { DialogueLine, NpcMemoryEvent } from './model.ts';
 export const MAX_MESSAGE_LENGTH = 2000;
 export const MAX_HISTORY_LINES = 80;
 export type ConversationTopic = 'accusation' | 'account' | 'room' | 'register' | 'assignment' | 'introduction' | 'general' | 'rapport' | 'small-talk' | 'irrelevant' | 'follow-up';
+export const FALLBACK_CATEGORIES = ['pleasantry', 'observation', 'personal', 'general-question', 'investigation-question'] as const;
+export type FallbackCategory = typeof FALLBACK_CATEGORIES[number];
 
 // Ephemeral interpretation only. A mentioned name or questioned event is not
 // established world knowledge, NPC memory, or a saved conversation transcript.

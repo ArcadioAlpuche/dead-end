@@ -1,8 +1,9 @@
 import type { ActionRequest } from './actions.ts';
-import type { ConversationContext, ConversationReferent, ConversationTopic } from './conversation.ts';
+import type { ConversationContext, ConversationReferent, ConversationTopic, FallbackCategory } from './conversation.ts';
 import type { ConversationDefinition, KaneFactId, WorldSetting } from './model.ts';
 import { classifyMessage } from './conversation.ts';
 import { conversationLimitMessage } from './conversationLimits.ts';
+import { fallbackCategory } from './conversationFallback.ts';
 
 export interface DisclosureRoute {
     readonly phrase: string;
@@ -17,6 +18,7 @@ export type ConversationRoute =
         | 'checkout-when' | 'checkout-sure' }
     | { readonly kind: 'player-disclosure'; readonly facts: readonly KaneFactId[] }
     | { readonly kind: 'action'; readonly request: ActionRequest }
+    | { readonly kind: 'fallback'; readonly category: FallbackCategory }
     | { readonly kind: 'clarify'; readonly message: string };
 
 const normalize = (text: string) => text.trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.!?]$/, '');
@@ -198,6 +200,12 @@ export function routeConversationInput(text: string, recipientId: string, disclo
         const question = matchSubjectQuestion(casual, profile);
         if (question) return question.route;
     }
+    // A vague criticism is not the explicit accusation that creates durable memory.
+    if (/^(?:you're|you are) hiding something$/.test(casual)) {
+        return { kind: 'clarify', message: 'Not sent. Do you want to ask a specific question or make an explicit accusation?' };
+    }
+    const category = fallbackCategory(text);
+    if (category) return { kind: 'fallback', category };
     // Fail closed, including addresses, paraphrases, mixed messages and unsupported actions.
     // No claim of general natural-language understanding; no raw text reaches NPC context.
     return { kind: 'clarify', message: recipientId === 'receptionist'

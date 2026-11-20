@@ -2,6 +2,7 @@ import type { KaneFactId, LocationDefinition, NpcContactState, NpcIdentityKnowle
 import { parseCaseStates } from './cases.ts';
 import { KANE_FACT_IDS } from './npcContact.ts';
 import { canStand } from './spatial.ts';
+import { FALLBACK_CATEGORIES } from './conversation.ts';
 
 export function validateWorld(world: WorldDefinition): void {
     if (!world.setting || !Number.isInteger(world.setting.year) || world.setting.year < 1800
@@ -67,6 +68,11 @@ export function validateWorld(world: WorldDefinition): void {
             || conversation.priorKaneKnowledge.some(fact => !KANE_FACT_IDS.includes(fact)))) throw new Error(`Invalid prior knowledge: ${conversation.npcId}`);
         if (conversation.returningGreeting !== undefined && !conversation.returningGreeting.trim()
             || conversation.disclosureReply !== undefined && !conversation.disclosureReply.trim()) throw new Error(`Invalid NPC reply: ${conversation.npcId}`);
+        if (!conversation.fallbacks || FALLBACK_CATEGORIES.some(category => {
+            const lines = conversation.fallbacks[category];
+            return !Array.isArray(lines) || lines.length < 2 || new Set(lines).size !== lines.length
+                || lines.some(line => typeof line !== 'string' || !line.trim() || line.length > 4000);
+        })) throw new Error(`Invalid NPC fallback: ${conversation.npcId}`);
         const subjectAliases = new Set<string>();
         for (const [topicId, topic] of Object.entries(conversation.topics)) {
             if (topic.id !== topicId || !topic.line.text.trim() || !topic.followUp.trim()) throw new Error(`Invalid NPC topic: ${topicId}`);

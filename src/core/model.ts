@@ -1,5 +1,6 @@
 import type { PendingAction } from './actions.ts';
 import type { ConversationReferent } from './conversation.ts';
+import type { FallbackCategory } from './conversation.ts';
 
 export type LocationId = 'town' | 'lobby' | 'staircase' | 'hallway' | 'room407';
 export type Facing = -1 | 1;
@@ -46,6 +47,7 @@ export interface ConversationDefinition {
     readonly rapport: string;
     readonly smallTalk: string;
     readonly irrelevant: string;
+    readonly fallbacks: Readonly<Record<FallbackCategory, readonly string[]>>;
     readonly topics: Readonly<Record<string, NpcTopicDefinition>>;
 }
 export interface NpcTopicDefinition {

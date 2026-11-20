@@ -25,6 +25,7 @@ export class GameSession {
     private npcContacts: Readonly<Record<string, NpcContactState>>;
     private requestGeneration = 0;
     private conversationContext: ConversationContext | null = null;
+    private fallbackTurn = 0;
     private paused = false;
     private readonly actions: ActionConfirmation<CaseActionContext>;
     private readonly responder: ConversationResponder;
@@ -118,6 +119,7 @@ export class GameSession {
             const definition = this.world.conversations[target.conversationId];
             const name = npcDisplayName(definition, this.npcIdentities[definition.npcId]);
             this.conversationContext = null;
+            this.fallbackTurn = 0;
             const remembers = this.npcMemories.some(event => event.npcId === definition.npcId && event.kind === 'accused');
             const returning = this.npcContacts[definition.npcId] !== undefined;
             this.npcContacts = registerEncounter(this.npcContacts, definition.npcId, Date.now());
@@ -151,6 +153,23 @@ export class GameSession {
             this.conversationContext = null;
             const history = [...conversation.history, { speaker: 'Detective', text },
                 { speaker: conversation.name, text: definition.disclosureReply ?? 'They acknowledge the introduction.' }].slice(-MAX_HISTORY_LINES);
+            this.publish({ conversation: { ...conversation, history, error: '' } });
+            return true;
+        }
+        if (route.kind === 'fallback') {
+            const replies = definition.fallbacks[route.category];
+            if (!replies?.length) {
+                this.publish({ conversation: { ...conversation, error: 'Not sent. No response is available for that question.' } });
+                return false;
+            }
+            const response = replies[this.fallbackTurn % replies.length];
+            this.fallbackTurn++;
+            if (frictionCount(this.npcMemories, definition.npcId) > 0
+                && route.category !== 'general-question') {
+                this.npcMemories = setFriction(this.npcMemories, definition.npcId, this.player.locationId, 0, Date.now());
+            }
+            const history = [...conversation.history, { speaker: 'Detective', text },
+                { speaker: conversation.name, text: response }].slice(-MAX_HISTORY_LINES);
             this.publish({ conversation: { ...conversation, history, error: '' } });
             return true;
         }
@@ -233,6 +252,7 @@ export class GameSession {
     closeDialogue(): void {
         ++this.requestGeneration; // A late reply must not enter a later conversation or grant testimony.
         this.conversationContext = null;
+        this.fallbackTurn = 0;
         if (this.view.conversation) {
             this.actions.clear();
             this.publish({ conversation: null, pendingAction: null, actionError: '' });
