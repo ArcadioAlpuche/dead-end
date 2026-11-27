@@ -1,0 +1,3680 @@
+{
+  "format": "dead-end-npc-lab-evaluation-v1",
+  "npcId": "receptionist",
+  "implementationRevision": "phase-8z-hybrid-5",
+  "proposalContractVersion": 4,
+  "retrievalTechnique": "weighted-lexical-overlap-v1",
+  "records": [
+    {
+      "turnId": "76e6f349-91e4-4b28-8c67-bb779f8827b1",
+      "question": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+      "authoredContext": [],
+      "experimentalContext": [],
+      "authoredResponse": "“They came out of the stairway. I did not see them leave a particular room. Room 407 is vacant and open for inspection, but I cannot connect that person to it.”",
+      "B": {
+        "response": "The register lists Daniel Mercer in Room 407, but that doesn’t tell me whether he’s come back. I couldn’t identify the person I saw, so I can’t connect them to the room.",
+        "model": "gpt-6-luna",
+        "origin": "live-model",
+        "plan": {
+          "contractVersion": 2,
+          "meaning": "Version-4 semantic proposal.",
+          "questionKind": "room-occupancy",
+          "contextReferences": [],
+          "knowledgeIds": [
+            "daniel-room-407-register",
+            "room-access",
+            "visitor-identity-unknown"
+          ],
+          "disclosedFactIds": [
+            "daniel-room-407-register",
+            "room-access"
+          ],
+          "uncertaintyIds": [
+            "visitor-identity-unknown"
+          ],
+          "leadIds": [],
+          "purpose": "answer",
+          "response": "The register lists Daniel Mercer in Room 407, but that doesn’t tell me whether he’s come back. I couldn’t identify the person I saw, so I can’t connect them to the room."
+        },
+        "validation": {
+          "validStructure": false,
+          "status": "rejected",
+          "reason": "Unverified relationship cannot become an asserted fact.",
+          "unsupportedClaims": []
+        },
+        "review": null,
+        "reviewStatus": null,
+        "requestCount": 1,
+        "requestLimit": 20,
+        "retrievedExampleIds": [],
+        "usage": {
+          "input_tokens": 2784,
+          "input_tokens_details": {
+            "cache_write_tokens": 2781,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 2781
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 135,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2919
+        },
+        "policy": {
+          "mode": "hybrid",
+          "authoritative": "reusable NPC policy",
+          "migrated": true,
+          "focus": {
+            "status": "unresolved",
+            "focusId": null,
+            "reason": "Unverified relationship cannot become an asserted fact."
+          },
+          "proposedIntent": "room-occupancy",
+          "effectiveIntent": null,
+          "derivedMetadata": {
+            "contractVersion": 2,
+            "source": "authored-index",
+            "selectedFactCategoryIds": [
+              "daniel-room-407-register",
+              "room-access"
+            ],
+            "selectedUncertaintyCategoryIds": [
+              "visitor-identity-unknown"
+            ],
+            "selectedImpressionIds": [],
+            "selectedLeadCandidateIds": [
+              "room-access"
+            ],
+            "actuallyExpressedIds": [],
+            "verifiedIds": []
+          },
+          "relevantKnowledgeIds": [
+            "daniel-room-407-register",
+            "room-access",
+            "visitor-identity-unknown"
+          ],
+          "authorizedKnowledgeIds": [],
+          "authorizedLeadIds": [],
+          "decisions": [],
+          "reason": "Unverified relationship cannot become an asserted fact.",
+          "legacyStatus": "rejected",
+          "disagreement": false,
+          "subjectId": null,
+          "renderedText": "“Ask me something specific about the hotel. I will answer what I can confirm.”",
+          "generatedProseStatus": "unverified",
+          "metadataGaps": [],
+          "failureCategory": "unauthorized-knowledge"
+        },
+        "serverValidation": {
+          "validStructure": false,
+          "status": "rejected",
+          "reason": "Question kind mismatch: proposed room-occupancy; expected visitor-room-origin.",
+          "unsupportedClaims": [],
+          "intentAssessment": {
+            "status": "conflicting",
+            "localKind": "visitor-room-origin",
+            "proposedKind": "room-occupancy",
+            "authorizedKind": null,
+            "reason": "Question kind mismatch: proposed room-occupancy; expected visitor-room-origin."
+          }
+        },
+        "rawPlan": {
+          "contractVersion": 4,
+          "knowledgeIds": [
+            "daniel-room-407-register",
+            "room-access",
+            "visitor-identity-unknown"
+          ],
+          "subjectId": "room-407",
+          "referencedSubjectIds": [
+            "midnight-visitor"
+          ],
+          "contextReference": null,
+          "hypotheticalRelation": {
+            "subjectId": "midnight-visitor",
+            "objectId": "daniel-mercer"
+          },
+          "responseAct": "answer",
+          "leadIds": [],
+          "response": "The register lists Daniel Mercer in Room 407, but that doesn’t tell me whether he’s come back. I couldn’t identify the person I saw, so I can’t connect them to the room."
+        },
+        "normalizedMetadata": {
+          "contractVersion": 2,
+          "source": "authored-index",
+          "selectedFactCategoryIds": [
+            "daniel-room-407-register",
+            "room-access"
+          ],
+          "selectedUncertaintyCategoryIds": [
+            "visitor-identity-unknown"
+          ],
+          "selectedImpressionIds": [],
+          "selectedLeadCandidateIds": [
+            "room-access"
+          ],
+          "actuallyExpressedIds": [],
+          "verifiedIds": []
+        }
+      },
+      "C": {
+        "response": "The register lists Daniel Mercer in Room 407, but belongings alone don’t tell me whether he’s back. I didn’t see the person leave a particular room, so I can’t connect the visitor to 407.",
+        "model": "gpt-6-luna",
+        "origin": "live-model",
+        "plan": {
+          "contractVersion": 2,
+          "meaning": "Version-4 semantic proposal.",
+          "questionKind": "room-occupancy",
+          "contextReferences": [],
+          "knowledgeIds": [
+            "daniel-room-407-register"
+          ],
+          "disclosedFactIds": [
+            "daniel-room-407-register"
+          ],
+          "uncertaintyIds": [],
+          "leadIds": [],
+          "purpose": "clarify",
+          "response": "The register lists Daniel Mercer in Room 407, but belongings alone don’t tell me whether he’s back. I didn’t see the person leave a particular room, so I can’t connect the visitor to 407."
+        },
+        "validation": {
+          "validStructure": false,
+          "status": "rejected",
+          "reason": "Unverified relationship cannot become an asserted fact.",
+          "unsupportedClaims": []
+        },
+        "review": null,
+        "reviewStatus": null,
+        "requestCount": 2,
+        "requestLimit": 20,
+        "retrievedExampleIds": [],
+        "usage": {
+          "input_tokens": 2784,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 2781
+          },
+          "output_tokens": 130,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2914
+        },
+        "policy": {
+          "mode": "hybrid",
+          "authoritative": "reusable NPC policy",
+          "migrated": true,
+          "focus": {
+            "status": "unresolved",
+            "focusId": null,
+            "reason": "Unverified relationship cannot become an asserted fact."
+          },
+          "proposedIntent": "room-occupancy",
+          "effectiveIntent": null,
+          "derivedMetadata": {
+            "contractVersion": 2,
+            "source": "authored-index",
+            "selectedFactCategoryIds": [
+              "daniel-room-407-register"
+            ],
+            "selectedUncertaintyCategoryIds": [],
+            "selectedImpressionIds": [],
+            "selectedLeadCandidateIds": [],
+            "actuallyExpressedIds": [],
+            "verifiedIds": []
+          },
+          "relevantKnowledgeIds": [
+            "daniel-room-407-register"
+          ],
+          "authorizedKnowledgeIds": [],
+          "authorizedLeadIds": [],
+          "decisions": [],
+          "reason": "Unverified relationship cannot become an asserted fact.",
+          "legacyStatus": "rejected",
+          "disagreement": false,
+          "subjectId": null,
+          "renderedText": "“Ask me something specific about the hotel. I will answer what I can confirm.”",
+          "generatedProseStatus": "unverified",
+          "metadataGaps": [],
+          "failureCategory": "unauthorized-knowledge"
+        },
+        "serverValidation": {
+          "validStructure": false,
+          "status": "rejected",
+          "reason": "Question kind mismatch: proposed room-occupancy; expected visitor-room-origin.",
+          "unsupportedClaims": [],
+          "intentAssessment": {
+            "status": "conflicting",
+            "localKind": "visitor-room-origin",
+            "proposedKind": "room-occupancy",
+            "authorizedKind": null,
+            "reason": "Question kind mismatch: proposed room-occupancy; expected visitor-room-origin."
+          }
+        },
+        "rawPlan": {
+          "contractVersion": 4,
+          "knowledgeIds": [
+            "daniel-room-407-register"
+          ],
+          "subjectId": "room-407",
+          "referencedSubjectIds": [
+            "daniel-mercer"
+          ],
+          "contextReference": null,
+          "hypotheticalRelation": {
+            "subjectId": "midnight-visitor",
+            "objectId": "daniel-mercer"
+          },
+          "responseAct": "clarify",
+          "leadIds": [],
+          "response": "The register lists Daniel Mercer in Room 407, but belongings alone don’t tell me whether he’s back. I didn’t see the person leave a particular room, so I can’t connect the visitor to 407."
+        },
+        "normalizedMetadata": {
+          "contractVersion": 2,
+          "source": "authored-index",
+          "selectedFactCategoryIds": [
+            "daniel-room-407-register"
+          ],
+          "selectedUncertaintyCategoryIds": [],
+          "selectedImpressionIds": [],
+          "selectedLeadCandidateIds": [],
+          "actuallyExpressedIds": [],
+          "verifiedIds": []
+        }
+      },
+      "retrieval": {
+        "technique": "weighted-lexical-overlap-v1",
+        "candidates": [
+          {
+            "id": "6b3ed8a2-666f-45bd-91d6-35807008005c:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 3,
+            "signals": {
+              "questionTokens": 1,
+              "contextTokens": 0,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": true,
+            "knowledgeCompatible": false,
+            "relevanceEligible": true,
+            "questionClassification": {
+              "kind": "guest-record-check",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Knowledge version arthur-authored-2 differs from arthur-authored-3."
+          },
+          {
+            "id": "ebca3a2c-904d-46dc-b18b-712b529ef8ef:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 0,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 0,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": true,
+            "knowledgeCompatible": false,
+            "relevanceEligible": false,
+            "questionClassification": {
+              "kind": "checkout-record",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Knowledge version arthur-authored-2 differs from arthur-authored-3."
+          },
+          {
+            "id": "b275aced-8330-4aaf-a41d-f7d4cf8c6d62:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 0,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 0,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": false,
+            "knowledgeCompatible": false,
+            "relevanceEligible": false,
+            "questionClassification": {
+              "kind": "open",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Generated example needs explicit review of its selected knowledge IDs."
+          },
+          {
+            "id": "4dad387e-f9b4-48d9-989b-aaff97c7e899:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 3,
+            "signals": {
+              "questionTokens": 1,
+              "contextTokens": 0,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": false,
+            "knowledgeCompatible": false,
+            "relevanceEligible": true,
+            "questionClassification": {
+              "kind": "open",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Factual review is not approved."
+          },
+          {
+            "id": "6e7ea204-b464-4092-af4c-de6b36185b1b:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 2,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 0,
+              "purpose": true,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": false,
+            "knowledgeCompatible": false,
+            "relevanceEligible": true,
+            "questionClassification": {
+              "kind": "daniel-personal",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Generated wording needs further factual review: Personal acquaintance is not established by selected authored knowledge."
+          }
+        ],
+        "selected": [],
+        "suppliedToModel": false,
+        "summary": "Reviewed examples have stale or unrelated knowledge references.",
+        "sourceCounts": {
+          "loaded": 5,
+          "excludedCurrentTurn": 0
+        }
+      },
+      "responsesDiffer": true,
+      "preference": "C",
+      "explanation": "",
+      "selection": {
+        "origin": "human-override",
+        "text": "The register lists Daniel Mercer in Room 407, but I don't know if he’s been back. I didn’t see the person leave a particular room, so I can’t connect the visitor to 407.",
+        "knowledgeIds": [],
+        "leadIds": [],
+        "validation": "developer-override-untrusted",
+        "reviewStatus": "human-override",
+        "reviewedExampleId": null,
+        "humanReviewKey": "76e6f349-91e4-4b28-8c67-bb779f8827b1:C"
+      },
+      "timestamp": "2026-11-27T20:17:25.867Z",
+      "contextMode": "continuous",
+      "effectiveContinuation": "human-override",
+      "selectedHumanReviewStatus": null,
+      "authorizationMode": "hybrid",
+      "selectedTrust": {
+        "id": "76e6f349-91e4-4b28-8c67-bb779f8827b1",
+        "question": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+        "focusId": null,
+        "status": "untrusted-or-stale-selection",
+        "source": null,
+        "verifiedIds": [],
+        "claimedIds": []
+      },
+      "contextStale": false,
+      "currentExperimentalContext": [],
+      "humanReviews": [
+        {
+          "version": 1,
+          "npcId": "receptionist",
+          "profileVersion": "arthur-authored-3",
+          "responseContractVersion": 4,
+          "policyMode": "hybrid",
+          "turnId": "76e6f349-91e4-4b28-8c67-bb779f8827b1",
+          "arm": "C",
+          "question": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+          "context": [],
+          "originalRawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [
+              "daniel-room-407-register"
+            ],
+            "subjectId": "room-407",
+            "referencedSubjectIds": [
+              "daniel-mercer"
+            ],
+            "contextReference": null,
+            "hypotheticalRelation": {
+              "subjectId": "midnight-visitor",
+              "objectId": "daniel-mercer"
+            },
+            "responseAct": "clarify",
+            "leadIds": [],
+            "response": "The register lists Daniel Mercer in Room 407, but belongings alone don’t tell me whether he’s back. I didn’t see the person leave a particular room, so I can’t connect the visitor to 407."
+          },
+          "originalPlan": {
+            "contractVersion": 2,
+            "meaning": "Version-4 semantic proposal.",
+            "questionKind": "room-occupancy",
+            "contextReferences": [],
+            "knowledgeIds": [
+              "daniel-room-407-register"
+            ],
+            "disclosedFactIds": [
+              "daniel-room-407-register"
+            ],
+            "uncertaintyIds": [],
+            "leadIds": [],
+            "purpose": "clarify",
+            "response": "The register lists Daniel Mercer in Room 407, but belongings alone don’t tell me whether he’s back. I didn’t see the person leave a particular room, so I can’t connect the visitor to 407."
+          },
+          "originalValidation": {
+            "validStructure": false,
+            "status": "rejected",
+            "reason": "Unverified relationship cannot become an asserted fact.",
+            "unsupportedClaims": []
+          },
+          "originalPolicy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "unresolved",
+              "focusId": null,
+              "reason": "Unverified relationship cannot become an asserted fact."
+            },
+            "proposedIntent": "room-occupancy",
+            "effectiveIntent": null,
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [
+                "daniel-room-407-register"
+              ],
+              "selectedUncertaintyCategoryIds": [],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [
+              "daniel-room-407-register"
+            ],
+            "authorizedKnowledgeIds": [],
+            "authorizedLeadIds": [],
+            "decisions": [],
+            "reason": "Unverified relationship cannot become an asserted fact.",
+            "legacyStatus": "rejected",
+            "disagreement": false,
+            "subjectId": null,
+            "renderedText": "“Ask me something specific about the hotel. I will answer what I can confirm.”",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "unauthorized-knowledge"
+          },
+          "originalObjections": [
+            {
+              "kind": "other-structural",
+              "category": "structure",
+              "reason": "Unverified relationship cannot become an asserted fact.",
+              "proposed": "room-occupancy; IDs daniel-room-407-register",
+              "independentlyDetermined": "focus none (unresolved); no unique intent cue",
+              "correctionMayResolve": true
+            }
+          ],
+          "correction": {
+            "meaning": "Version-4 semantic proposal.",
+            "questionKind": "room-occupancy",
+            "knowledgeIds": [
+              "daniel-room-407-register"
+            ],
+            "purpose": "clarify",
+            "contextReferences": [],
+            "response": "The register lists Daniel Mercer in Room 407, but I don't know if he’s been back. I didn’t see the person leave a particular room, so I can’t connect the visitor to 407."
+          },
+          "correctedValidation": {
+            "validStructure": false,
+            "status": "rejected",
+            "reason": "Unverified relationship cannot become an asserted fact.",
+            "unsupportedClaims": []
+          },
+          "correctedPolicy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "unresolved",
+              "focusId": null,
+              "reason": "Unverified relationship cannot become an asserted fact."
+            },
+            "proposedIntent": "room-occupancy",
+            "effectiveIntent": null,
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [
+                "daniel-room-407-register"
+              ],
+              "selectedUncertaintyCategoryIds": [],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [
+              "daniel-room-407-register"
+            ],
+            "authorizedKnowledgeIds": [],
+            "authorizedLeadIds": [],
+            "decisions": [],
+            "reason": "Unverified relationship cannot become an asserted fact.",
+            "legacyStatus": "rejected",
+            "disagreement": false,
+            "subjectId": null,
+            "renderedText": "“Ask me something specific about the hotel. I will answer what I can confirm.”",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "unauthorized-knowledge"
+          },
+          "remainingObjections": [
+            {
+              "kind": "other-structural",
+              "category": "structure",
+              "reason": "Unverified relationship cannot become an asserted fact.",
+              "proposed": "room-occupancy; IDs daniel-room-407-register",
+              "independentlyDetermined": "focus none (unresolved); no unique intent cue",
+              "correctionMayResolve": true
+            }
+          ],
+          "resolvedObjections": [],
+          "factual": "acceptable",
+          "conversational": "acceptable",
+          "validatorAssessment": "false-rejection",
+          "explanation": "For this Lab test, I consider the response acceptable despite: Unverified relationship cannot become an asserted fact.",
+          "suspectedDefect": "other-structural disagreement between the proposed interpretation and independent policy check.",
+          "knowledgeConfirmed": true,
+          "outcome": "human-accepted-validator-disagreement",
+          "overrideAcknowledged": true,
+          "overrideUsed": true,
+          "selectedContinuation": true,
+          "reviewedExampleEligible": false,
+          "exampleDisposition": "none",
+          "changeKind": "wording",
+          "reviewedAt": "2026-11-27T20:18:53.447Z"
+        }
+      ]
+    },
+    {
+      "turnId": "bec0beb8-ef81-4c9c-897b-b03aa76dac8a",
+      "question": "Is room 407 marked as vacant?",
+      "authoredContext": [
+        {
+          "player": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+          "arthur": "“They came out of the stairway. I did not see them leave a particular room. Room 407 is vacant and open for inspection, but I cannot connect that person to it.”"
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+          "arthur": "The register lists Daniel Mercer in Room 407, but I don't know if he’s been back. I didn’t see the person leave a particular room, so I can’t connect the visitor to 407."
+        }
+      ],
+      "authoredResponse": "407 is vacant and unlocked for inspection. Fourth floor, three flights up. Please leave everything where you find it.",
+      "B": {
+        "response": "Yes. Room 407 is marked vacant and unlocked for inspection.",
+        "model": "gpt-6-luna",
+        "origin": "live-model",
+        "plan": {
+          "contractVersion": 2,
+          "meaning": "Version-4 semantic proposal.",
+          "questionKind": "room-access",
+          "contextReferences": [],
+          "knowledgeIds": [
+            "room-access"
+          ],
+          "disclosedFactIds": [
+            "room-access"
+          ],
+          "uncertaintyIds": [],
+          "leadIds": [],
+          "purpose": "answer",
+          "response": "Yes. Room 407 is marked vacant and unlocked for inspection."
+        },
+        "validation": {
+          "validStructure": true,
+          "status": "structured-valid-unverified-prose",
+          "reason": "Authored knowledge authorized; model prose remains unverified.",
+          "unsupportedClaims": []
+        },
+        "review": null,
+        "reviewStatus": null,
+        "requestCount": 3,
+        "requestLimit": 20,
+        "retrievedExampleIds": [],
+        "usage": {
+          "input_tokens": 2884,
+          "input_tokens_details": {
+            "cache_write_tokens": 2881,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 2881
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 74,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2958
+        },
+        "policy": {
+          "mode": "hybrid",
+          "authoritative": "reusable NPC policy",
+          "migrated": true,
+          "focus": {
+            "status": "subject-supported",
+            "focusId": "room-407",
+            "reason": "Authored knowledge authorized; model prose remains unverified."
+          },
+          "proposedIntent": "room-access",
+          "effectiveIntent": "room-access",
+          "derivedMetadata": {
+            "contractVersion": 2,
+            "source": "authored-index",
+            "selectedFactCategoryIds": [
+              "room-access"
+            ],
+            "selectedUncertaintyCategoryIds": [],
+            "selectedImpressionIds": [],
+            "selectedLeadCandidateIds": [
+              "room-access"
+            ],
+            "actuallyExpressedIds": [],
+            "verifiedIds": []
+          },
+          "relevantKnowledgeIds": [
+            "room-access"
+          ],
+          "authorizedKnowledgeIds": [
+            "room-access"
+          ],
+          "authorizedLeadIds": [],
+          "decisions": [
+            {
+              "allowed": true,
+              "reason": "authorized",
+              "knowledgeId": "room-access",
+              "statement": "407 is vacant and unlocked for inspection. Fourth floor, three flights up. Please leave everything where you find it.",
+              "fallbackText": "“The stairs are through that door. Three flights up, then look for 407.”",
+              "previouslyDisclosed": false,
+              "authorizedLeadIds": [],
+              "authorizedEffectIds": [],
+              "diagnostics": [
+                "primary knowledge",
+                "world-fact from src/content/npcs.ts:reception.topics.room.line",
+                "first disclosure"
+              ]
+            }
+          ],
+          "reason": "Authored knowledge authorized; model prose remains unverified.",
+          "legacyStatus": "rejected",
+          "disagreement": true,
+          "subjectId": "room-407",
+          "renderedText": "Room 407 is vacant and unlocked for inspection.",
+          "generatedProseStatus": "unverified",
+          "metadataGaps": [],
+          "failureCategory": "none"
+        },
+        "serverValidation": {
+          "validStructure": false,
+          "status": "rejected",
+          "reason": "The proposed room-access interpretation lacks independent question and context support.",
+          "unsupportedClaims": [],
+          "intentAssessment": {
+            "status": "unsupported",
+            "localKind": "open",
+            "proposedKind": "room-access",
+            "authorizedKind": null,
+            "reason": "The proposed room-access interpretation lacks independent question and context support."
+          }
+        },
+        "rawPlan": {
+          "contractVersion": 4,
+          "knowledgeIds": [
+            "room-access"
+          ],
+          "subjectId": "room-407",
+          "referencedSubjectIds": [],
+          "contextReference": null,
+          "hypotheticalRelation": null,
+          "responseAct": "answer",
+          "leadIds": [],
+          "response": "Yes. Room 407 is marked vacant and unlocked for inspection."
+        },
+        "normalizedMetadata": {
+          "contractVersion": 2,
+          "source": "authored-index",
+          "selectedFactCategoryIds": [
+            "room-access"
+          ],
+          "selectedUncertaintyCategoryIds": [],
+          "selectedImpressionIds": [],
+          "selectedLeadCandidateIds": [
+            "room-access"
+          ],
+          "actuallyExpressedIds": [],
+          "verifiedIds": []
+        }
+      },
+      "C": {
+        "response": "Yes. Room 407 is marked vacant and is unlocked for inspection.",
+        "model": "gpt-6-luna",
+        "origin": "live-model",
+        "plan": {
+          "contractVersion": 2,
+          "meaning": "Version-4 semantic proposal.",
+          "questionKind": "room-access",
+          "contextReferences": [],
+          "knowledgeIds": [
+            "room-access"
+          ],
+          "disclosedFactIds": [
+            "room-access"
+          ],
+          "uncertaintyIds": [],
+          "leadIds": [],
+          "purpose": "answer",
+          "response": "Yes. Room 407 is marked vacant and is unlocked for inspection."
+        },
+        "validation": {
+          "validStructure": true,
+          "status": "structured-valid-unverified-prose",
+          "reason": "Authored knowledge authorized; model prose remains unverified.",
+          "unsupportedClaims": []
+        },
+        "review": null,
+        "reviewStatus": null,
+        "requestCount": 4,
+        "requestLimit": 20,
+        "retrievedExampleIds": [],
+        "usage": {
+          "input_tokens": 2884,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 2881
+          },
+          "output_tokens": 75,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2959
+        },
+        "policy": {
+          "mode": "hybrid",
+          "authoritative": "reusable NPC policy",
+          "migrated": true,
+          "focus": {
+            "status": "subject-supported",
+            "focusId": "room-407",
+            "reason": "Authored knowledge authorized; model prose remains unverified."
+          },
+          "proposedIntent": "room-access",
+          "effectiveIntent": "room-access",
+          "derivedMetadata": {
+            "contractVersion": 2,
+            "source": "authored-index",
+            "selectedFactCategoryIds": [
+              "room-access"
+            ],
+            "selectedUncertaintyCategoryIds": [],
+            "selectedImpressionIds": [],
+            "selectedLeadCandidateIds": [
+              "room-access"
+            ],
+            "actuallyExpressedIds": [],
+            "verifiedIds": []
+          },
+          "relevantKnowledgeIds": [
+            "room-access"
+          ],
+          "authorizedKnowledgeIds": [
+            "room-access"
+          ],
+          "authorizedLeadIds": [],
+          "decisions": [
+            {
+              "allowed": true,
+              "reason": "authorized",
+              "knowledgeId": "room-access",
+              "statement": "407 is vacant and unlocked for inspection. Fourth floor, three flights up. Please leave everything where you find it.",
+              "fallbackText": "“The stairs are through that door. Three flights up, then look for 407.”",
+              "previouslyDisclosed": false,
+              "authorizedLeadIds": [],
+              "authorizedEffectIds": [],
+              "diagnostics": [
+                "primary knowledge",
+                "world-fact from src/content/npcs.ts:reception.topics.room.line",
+                "first disclosure"
+              ]
+            }
+          ],
+          "reason": "Authored knowledge authorized; model prose remains unverified.",
+          "legacyStatus": "rejected",
+          "disagreement": true,
+          "subjectId": "room-407",
+          "renderedText": "Room 407 is vacant and unlocked for inspection.",
+          "generatedProseStatus": "unverified",
+          "metadataGaps": [],
+          "failureCategory": "none"
+        },
+        "serverValidation": {
+          "validStructure": false,
+          "status": "rejected",
+          "reason": "The proposed room-access interpretation lacks independent question and context support.",
+          "unsupportedClaims": [],
+          "intentAssessment": {
+            "status": "unsupported",
+            "localKind": "open",
+            "proposedKind": "room-access",
+            "authorizedKind": null,
+            "reason": "The proposed room-access interpretation lacks independent question and context support."
+          }
+        },
+        "rawPlan": {
+          "contractVersion": 4,
+          "knowledgeIds": [
+            "room-access"
+          ],
+          "subjectId": "room-407",
+          "referencedSubjectIds": [],
+          "contextReference": null,
+          "hypotheticalRelation": null,
+          "responseAct": "answer",
+          "leadIds": [],
+          "response": "Yes. Room 407 is marked vacant and is unlocked for inspection."
+        },
+        "normalizedMetadata": {
+          "contractVersion": 2,
+          "source": "authored-index",
+          "selectedFactCategoryIds": [
+            "room-access"
+          ],
+          "selectedUncertaintyCategoryIds": [],
+          "selectedImpressionIds": [],
+          "selectedLeadCandidateIds": [
+            "room-access"
+          ],
+          "actuallyExpressedIds": [],
+          "verifiedIds": []
+        }
+      },
+      "retrieval": {
+        "technique": "weighted-lexical-overlap-v1",
+        "candidates": [
+          {
+            "id": "6b3ed8a2-666f-45bd-91d6-35807008005c:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 0,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 0,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": true,
+            "knowledgeCompatible": false,
+            "relevanceEligible": false,
+            "questionClassification": {
+              "kind": "guest-record-check",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Knowledge version arthur-authored-2 differs from arthur-authored-3."
+          },
+          {
+            "id": "ebca3a2c-904d-46dc-b18b-712b529ef8ef:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 1,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 1,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": true,
+            "knowledgeCompatible": false,
+            "relevanceEligible": false,
+            "questionClassification": {
+              "kind": "checkout-record",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Knowledge version arthur-authored-2 differs from arthur-authored-3."
+          },
+          {
+            "id": "b275aced-8330-4aaf-a41d-f7d4cf8c6d62:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 0,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 0,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": false,
+            "knowledgeCompatible": false,
+            "relevanceEligible": false,
+            "questionClassification": {
+              "kind": "open",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Generated example needs explicit review of its selected knowledge IDs."
+          },
+          {
+            "id": "4dad387e-f9b4-48d9-989b-aaff97c7e899:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 1,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 1,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": false,
+            "knowledgeCompatible": false,
+            "relevanceEligible": false,
+            "questionClassification": {
+              "kind": "open",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Factual review is not approved."
+          },
+          {
+            "id": "6e7ea204-b464-4092-af4c-de6b36185b1b:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 2,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 0,
+              "purpose": true,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": false,
+            "knowledgeCompatible": false,
+            "relevanceEligible": true,
+            "questionClassification": {
+              "kind": "daniel-personal",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Generated wording needs further factual review: Personal acquaintance is not established by selected authored knowledge."
+          }
+        ],
+        "selected": [],
+        "suppliedToModel": false,
+        "summary": "Reviewed examples have stale or unrelated knowledge references.",
+        "sourceCounts": {
+          "loaded": 5,
+          "excludedCurrentTurn": 0
+        }
+      },
+      "responsesDiffer": true,
+      "preference": "C",
+      "explanation": "",
+      "selection": {
+        "origin": "C",
+        "text": "Yes. Room 407 is marked vacant and is unlocked for inspection.",
+        "knowledgeIds": [
+          "room-access"
+        ],
+        "leadIds": [],
+        "validation": "structured-valid-unverified-prose",
+        "reviewStatus": "human-approved",
+        "reviewedExampleId": null,
+        "humanReviewKey": "bec0beb8-ef81-4c9c-897b-b03aa76dac8a:C"
+      },
+      "timestamp": "2026-11-27T20:19:10.912Z",
+      "contextMode": "continuous",
+      "effectiveContinuation": "C",
+      "selectedHumanReviewStatus": null,
+      "authorizationMode": "hybrid",
+      "selectedTrust": {
+        "id": "bec0beb8-ef81-4c9c-897b-b03aa76dac8a",
+        "question": "Is room 407 marked as vacant?",
+        "focusId": "room-407",
+        "status": "recognized",
+        "source": "human-reviewed",
+        "verifiedIds": [
+          "room-access"
+        ],
+        "claimedIds": []
+      },
+      "contextStale": false,
+      "currentExperimentalContext": [
+        {
+          "player": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+          "arthur": "The register lists Daniel Mercer in Room 407, but I don't know if he’s been back. I didn’t see the person leave a particular room, so I can’t connect the visitor to 407."
+        }
+      ],
+      "humanReviews": [
+        {
+          "version": 1,
+          "npcId": "receptionist",
+          "profileVersion": "arthur-authored-3",
+          "responseContractVersion": 4,
+          "policyMode": "hybrid",
+          "turnId": "bec0beb8-ef81-4c9c-897b-b03aa76dac8a",
+          "arm": "C",
+          "question": "Is room 407 marked as vacant?",
+          "context": [
+            {
+              "player": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+              "arthur": "The register lists Daniel Mercer in Room 407, but I don't know if he’s been back. I didn’t see the person leave a particular room, so I can’t connect the visitor to 407."
+            }
+          ],
+          "originalRawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [
+              "room-access"
+            ],
+            "subjectId": "room-407",
+            "referencedSubjectIds": [],
+            "contextReference": null,
+            "hypotheticalRelation": null,
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "Yes. Room 407 is marked vacant and is unlocked for inspection."
+          },
+          "originalPlan": {
+            "contractVersion": 2,
+            "meaning": "Version-4 semantic proposal.",
+            "questionKind": "room-access",
+            "contextReferences": [],
+            "knowledgeIds": [
+              "room-access"
+            ],
+            "disclosedFactIds": [
+              "room-access"
+            ],
+            "uncertaintyIds": [],
+            "leadIds": [],
+            "purpose": "answer",
+            "response": "Yes. Room 407 is marked vacant and is unlocked for inspection."
+          },
+          "originalValidation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "unsupportedClaims": []
+          },
+          "originalPolicy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "subject-supported",
+              "focusId": "room-407",
+              "reason": "Authored knowledge authorized; model prose remains unverified."
+            },
+            "proposedIntent": "room-access",
+            "effectiveIntent": "room-access",
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [
+                "room-access"
+              ],
+              "selectedUncertaintyCategoryIds": [],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [
+                "room-access"
+              ],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [
+              "room-access"
+            ],
+            "authorizedKnowledgeIds": [
+              "room-access"
+            ],
+            "authorizedLeadIds": [],
+            "decisions": [
+              {
+                "allowed": true,
+                "reason": "authorized",
+                "knowledgeId": "room-access",
+                "statement": "407 is vacant and unlocked for inspection. Fourth floor, three flights up. Please leave everything where you find it.",
+                "fallbackText": "“The stairs are through that door. Three flights up, then look for 407.”",
+                "previouslyDisclosed": false,
+                "authorizedLeadIds": [],
+                "authorizedEffectIds": [],
+                "diagnostics": [
+                  "primary knowledge",
+                  "world-fact from src/content/npcs.ts:reception.topics.room.line",
+                  "first disclosure"
+                ]
+              }
+            ],
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "legacyStatus": "rejected",
+            "disagreement": true,
+            "subjectId": "room-407",
+            "renderedText": "Room 407 is vacant and unlocked for inspection.",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "none"
+          },
+          "originalObjections": [],
+          "correction": {
+            "meaning": "Version-4 semantic proposal.",
+            "questionKind": "room-access",
+            "knowledgeIds": [
+              "room-access"
+            ],
+            "purpose": "answer",
+            "contextReferences": [],
+            "response": "Yes. Room 407 is marked vacant and is unlocked for inspection."
+          },
+          "correctedValidation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "unsupportedClaims": []
+          },
+          "correctedPolicy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "subject-supported",
+              "focusId": "room-407",
+              "reason": "Authored knowledge authorized; model prose remains unverified."
+            },
+            "proposedIntent": "room-access",
+            "effectiveIntent": "room-access",
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [
+                "room-access"
+              ],
+              "selectedUncertaintyCategoryIds": [],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [
+                "room-access"
+              ],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [
+              "room-access"
+            ],
+            "authorizedKnowledgeIds": [
+              "room-access"
+            ],
+            "authorizedLeadIds": [],
+            "decisions": [
+              {
+                "allowed": true,
+                "reason": "authorized",
+                "knowledgeId": "room-access",
+                "statement": "407 is vacant and unlocked for inspection. Fourth floor, three flights up. Please leave everything where you find it.",
+                "fallbackText": "“The stairs are through that door. Three flights up, then look for 407.”",
+                "previouslyDisclosed": false,
+                "authorizedLeadIds": [],
+                "authorizedEffectIds": [],
+                "diagnostics": [
+                  "primary knowledge",
+                  "world-fact from src/content/npcs.ts:reception.topics.room.line",
+                  "first disclosure"
+                ]
+              }
+            ],
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "legacyStatus": "rejected",
+            "disagreement": true,
+            "subjectId": "room-407",
+            "renderedText": "Room 407 is vacant and unlocked for inspection.",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "none"
+          },
+          "remainingObjections": [],
+          "resolvedObjections": [],
+          "factual": "acceptable",
+          "conversational": "acceptable",
+          "validatorAssessment": "unreviewed",
+          "explanation": "",
+          "suspectedDefect": "",
+          "knowledgeConfirmed": true,
+          "outcome": "human-approved-original",
+          "overrideAcknowledged": false,
+          "overrideUsed": false,
+          "selectedContinuation": true,
+          "reviewedExampleEligible": false,
+          "exampleDisposition": "none",
+          "changeKind": "none",
+          "reviewedAt": "2026-11-27T20:19:22.349Z"
+        }
+      ]
+    },
+    {
+      "turnId": "21d5941d-fd37-4b90-ada2-57f676240a23",
+      "question": "So if it's vacant, that means whoever was in room 407 must have left their things there when they left.",
+      "authoredContext": [
+        {
+          "player": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+          "arthur": "“They came out of the stairway. I did not see them leave a particular room. Room 407 is vacant and open for inspection, but I cannot connect that person to it.”"
+        },
+        {
+          "player": "Is room 407 marked as vacant?",
+          "arthur": "407 is vacant and unlocked for inspection. Fourth floor, three flights up. Please leave everything where you find it."
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+          "arthur": "The register lists Daniel Mercer in Room 407, but I don't know if he’s been back. I didn’t see the person leave a particular room, so I can’t connect the visitor to 407."
+        },
+        {
+          "player": "Is room 407 marked as vacant?",
+          "arthur": "Yes. Room 407 is marked vacant and is unlocked for inspection."
+        }
+      ],
+      "authoredResponse": "“They came out of the stairway. I did not see them leave a particular room. Room 407 is vacant and open for inspection, but I cannot connect that person to it.”",
+      "B": {
+        "response": "That may be so, but I can’t tell from the vacancy marking who left the belongings or when.",
+        "model": "gpt-6-luna",
+        "origin": "live-model",
+        "plan": {
+          "contractVersion": 2,
+          "meaning": "Version-4 semantic proposal.",
+          "questionKind": "room-occupancy",
+          "contextReferences": [
+            1
+          ],
+          "knowledgeIds": [],
+          "disclosedFactIds": [],
+          "uncertaintyIds": [],
+          "leadIds": [],
+          "purpose": "clarify",
+          "response": "That may be so, but I can’t tell from the vacancy marking who left the belongings or when."
+        },
+        "validation": {
+          "validStructure": true,
+          "status": "structured-valid-unverified-prose",
+          "reason": "Authorized clarification without facts.",
+          "unsupportedClaims": []
+        },
+        "review": null,
+        "reviewStatus": null,
+        "requestCount": 5,
+        "requestLimit": 20,
+        "retrievedExampleIds": [],
+        "usage": {
+          "input_tokens": 2953,
+          "input_tokens_details": {
+            "cache_write_tokens": 2950,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 2950
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 80,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3033
+        },
+        "policy": {
+          "mode": "hybrid",
+          "authoritative": "reusable NPC policy",
+          "migrated": true,
+          "focus": {
+            "status": "subject-supported",
+            "focusId": "room-407",
+            "reason": "Authorized clarification without facts."
+          },
+          "proposedIntent": "room-occupancy",
+          "effectiveIntent": "room-occupancy",
+          "derivedMetadata": {
+            "contractVersion": 2,
+            "source": "authored-index",
+            "selectedFactCategoryIds": [],
+            "selectedUncertaintyCategoryIds": [],
+            "selectedImpressionIds": [],
+            "selectedLeadCandidateIds": [],
+            "actuallyExpressedIds": [],
+            "verifiedIds": []
+          },
+          "relevantKnowledgeIds": [],
+          "authorizedKnowledgeIds": [],
+          "authorizedLeadIds": [],
+          "decisions": [],
+          "reason": "Authorized clarification without facts.",
+          "legacyStatus": "rejected",
+          "disagreement": true,
+          "subjectId": "room-407",
+          "renderedText": "“The stairs are through that door. Three flights up, then look for 407.”",
+          "generatedProseStatus": "unverified",
+          "metadataGaps": [],
+          "failureCategory": "none"
+        },
+        "serverValidation": {
+          "validStructure": false,
+          "status": "rejected",
+          "reason": "Question kind mismatch: proposed room-occupancy; expected visitor-room-origin.",
+          "unsupportedClaims": [],
+          "intentAssessment": {
+            "status": "conflicting",
+            "localKind": "visitor-room-origin",
+            "proposedKind": "room-occupancy",
+            "authorizedKind": null,
+            "reason": "Question kind mismatch: proposed room-occupancy; expected visitor-room-origin."
+          }
+        },
+        "rawPlan": {
+          "contractVersion": 4,
+          "knowledgeIds": [],
+          "subjectId": "room-407",
+          "referencedSubjectIds": [],
+          "contextReference": 1,
+          "hypotheticalRelation": null,
+          "responseAct": "clarify",
+          "leadIds": [],
+          "response": "That may be so, but I can’t tell from the vacancy marking who left the belongings or when."
+        },
+        "normalizedMetadata": {
+          "contractVersion": 2,
+          "source": "authored-index",
+          "selectedFactCategoryIds": [],
+          "selectedUncertaintyCategoryIds": [],
+          "selectedImpressionIds": [],
+          "selectedLeadCandidateIds": [],
+          "actuallyExpressedIds": [],
+          "verifiedIds": []
+        }
+      },
+      "C": {
+        "response": "It’s marked vacant, but that doesn’t tell me who left those belongings or when. I can’t say from that alone that the person in Room 407 left them behind.",
+        "model": "gpt-6-luna",
+        "origin": "live-model",
+        "plan": {
+          "contractVersion": 2,
+          "meaning": "Version-4 semantic proposal.",
+          "questionKind": "room-occupancy",
+          "contextReferences": [
+            1
+          ],
+          "knowledgeIds": [],
+          "disclosedFactIds": [],
+          "uncertaintyIds": [],
+          "leadIds": [],
+          "purpose": "clarify",
+          "response": "It’s marked vacant, but that doesn’t tell me who left those belongings or when. I can’t say from that alone that the person in Room 407 left them behind."
+        },
+        "validation": {
+          "validStructure": true,
+          "status": "structured-valid-unverified-prose",
+          "reason": "Authorized clarification without facts.",
+          "unsupportedClaims": []
+        },
+        "review": null,
+        "reviewStatus": null,
+        "requestCount": 6,
+        "requestLimit": 20,
+        "retrievedExampleIds": [],
+        "usage": {
+          "input_tokens": 2953,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 2950
+          },
+          "output_tokens": 95,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3048
+        },
+        "policy": {
+          "mode": "hybrid",
+          "authoritative": "reusable NPC policy",
+          "migrated": true,
+          "focus": {
+            "status": "subject-supported",
+            "focusId": "room-407",
+            "reason": "Authorized clarification without facts."
+          },
+          "proposedIntent": "room-occupancy",
+          "effectiveIntent": "room-occupancy",
+          "derivedMetadata": {
+            "contractVersion": 2,
+            "source": "authored-index",
+            "selectedFactCategoryIds": [],
+            "selectedUncertaintyCategoryIds": [],
+            "selectedImpressionIds": [],
+            "selectedLeadCandidateIds": [],
+            "actuallyExpressedIds": [],
+            "verifiedIds": []
+          },
+          "relevantKnowledgeIds": [],
+          "authorizedKnowledgeIds": [],
+          "authorizedLeadIds": [],
+          "decisions": [],
+          "reason": "Authorized clarification without facts.",
+          "legacyStatus": "rejected",
+          "disagreement": true,
+          "subjectId": "room-407",
+          "renderedText": "“The stairs are through that door. Three flights up, then look for 407.”",
+          "generatedProseStatus": "unverified",
+          "metadataGaps": [],
+          "failureCategory": "none"
+        },
+        "serverValidation": {
+          "validStructure": false,
+          "status": "rejected",
+          "reason": "Question kind mismatch: proposed room-occupancy; expected visitor-room-origin.",
+          "unsupportedClaims": [],
+          "intentAssessment": {
+            "status": "conflicting",
+            "localKind": "visitor-room-origin",
+            "proposedKind": "room-occupancy",
+            "authorizedKind": null,
+            "reason": "Question kind mismatch: proposed room-occupancy; expected visitor-room-origin."
+          }
+        },
+        "rawPlan": {
+          "contractVersion": 4,
+          "knowledgeIds": [],
+          "subjectId": "room-407",
+          "referencedSubjectIds": [],
+          "contextReference": 1,
+          "hypotheticalRelation": null,
+          "responseAct": "clarify",
+          "leadIds": [],
+          "response": "It’s marked vacant, but that doesn’t tell me who left those belongings or when. I can’t say from that alone that the person in Room 407 left them behind."
+        },
+        "normalizedMetadata": {
+          "contractVersion": 2,
+          "source": "authored-index",
+          "selectedFactCategoryIds": [],
+          "selectedUncertaintyCategoryIds": [],
+          "selectedImpressionIds": [],
+          "selectedLeadCandidateIds": [],
+          "actuallyExpressedIds": [],
+          "verifiedIds": []
+        }
+      },
+      "retrieval": {
+        "technique": "weighted-lexical-overlap-v1",
+        "candidates": [
+          {
+            "id": "6b3ed8a2-666f-45bd-91d6-35807008005c:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 6,
+            "signals": {
+              "questionTokens": 2,
+              "contextTokens": 0,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": true,
+            "knowledgeCompatible": false,
+            "relevanceEligible": true,
+            "questionClassification": {
+              "kind": "guest-record-check",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Knowledge version arthur-authored-2 differs from arthur-authored-3."
+          },
+          {
+            "id": "ebca3a2c-904d-46dc-b18b-712b529ef8ef:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 1,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 1,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": true,
+            "knowledgeCompatible": false,
+            "relevanceEligible": false,
+            "questionClassification": {
+              "kind": "checkout-record",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Knowledge version arthur-authored-2 differs from arthur-authored-3."
+          },
+          {
+            "id": "b275aced-8330-4aaf-a41d-f7d4cf8c6d62:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 0,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 0,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": false,
+            "knowledgeCompatible": false,
+            "relevanceEligible": false,
+            "questionClassification": {
+              "kind": "open",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Generated example needs explicit review of its selected knowledge IDs."
+          },
+          {
+            "id": "4dad387e-f9b4-48d9-989b-aaff97c7e899:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 4,
+            "signals": {
+              "questionTokens": 1,
+              "contextTokens": 1,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": false,
+            "knowledgeCompatible": false,
+            "relevanceEligible": true,
+            "questionClassification": {
+              "kind": "open",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Factual review is not approved."
+          },
+          {
+            "id": "6e7ea204-b464-4092-af4c-de6b36185b1b:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 2,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 0,
+              "purpose": true,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": false,
+            "knowledgeCompatible": false,
+            "relevanceEligible": true,
+            "questionClassification": {
+              "kind": "daniel-personal",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Generated wording needs further factual review: Personal acquaintance is not established by selected authored knowledge."
+          }
+        ],
+        "selected": [],
+        "suppliedToModel": false,
+        "summary": "Reviewed examples have stale or unrelated knowledge references.",
+        "sourceCounts": {
+          "loaded": 5,
+          "excludedCurrentTurn": 0
+        }
+      },
+      "responsesDiffer": true,
+      "preference": "B",
+      "explanation": "",
+      "selection": {
+        "origin": "human-corrected",
+        "text": "That may be so, but I can’t tell from the vacancy marking who left the belongings or when. No one else has checked into the room since he left.",
+        "knowledgeIds": [],
+        "leadIds": [],
+        "validation": "structured-valid-unverified-prose",
+        "reviewStatus": "human-corrected",
+        "reviewedExampleId": null,
+        "humanReviewKey": "21d5941d-fd37-4b90-ada2-57f676240a23:B"
+      },
+      "timestamp": "2026-11-27T20:19:50.297Z",
+      "contextMode": "continuous",
+      "effectiveContinuation": "human-corrected",
+      "selectedHumanReviewStatus": null,
+      "authorizationMode": "hybrid",
+      "selectedTrust": {
+        "id": "21d5941d-fd37-4b90-ada2-57f676240a23",
+        "question": "So if it's vacant, that means whoever was in room 407 must have left their things there when they left.",
+        "focusId": null,
+        "status": "untrusted-or-stale-selection",
+        "source": null,
+        "verifiedIds": [],
+        "claimedIds": []
+      },
+      "contextStale": false,
+      "currentExperimentalContext": [
+        {
+          "player": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+          "arthur": "The register lists Daniel Mercer in Room 407, but I don't know if he’s been back. I didn’t see the person leave a particular room, so I can’t connect the visitor to 407."
+        },
+        {
+          "player": "Is room 407 marked as vacant?",
+          "arthur": "Yes. Room 407 is marked vacant and is unlocked for inspection."
+        }
+      ],
+      "humanReviews": [
+        {
+          "version": 1,
+          "npcId": "receptionist",
+          "profileVersion": "arthur-authored-3",
+          "responseContractVersion": 4,
+          "policyMode": "hybrid",
+          "turnId": "21d5941d-fd37-4b90-ada2-57f676240a23",
+          "arm": "B",
+          "question": "So if it's vacant, that means whoever was in room 407 must have left their things there when they left.",
+          "context": [
+            {
+              "player": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+              "arthur": "The register lists Daniel Mercer in Room 407, but I don't know if he’s been back. I didn’t see the person leave a particular room, so I can’t connect the visitor to 407."
+            },
+            {
+              "player": "Is room 407 marked as vacant?",
+              "arthur": "Yes. Room 407 is marked vacant and is unlocked for inspection."
+            }
+          ],
+          "originalRawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [],
+            "subjectId": "room-407",
+            "referencedSubjectIds": [],
+            "contextReference": 1,
+            "hypotheticalRelation": null,
+            "responseAct": "clarify",
+            "leadIds": [],
+            "response": "That may be so, but I can’t tell from the vacancy marking who left the belongings or when."
+          },
+          "originalPlan": {
+            "contractVersion": 2,
+            "meaning": "Version-4 semantic proposal.",
+            "questionKind": "room-occupancy",
+            "contextReferences": [
+              1
+            ],
+            "knowledgeIds": [],
+            "disclosedFactIds": [],
+            "uncertaintyIds": [],
+            "leadIds": [],
+            "purpose": "clarify",
+            "response": "That may be so, but I can’t tell from the vacancy marking who left the belongings or when."
+          },
+          "originalValidation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Authorized clarification without facts.",
+            "unsupportedClaims": []
+          },
+          "originalPolicy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "subject-supported",
+              "focusId": "room-407",
+              "reason": "Authorized clarification without facts."
+            },
+            "proposedIntent": "room-occupancy",
+            "effectiveIntent": "room-occupancy",
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [],
+              "selectedUncertaintyCategoryIds": [],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [],
+            "authorizedKnowledgeIds": [],
+            "authorizedLeadIds": [],
+            "decisions": [],
+            "reason": "Authorized clarification without facts.",
+            "legacyStatus": "rejected",
+            "disagreement": true,
+            "subjectId": "room-407",
+            "renderedText": "“The stairs are through that door. Three flights up, then look for 407.”",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "none"
+          },
+          "originalObjections": [],
+          "correction": {
+            "meaning": "Version-4 semantic proposal.",
+            "questionKind": "room-occupancy",
+            "knowledgeIds": [],
+            "purpose": "clarify",
+            "contextReferences": [
+              1
+            ],
+            "response": "That may be so, but I can’t tell from the vacancy marking who left the belongings or when. No one else has checked into the room since he left."
+          },
+          "correctedValidation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Authorized clarification without facts.",
+            "unsupportedClaims": []
+          },
+          "correctedPolicy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "subject-supported",
+              "focusId": "room-407",
+              "reason": "Authorized clarification without facts."
+            },
+            "proposedIntent": "room-occupancy",
+            "effectiveIntent": "room-occupancy",
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [],
+              "selectedUncertaintyCategoryIds": [],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [],
+            "authorizedKnowledgeIds": [],
+            "authorizedLeadIds": [],
+            "decisions": [],
+            "reason": "Authorized clarification without facts.",
+            "legacyStatus": "rejected",
+            "disagreement": true,
+            "subjectId": "room-407",
+            "renderedText": "“The stairs are through that door. Three flights up, then look for 407.”",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "none"
+          },
+          "remainingObjections": [],
+          "resolvedObjections": [],
+          "factual": "acceptable",
+          "conversational": "acceptable",
+          "validatorAssessment": "unreviewed",
+          "explanation": "",
+          "suspectedDefect": "",
+          "knowledgeConfirmed": true,
+          "outcome": "human-corrected-system-accepted",
+          "overrideAcknowledged": false,
+          "overrideUsed": false,
+          "selectedContinuation": true,
+          "reviewedExampleEligible": false,
+          "exampleDisposition": "none",
+          "changeKind": "wording",
+          "reviewedAt": "2026-11-27T20:20:48.565Z"
+        }
+      ]
+    },
+    {
+      "turnId": "55aa2f39-88b3-4f80-af47-fbb67a895362",
+      "question": "There was a champagne glass. Did the hotel deliver champagne to the room?",
+      "authoredContext": [
+        {
+          "player": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+          "arthur": "“They came out of the stairway. I did not see them leave a particular room. Room 407 is vacant and open for inspection, but I cannot connect that person to it.”"
+        },
+        {
+          "player": "Is room 407 marked as vacant?",
+          "arthur": "407 is vacant and unlocked for inspection. Fourth floor, three flights up. Please leave everything where you find it."
+        },
+        {
+          "player": "So if it's vacant, that means whoever was in room 407 must have left their things there when they left.",
+          "arthur": "“They came out of the stairway. I did not see them leave a particular room. Room 407 is vacant and open for inspection, but I cannot connect that person to it.”"
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+          "arthur": "The register lists Daniel Mercer in Room 407, but I don't know if he’s been back. I didn’t see the person leave a particular room, so I can’t connect the visitor to 407."
+        },
+        {
+          "player": "Is room 407 marked as vacant?",
+          "arthur": "Yes. Room 407 is marked vacant and is unlocked for inspection."
+        },
+        {
+          "player": "So if it's vacant, that means whoever was in room 407 must have left their things there when they left.",
+          "arthur": "That may be so, but I can’t tell from the vacancy marking who left the belongings or when. No one else has checked into the room since he left."
+        }
+      ],
+      "authoredResponse": "“I am not sure what you mean. Could you ask me more plainly?”",
+      "B": {
+        "response": "I couldn’t say; I have no information about a champagne delivery to Room 407.",
+        "model": "gpt-6-luna",
+        "origin": "live-model",
+        "plan": {
+          "contractVersion": 2,
+          "meaning": "Version-4 semantic proposal.",
+          "questionKind": "room-occupancy",
+          "contextReferences": [],
+          "knowledgeIds": [],
+          "disclosedFactIds": [],
+          "uncertaintyIds": [],
+          "leadIds": [],
+          "purpose": "clarify",
+          "response": "I couldn’t say; I have no information about a champagne delivery to Room 407."
+        },
+        "validation": {
+          "validStructure": false,
+          "status": "rejected",
+          "reason": "No current selected conversational subject supports this reference.",
+          "unsupportedClaims": []
+        },
+        "review": null,
+        "reviewStatus": null,
+        "requestCount": 7,
+        "requestLimit": 20,
+        "retrievedExampleIds": [],
+        "usage": {
+          "input_tokens": 3048,
+          "input_tokens_details": {
+            "cache_write_tokens": 3045,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 3045
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 77,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3125
+        },
+        "policy": {
+          "mode": "hybrid",
+          "authoritative": "reusable NPC policy",
+          "migrated": true,
+          "focus": {
+            "status": "unresolved",
+            "focusId": null,
+            "reason": "No current selected conversational subject supports this reference."
+          },
+          "proposedIntent": "room-occupancy",
+          "effectiveIntent": null,
+          "derivedMetadata": {
+            "contractVersion": 2,
+            "source": "authored-index",
+            "selectedFactCategoryIds": [],
+            "selectedUncertaintyCategoryIds": [],
+            "selectedImpressionIds": [],
+            "selectedLeadCandidateIds": [],
+            "actuallyExpressedIds": [],
+            "verifiedIds": []
+          },
+          "relevantKnowledgeIds": [],
+          "authorizedKnowledgeIds": [],
+          "authorizedLeadIds": [],
+          "decisions": [],
+          "reason": "No current selected conversational subject supports this reference.",
+          "legacyStatus": "rejected",
+          "disagreement": false,
+          "subjectId": null,
+          "renderedText": "“Ask me something specific about the hotel. I will answer what I can confirm.”",
+          "generatedProseStatus": "unverified",
+          "metadataGaps": [],
+          "failureCategory": "unresolved-reference"
+        },
+        "serverValidation": {
+          "validStructure": false,
+          "status": "rejected",
+          "reason": "The proposed room-occupancy interpretation lacks independent question and context support.",
+          "unsupportedClaims": [],
+          "intentAssessment": {
+            "status": "unsupported",
+            "localKind": "open",
+            "proposedKind": "room-occupancy",
+            "authorizedKind": null,
+            "reason": "The proposed room-occupancy interpretation lacks independent question and context support."
+          }
+        },
+        "rawPlan": {
+          "contractVersion": 4,
+          "knowledgeIds": [],
+          "subjectId": "room-407",
+          "referencedSubjectIds": [],
+          "contextReference": null,
+          "hypotheticalRelation": null,
+          "responseAct": "clarify",
+          "leadIds": [],
+          "response": "I couldn’t say; I have no information about a champagne delivery to Room 407."
+        },
+        "normalizedMetadata": {
+          "contractVersion": 2,
+          "source": "authored-index",
+          "selectedFactCategoryIds": [],
+          "selectedUncertaintyCategoryIds": [],
+          "selectedImpressionIds": [],
+          "selectedLeadCandidateIds": [],
+          "actuallyExpressedIds": [],
+          "verifiedIds": []
+        }
+      },
+      "C": {
+        "response": "I don’t know whether the hotel delivered champagne to Room 407.",
+        "model": "gpt-6-luna",
+        "origin": "live-model",
+        "plan": {
+          "contractVersion": 2,
+          "meaning": "Version-4 semantic proposal.",
+          "questionKind": "room-occupancy",
+          "contextReferences": [],
+          "knowledgeIds": [],
+          "disclosedFactIds": [],
+          "uncertaintyIds": [],
+          "leadIds": [],
+          "purpose": "clarify",
+          "response": "I don’t know whether the hotel delivered champagne to Room 407."
+        },
+        "validation": {
+          "validStructure": false,
+          "status": "rejected",
+          "reason": "No current selected conversational subject supports this reference.",
+          "unsupportedClaims": []
+        },
+        "review": null,
+        "reviewStatus": null,
+        "requestCount": 8,
+        "requestLimit": 20,
+        "retrievedExampleIds": [],
+        "usage": {
+          "input_tokens": 3048,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 3045
+          },
+          "output_tokens": 73,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3121
+        },
+        "policy": {
+          "mode": "hybrid",
+          "authoritative": "reusable NPC policy",
+          "migrated": true,
+          "focus": {
+            "status": "unresolved",
+            "focusId": null,
+            "reason": "No current selected conversational subject supports this reference."
+          },
+          "proposedIntent": "room-occupancy",
+          "effectiveIntent": null,
+          "derivedMetadata": {
+            "contractVersion": 2,
+            "source": "authored-index",
+            "selectedFactCategoryIds": [],
+            "selectedUncertaintyCategoryIds": [],
+            "selectedImpressionIds": [],
+            "selectedLeadCandidateIds": [],
+            "actuallyExpressedIds": [],
+            "verifiedIds": []
+          },
+          "relevantKnowledgeIds": [],
+          "authorizedKnowledgeIds": [],
+          "authorizedLeadIds": [],
+          "decisions": [],
+          "reason": "No current selected conversational subject supports this reference.",
+          "legacyStatus": "rejected",
+          "disagreement": false,
+          "subjectId": null,
+          "renderedText": "“Ask me something specific about the hotel. I will answer what I can confirm.”",
+          "generatedProseStatus": "unverified",
+          "metadataGaps": [],
+          "failureCategory": "unresolved-reference"
+        },
+        "serverValidation": {
+          "validStructure": false,
+          "status": "rejected",
+          "reason": "The proposed room-occupancy interpretation lacks independent question and context support.",
+          "unsupportedClaims": [],
+          "intentAssessment": {
+            "status": "unsupported",
+            "localKind": "open",
+            "proposedKind": "room-occupancy",
+            "authorizedKind": null,
+            "reason": "The proposed room-occupancy interpretation lacks independent question and context support."
+          }
+        },
+        "rawPlan": {
+          "contractVersion": 4,
+          "knowledgeIds": [],
+          "subjectId": "room-407",
+          "referencedSubjectIds": [],
+          "contextReference": null,
+          "hypotheticalRelation": null,
+          "responseAct": "clarify",
+          "leadIds": [],
+          "response": "I don’t know whether the hotel delivered champagne to Room 407."
+        },
+        "normalizedMetadata": {
+          "contractVersion": 2,
+          "source": "authored-index",
+          "selectedFactCategoryIds": [],
+          "selectedUncertaintyCategoryIds": [],
+          "selectedImpressionIds": [],
+          "selectedLeadCandidateIds": [],
+          "actuallyExpressedIds": [],
+          "verifiedIds": []
+        }
+      },
+      "retrieval": {
+        "technique": "weighted-lexical-overlap-v1",
+        "candidates": [
+          {
+            "id": "6b3ed8a2-666f-45bd-91d6-35807008005c:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 0,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 0,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": true,
+            "knowledgeCompatible": false,
+            "relevanceEligible": false,
+            "questionClassification": {
+              "kind": "guest-record-check",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Knowledge version arthur-authored-2 differs from arthur-authored-3."
+          },
+          {
+            "id": "ebca3a2c-904d-46dc-b18b-712b529ef8ef:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 2,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 2,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": true,
+            "knowledgeCompatible": false,
+            "relevanceEligible": true,
+            "questionClassification": {
+              "kind": "checkout-record",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Knowledge version arthur-authored-2 differs from arthur-authored-3."
+          },
+          {
+            "id": "b275aced-8330-4aaf-a41d-f7d4cf8c6d62:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 0,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 0,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": false,
+            "knowledgeCompatible": false,
+            "relevanceEligible": false,
+            "questionClassification": {
+              "kind": "open",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Generated example needs explicit review of its selected knowledge IDs."
+          },
+          {
+            "id": "4dad387e-f9b4-48d9-989b-aaff97c7e899:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 0,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 0,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": false,
+            "knowledgeCompatible": false,
+            "relevanceEligible": false,
+            "questionClassification": {
+              "kind": "open",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Factual review is not approved."
+          },
+          {
+            "id": "6e7ea204-b464-4092-af4c-de6b36185b1b:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 2,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 0,
+              "purpose": true,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": false,
+            "knowledgeCompatible": false,
+            "relevanceEligible": true,
+            "questionClassification": {
+              "kind": "daniel-personal",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Generated wording needs further factual review: Personal acquaintance is not established by selected authored knowledge."
+          }
+        ],
+        "selected": [],
+        "suppliedToModel": false,
+        "summary": "Reviewed examples have stale or unrelated knowledge references.",
+        "sourceCounts": {
+          "loaded": 5,
+          "excludedCurrentTurn": 0
+        }
+      },
+      "responsesDiffer": true,
+      "preference": "B",
+      "explanation": "",
+      "selection": {
+        "origin": "human-override",
+        "text": "I couldn’t say; I have no information about a champagne delivery to Room 407.",
+        "knowledgeIds": [],
+        "leadIds": [],
+        "validation": "developer-override-untrusted",
+        "reviewStatus": "human-override",
+        "reviewedExampleId": null,
+        "humanReviewKey": "55aa2f39-88b3-4f80-af47-fbb67a895362:B"
+      },
+      "timestamp": "2026-11-27T20:21:34.304Z",
+      "contextMode": "continuous",
+      "effectiveContinuation": "human-override",
+      "selectedHumanReviewStatus": null,
+      "authorizationMode": "hybrid",
+      "selectedTrust": {
+        "id": "55aa2f39-88b3-4f80-af47-fbb67a895362",
+        "question": "There was a champagne glass. Did the hotel deliver champagne to the room?",
+        "focusId": null,
+        "status": "untrusted-or-stale-selection",
+        "source": null,
+        "verifiedIds": [],
+        "claimedIds": []
+      },
+      "contextStale": false,
+      "currentExperimentalContext": [
+        {
+          "player": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+          "arthur": "The register lists Daniel Mercer in Room 407, but I don't know if he’s been back. I didn’t see the person leave a particular room, so I can’t connect the visitor to 407."
+        },
+        {
+          "player": "Is room 407 marked as vacant?",
+          "arthur": "Yes. Room 407 is marked vacant and is unlocked for inspection."
+        },
+        {
+          "player": "So if it's vacant, that means whoever was in room 407 must have left their things there when they left.",
+          "arthur": "That may be so, but I can’t tell from the vacancy marking who left the belongings or when. No one else has checked into the room since he left."
+        }
+      ],
+      "humanReviews": [
+        {
+          "version": 1,
+          "npcId": "receptionist",
+          "profileVersion": "arthur-authored-3",
+          "responseContractVersion": 4,
+          "policyMode": "hybrid",
+          "turnId": "55aa2f39-88b3-4f80-af47-fbb67a895362",
+          "arm": "B",
+          "question": "There was a champagne glass. Did the hotel deliver champagne to the room?",
+          "context": [
+            {
+              "player": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+              "arthur": "The register lists Daniel Mercer in Room 407, but I don't know if he’s been back. I didn’t see the person leave a particular room, so I can’t connect the visitor to 407."
+            },
+            {
+              "player": "Is room 407 marked as vacant?",
+              "arthur": "Yes. Room 407 is marked vacant and is unlocked for inspection."
+            },
+            {
+              "player": "So if it's vacant, that means whoever was in room 407 must have left their things there when they left.",
+              "arthur": "That may be so, but I can’t tell from the vacancy marking who left the belongings or when. No one else has checked into the room since he left."
+            }
+          ],
+          "originalRawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [],
+            "subjectId": "room-407",
+            "referencedSubjectIds": [],
+            "contextReference": null,
+            "hypotheticalRelation": null,
+            "responseAct": "clarify",
+            "leadIds": [],
+            "response": "I couldn’t say; I have no information about a champagne delivery to Room 407."
+          },
+          "originalPlan": {
+            "contractVersion": 2,
+            "meaning": "Version-4 semantic proposal.",
+            "questionKind": "room-occupancy",
+            "contextReferences": [],
+            "knowledgeIds": [],
+            "disclosedFactIds": [],
+            "uncertaintyIds": [],
+            "leadIds": [],
+            "purpose": "clarify",
+            "response": "I couldn’t say; I have no information about a champagne delivery to Room 407."
+          },
+          "originalValidation": {
+            "validStructure": false,
+            "status": "rejected",
+            "reason": "No current selected conversational subject supports this reference.",
+            "unsupportedClaims": []
+          },
+          "originalPolicy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "unresolved",
+              "focusId": null,
+              "reason": "No current selected conversational subject supports this reference."
+            },
+            "proposedIntent": "room-occupancy",
+            "effectiveIntent": null,
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [],
+              "selectedUncertaintyCategoryIds": [],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [],
+            "authorizedKnowledgeIds": [],
+            "authorizedLeadIds": [],
+            "decisions": [],
+            "reason": "No current selected conversational subject supports this reference.",
+            "legacyStatus": "rejected",
+            "disagreement": false,
+            "subjectId": null,
+            "renderedText": "“Ask me something specific about the hotel. I will answer what I can confirm.”",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "unresolved-reference"
+          },
+          "originalObjections": [
+            {
+              "kind": "other-structural",
+              "category": "structure",
+              "reason": "No current selected conversational subject supports this reference.",
+              "proposed": "room-occupancy; IDs none",
+              "independentlyDetermined": "focus none (unresolved); no unique intent cue",
+              "correctionMayResolve": true
+            }
+          ],
+          "correction": {
+            "meaning": "Version-4 semantic proposal.",
+            "questionKind": "room-occupancy",
+            "knowledgeIds": [],
+            "purpose": "clarify",
+            "contextReferences": [],
+            "response": "I couldn’t say; I have no information about a champagne delivery to Room 407."
+          },
+          "correctedValidation": {
+            "validStructure": false,
+            "status": "rejected",
+            "reason": "No current selected conversational subject supports this reference.",
+            "unsupportedClaims": []
+          },
+          "correctedPolicy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "unresolved",
+              "focusId": null,
+              "reason": "No current selected conversational subject supports this reference."
+            },
+            "proposedIntent": "room-occupancy",
+            "effectiveIntent": null,
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [],
+              "selectedUncertaintyCategoryIds": [],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [],
+            "authorizedKnowledgeIds": [],
+            "authorizedLeadIds": [],
+            "decisions": [],
+            "reason": "No current selected conversational subject supports this reference.",
+            "legacyStatus": "rejected",
+            "disagreement": false,
+            "subjectId": null,
+            "renderedText": "“Ask me something specific about the hotel. I will answer what I can confirm.”",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "unresolved-reference"
+          },
+          "remainingObjections": [
+            {
+              "kind": "other-structural",
+              "category": "structure",
+              "reason": "No current selected conversational subject supports this reference.",
+              "proposed": "room-occupancy; IDs none",
+              "independentlyDetermined": "focus none (unresolved); no unique intent cue",
+              "correctionMayResolve": true
+            }
+          ],
+          "resolvedObjections": [],
+          "factual": "acceptable",
+          "conversational": "acceptable",
+          "validatorAssessment": "false-rejection",
+          "explanation": "For this Lab test, I consider the response acceptable despite: No current selected conversational subject supports this reference.",
+          "suspectedDefect": "other-structural disagreement between the proposed interpretation and independent policy check.",
+          "knowledgeConfirmed": true,
+          "outcome": "human-accepted-validator-disagreement",
+          "overrideAcknowledged": true,
+          "overrideUsed": true,
+          "selectedContinuation": true,
+          "reviewedExampleEligible": false,
+          "exampleDisposition": "none",
+          "changeKind": "none",
+          "reviewedAt": "2026-11-27T20:21:51.388Z"
+        }
+      ]
+    },
+    {
+      "turnId": "eafeaaf3-7613-4acb-b91e-41c781aac11e",
+      "question": "The bed also wasn't made. When does the room get cleaned for the next guest?",
+      "authoredContext": [
+        {
+          "player": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+          "arthur": "“They came out of the stairway. I did not see them leave a particular room. Room 407 is vacant and open for inspection, but I cannot connect that person to it.”"
+        },
+        {
+          "player": "Is room 407 marked as vacant?",
+          "arthur": "407 is vacant and unlocked for inspection. Fourth floor, three flights up. Please leave everything where you find it."
+        },
+        {
+          "player": "So if it's vacant, that means whoever was in room 407 must have left their things there when they left.",
+          "arthur": "“They came out of the stairway. I did not see them leave a particular room. Room 407 is vacant and open for inspection, but I cannot connect that person to it.”"
+        },
+        {
+          "player": "There was a champagne glass. Did the hotel deliver champagne to the room?",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+          "arthur": "The register lists Daniel Mercer in Room 407, but I don't know if he’s been back. I didn’t see the person leave a particular room, so I can’t connect the visitor to 407."
+        },
+        {
+          "player": "Is room 407 marked as vacant?",
+          "arthur": "Yes. Room 407 is marked vacant and is unlocked for inspection."
+        },
+        {
+          "player": "So if it's vacant, that means whoever was in room 407 must have left their things there when they left.",
+          "arthur": "That may be so, but I can’t tell from the vacancy marking who left the belongings or when. No one else has checked into the room since he left."
+        },
+        {
+          "player": "There was a champagne glass. Did the hotel deliver champagne to the room?",
+          "arthur": "I couldn’t say; I have no information about a champagne delivery to Room 407."
+        }
+      ],
+      "authoredResponse": "“The register lists Daniel Mercer in Room 407. The room is vacant and open for inspection.”",
+      "B": {
+        "response": "I’m afraid I don’t know the hotel’s cleaning schedule for Room 407. A bed left unmade doesn’t tell me when it was last cleaned.",
+        "model": "gpt-6-luna",
+        "origin": "live-model",
+        "plan": {
+          "contractVersion": 2,
+          "meaning": "Version-4 semantic proposal.",
+          "questionKind": "room-occupancy",
+          "contextReferences": [],
+          "knowledgeIds": [],
+          "disclosedFactIds": [],
+          "uncertaintyIds": [],
+          "leadIds": [],
+          "purpose": "clarify",
+          "response": "I’m afraid I don’t know the hotel’s cleaning schedule for Room 407. A bed left unmade doesn’t tell me when it was last cleaned."
+        },
+        "validation": {
+          "validStructure": false,
+          "status": "rejected",
+          "reason": "No current selected conversational subject supports this reference.",
+          "unsupportedClaims": []
+        },
+        "review": null,
+        "reviewStatus": null,
+        "requestCount": 9,
+        "requestLimit": 20,
+        "retrievedExampleIds": [],
+        "usage": {
+          "input_tokens": 3122,
+          "input_tokens_details": {
+            "cache_write_tokens": 3119,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 3119
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 91,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3213
+        },
+        "policy": {
+          "mode": "hybrid",
+          "authoritative": "reusable NPC policy",
+          "migrated": true,
+          "focus": {
+            "status": "unresolved",
+            "focusId": null,
+            "reason": "No current selected conversational subject supports this reference."
+          },
+          "proposedIntent": "room-occupancy",
+          "effectiveIntent": null,
+          "derivedMetadata": {
+            "contractVersion": 2,
+            "source": "authored-index",
+            "selectedFactCategoryIds": [],
+            "selectedUncertaintyCategoryIds": [],
+            "selectedImpressionIds": [],
+            "selectedLeadCandidateIds": [],
+            "actuallyExpressedIds": [],
+            "verifiedIds": []
+          },
+          "relevantKnowledgeIds": [],
+          "authorizedKnowledgeIds": [],
+          "authorizedLeadIds": [],
+          "decisions": [],
+          "reason": "No current selected conversational subject supports this reference.",
+          "legacyStatus": "rejected",
+          "disagreement": false,
+          "subjectId": null,
+          "renderedText": "“Ask me something specific about the hotel. I will answer what I can confirm.”",
+          "generatedProseStatus": "unverified",
+          "metadataGaps": [],
+          "failureCategory": "unresolved-reference"
+        },
+        "serverValidation": {
+          "validStructure": false,
+          "status": "rejected",
+          "reason": "The proposed room-occupancy interpretation lacks independent question and context support.",
+          "unsupportedClaims": [],
+          "intentAssessment": {
+            "status": "unsupported",
+            "localKind": "open",
+            "proposedKind": "room-occupancy",
+            "authorizedKind": null,
+            "reason": "The proposed room-occupancy interpretation lacks independent question and context support."
+          }
+        },
+        "rawPlan": {
+          "contractVersion": 4,
+          "knowledgeIds": [],
+          "subjectId": "room-407",
+          "referencedSubjectIds": [],
+          "contextReference": null,
+          "hypotheticalRelation": null,
+          "responseAct": "clarify",
+          "leadIds": [],
+          "response": "I’m afraid I don’t know the hotel’s cleaning schedule for Room 407. A bed left unmade doesn’t tell me when it was last cleaned."
+        },
+        "normalizedMetadata": {
+          "contractVersion": 2,
+          "source": "authored-index",
+          "selectedFactCategoryIds": [],
+          "selectedUncertaintyCategoryIds": [],
+          "selectedImpressionIds": [],
+          "selectedLeadCandidateIds": [],
+          "actuallyExpressedIds": [],
+          "verifiedIds": []
+        }
+      },
+      "C": {
+        "response": "I'm afraid I don't know the hotel's cleaning schedule for Room 407.",
+        "model": "gpt-6-luna",
+        "origin": "live-model",
+        "plan": {
+          "contractVersion": 2,
+          "meaning": "Version-4 semantic proposal.",
+          "questionKind": "room-occupancy",
+          "contextReferences": [],
+          "knowledgeIds": [],
+          "disclosedFactIds": [],
+          "uncertaintyIds": [],
+          "leadIds": [],
+          "purpose": "clarify",
+          "response": "I'm afraid I don't know the hotel's cleaning schedule for Room 407."
+        },
+        "validation": {
+          "validStructure": false,
+          "status": "rejected",
+          "reason": "No current selected conversational subject supports this reference.",
+          "unsupportedClaims": []
+        },
+        "review": null,
+        "reviewStatus": null,
+        "requestCount": 10,
+        "requestLimit": 20,
+        "retrievedExampleIds": [],
+        "usage": {
+          "input_tokens": 3122,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 3119
+          },
+          "output_tokens": 73,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3195
+        },
+        "policy": {
+          "mode": "hybrid",
+          "authoritative": "reusable NPC policy",
+          "migrated": true,
+          "focus": {
+            "status": "unresolved",
+            "focusId": null,
+            "reason": "No current selected conversational subject supports this reference."
+          },
+          "proposedIntent": "room-occupancy",
+          "effectiveIntent": null,
+          "derivedMetadata": {
+            "contractVersion": 2,
+            "source": "authored-index",
+            "selectedFactCategoryIds": [],
+            "selectedUncertaintyCategoryIds": [],
+            "selectedImpressionIds": [],
+            "selectedLeadCandidateIds": [],
+            "actuallyExpressedIds": [],
+            "verifiedIds": []
+          },
+          "relevantKnowledgeIds": [],
+          "authorizedKnowledgeIds": [],
+          "authorizedLeadIds": [],
+          "decisions": [],
+          "reason": "No current selected conversational subject supports this reference.",
+          "legacyStatus": "rejected",
+          "disagreement": false,
+          "subjectId": null,
+          "renderedText": "“Ask me something specific about the hotel. I will answer what I can confirm.”",
+          "generatedProseStatus": "unverified",
+          "metadataGaps": [],
+          "failureCategory": "unresolved-reference"
+        },
+        "serverValidation": {
+          "validStructure": false,
+          "status": "rejected",
+          "reason": "The proposed room-occupancy interpretation lacks independent question and context support.",
+          "unsupportedClaims": [],
+          "intentAssessment": {
+            "status": "unsupported",
+            "localKind": "open",
+            "proposedKind": "room-occupancy",
+            "authorizedKind": null,
+            "reason": "The proposed room-occupancy interpretation lacks independent question and context support."
+          }
+        },
+        "rawPlan": {
+          "contractVersion": 4,
+          "knowledgeIds": [],
+          "subjectId": "room-407",
+          "referencedSubjectIds": [],
+          "contextReference": null,
+          "hypotheticalRelation": null,
+          "responseAct": "clarify",
+          "leadIds": [],
+          "response": "I'm afraid I don't know the hotel's cleaning schedule for Room 407."
+        },
+        "normalizedMetadata": {
+          "contractVersion": 2,
+          "source": "authored-index",
+          "selectedFactCategoryIds": [],
+          "selectedUncertaintyCategoryIds": [],
+          "selectedImpressionIds": [],
+          "selectedLeadCandidateIds": [],
+          "actuallyExpressedIds": [],
+          "verifiedIds": []
+        }
+      },
+      "retrieval": {
+        "technique": "weighted-lexical-overlap-v1",
+        "candidates": [
+          {
+            "id": "6b3ed8a2-666f-45bd-91d6-35807008005c:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 3,
+            "signals": {
+              "questionTokens": 1,
+              "contextTokens": 0,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": true,
+            "knowledgeCompatible": false,
+            "relevanceEligible": true,
+            "questionClassification": {
+              "kind": "guest-record-check",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Knowledge version arthur-authored-2 differs from arthur-authored-3."
+          },
+          {
+            "id": "ebca3a2c-904d-46dc-b18b-712b529ef8ef:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 2,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 2,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": true,
+            "knowledgeCompatible": false,
+            "relevanceEligible": true,
+            "questionClassification": {
+              "kind": "checkout-record",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Knowledge version arthur-authored-2 differs from arthur-authored-3."
+          },
+          {
+            "id": "b275aced-8330-4aaf-a41d-f7d4cf8c6d62:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 0,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 0,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": false,
+            "knowledgeCompatible": false,
+            "relevanceEligible": false,
+            "questionClassification": {
+              "kind": "open",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Generated example needs explicit review of its selected knowledge IDs."
+          },
+          {
+            "id": "4dad387e-f9b4-48d9-989b-aaff97c7e899:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 0,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 0,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": false,
+            "knowledgeCompatible": false,
+            "relevanceEligible": false,
+            "questionClassification": {
+              "kind": "open",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Factual review is not approved."
+          },
+          {
+            "id": "6e7ea204-b464-4092-af4c-de6b36185b1b:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 2,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 0,
+              "purpose": true,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": false,
+            "knowledgeCompatible": false,
+            "relevanceEligible": true,
+            "questionClassification": {
+              "kind": "daniel-personal",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Generated wording needs further factual review: Personal acquaintance is not established by selected authored knowledge."
+          }
+        ],
+        "selected": [],
+        "suppliedToModel": false,
+        "summary": "Reviewed examples have stale or unrelated knowledge references.",
+        "sourceCounts": {
+          "loaded": 5,
+          "excludedCurrentTurn": 0
+        }
+      },
+      "responsesDiffer": true,
+      "preference": "C",
+      "explanation": "",
+      "selection": {
+        "origin": "human-override",
+        "text": "All rooms are cleaned by noon once someone has checked out. ",
+        "knowledgeIds": [],
+        "leadIds": [],
+        "validation": "developer-override-untrusted",
+        "reviewStatus": "human-override",
+        "reviewedExampleId": null,
+        "humanReviewKey": "eafeaaf3-7613-4acb-b91e-41c781aac11e:C"
+      },
+      "timestamp": "2026-11-27T20:22:19.532Z",
+      "contextMode": "continuous",
+      "effectiveContinuation": "human-override",
+      "selectedHumanReviewStatus": null,
+      "authorizationMode": "hybrid",
+      "selectedTrust": {
+        "id": "eafeaaf3-7613-4acb-b91e-41c781aac11e",
+        "question": "The bed also wasn't made. When does the room get cleaned for the next guest?",
+        "focusId": null,
+        "status": "untrusted-or-stale-selection",
+        "source": null,
+        "verifiedIds": [],
+        "claimedIds": []
+      },
+      "contextStale": false,
+      "currentExperimentalContext": [
+        {
+          "player": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+          "arthur": "The register lists Daniel Mercer in Room 407, but I don't know if he’s been back. I didn’t see the person leave a particular room, so I can’t connect the visitor to 407."
+        },
+        {
+          "player": "Is room 407 marked as vacant?",
+          "arthur": "Yes. Room 407 is marked vacant and is unlocked for inspection."
+        },
+        {
+          "player": "So if it's vacant, that means whoever was in room 407 must have left their things there when they left.",
+          "arthur": "That may be so, but I can’t tell from the vacancy marking who left the belongings or when. No one else has checked into the room since he left."
+        },
+        {
+          "player": "There was a champagne glass. Did the hotel deliver champagne to the room?",
+          "arthur": "I couldn’t say; I have no information about a champagne delivery to Room 407."
+        }
+      ],
+      "humanReviews": [
+        {
+          "version": 1,
+          "npcId": "receptionist",
+          "profileVersion": "arthur-authored-3",
+          "responseContractVersion": 4,
+          "policyMode": "hybrid",
+          "turnId": "eafeaaf3-7613-4acb-b91e-41c781aac11e",
+          "arm": "C",
+          "question": "The bed also wasn't made. When does the room get cleaned for the next guest?",
+          "context": [
+            {
+              "player": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+              "arthur": "The register lists Daniel Mercer in Room 407, but I don't know if he’s been back. I didn’t see the person leave a particular room, so I can’t connect the visitor to 407."
+            },
+            {
+              "player": "Is room 407 marked as vacant?",
+              "arthur": "Yes. Room 407 is marked vacant and is unlocked for inspection."
+            },
+            {
+              "player": "So if it's vacant, that means whoever was in room 407 must have left their things there when they left.",
+              "arthur": "That may be so, but I can’t tell from the vacancy marking who left the belongings or when. No one else has checked into the room since he left."
+            },
+            {
+              "player": "There was a champagne glass. Did the hotel deliver champagne to the room?",
+              "arthur": "I couldn’t say; I have no information about a champagne delivery to Room 407."
+            }
+          ],
+          "originalRawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [],
+            "subjectId": "room-407",
+            "referencedSubjectIds": [],
+            "contextReference": null,
+            "hypotheticalRelation": null,
+            "responseAct": "clarify",
+            "leadIds": [],
+            "response": "I'm afraid I don't know the hotel's cleaning schedule for Room 407."
+          },
+          "originalPlan": {
+            "contractVersion": 2,
+            "meaning": "Version-4 semantic proposal.",
+            "questionKind": "room-occupancy",
+            "contextReferences": [],
+            "knowledgeIds": [],
+            "disclosedFactIds": [],
+            "uncertaintyIds": [],
+            "leadIds": [],
+            "purpose": "clarify",
+            "response": "I'm afraid I don't know the hotel's cleaning schedule for Room 407."
+          },
+          "originalValidation": {
+            "validStructure": false,
+            "status": "rejected",
+            "reason": "No current selected conversational subject supports this reference.",
+            "unsupportedClaims": []
+          },
+          "originalPolicy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "unresolved",
+              "focusId": null,
+              "reason": "No current selected conversational subject supports this reference."
+            },
+            "proposedIntent": "room-occupancy",
+            "effectiveIntent": null,
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [],
+              "selectedUncertaintyCategoryIds": [],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [],
+            "authorizedKnowledgeIds": [],
+            "authorizedLeadIds": [],
+            "decisions": [],
+            "reason": "No current selected conversational subject supports this reference.",
+            "legacyStatus": "rejected",
+            "disagreement": false,
+            "subjectId": null,
+            "renderedText": "“Ask me something specific about the hotel. I will answer what I can confirm.”",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "unresolved-reference"
+          },
+          "originalObjections": [
+            {
+              "kind": "other-structural",
+              "category": "structure",
+              "reason": "No current selected conversational subject supports this reference.",
+              "proposed": "room-occupancy; IDs none",
+              "independentlyDetermined": "focus none (unresolved); no unique intent cue",
+              "correctionMayResolve": true
+            }
+          ],
+          "correction": {
+            "meaning": "Version-4 semantic proposal.",
+            "questionKind": "room-occupancy",
+            "knowledgeIds": [],
+            "purpose": "clarify",
+            "contextReferences": [],
+            "response": "All rooms are cleaned by noon once someone has checked out. "
+          },
+          "correctedValidation": {
+            "validStructure": false,
+            "status": "rejected",
+            "reason": "No current selected conversational subject supports this reference.",
+            "unsupportedClaims": []
+          },
+          "correctedPolicy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "unresolved",
+              "focusId": null,
+              "reason": "No current selected conversational subject supports this reference."
+            },
+            "proposedIntent": "room-occupancy",
+            "effectiveIntent": null,
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [],
+              "selectedUncertaintyCategoryIds": [],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [],
+            "authorizedKnowledgeIds": [],
+            "authorizedLeadIds": [],
+            "decisions": [],
+            "reason": "No current selected conversational subject supports this reference.",
+            "legacyStatus": "rejected",
+            "disagreement": false,
+            "subjectId": null,
+            "renderedText": "“Ask me something specific about the hotel. I will answer what I can confirm.”",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "unresolved-reference"
+          },
+          "remainingObjections": [
+            {
+              "kind": "other-structural",
+              "category": "structure",
+              "reason": "No current selected conversational subject supports this reference.",
+              "proposed": "room-occupancy; IDs none",
+              "independentlyDetermined": "focus none (unresolved); no unique intent cue",
+              "correctionMayResolve": true
+            }
+          ],
+          "resolvedObjections": [],
+          "factual": "acceptable",
+          "conversational": "acceptable",
+          "validatorAssessment": "false-rejection",
+          "explanation": "For this Lab test, I consider the response acceptable despite: No current selected conversational subject supports this reference.",
+          "suspectedDefect": "other-structural disagreement between the proposed interpretation and independent policy check.",
+          "knowledgeConfirmed": true,
+          "outcome": "human-accepted-validator-disagreement",
+          "overrideAcknowledged": true,
+          "overrideUsed": true,
+          "selectedContinuation": true,
+          "reviewedExampleEligible": false,
+          "exampleDisposition": "none",
+          "changeKind": "wording",
+          "reviewedAt": "2026-11-27T20:23:02.567Z"
+        }
+      ]
+    },
+    {
+      "turnId": "cedc5bf4-6280-4641-a9bb-a39040e168b9",
+      "question": "I found some pictures in the room. Do any of the photos stand out to you? Do you recognize anything from any of the photos?",
+      "authoredContext": [
+        {
+          "player": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+          "arthur": "“They came out of the stairway. I did not see them leave a particular room. Room 407 is vacant and open for inspection, but I cannot connect that person to it.”"
+        },
+        {
+          "player": "Is room 407 marked as vacant?",
+          "arthur": "407 is vacant and unlocked for inspection. Fourth floor, three flights up. Please leave everything where you find it."
+        },
+        {
+          "player": "So if it's vacant, that means whoever was in room 407 must have left their things there when they left.",
+          "arthur": "“They came out of the stairway. I did not see them leave a particular room. Room 407 is vacant and open for inspection, but I cannot connect that person to it.”"
+        },
+        {
+          "player": "There was a champagne glass. Did the hotel deliver champagne to the room?",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        },
+        {
+          "player": "The bed also wasn't made. When does the room get cleaned for the next guest?",
+          "arthur": "“The register lists Daniel Mercer in Room 407. The room is vacant and open for inspection.”"
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+          "arthur": "The register lists Daniel Mercer in Room 407, but I don't know if he’s been back. I didn’t see the person leave a particular room, so I can’t connect the visitor to 407."
+        },
+        {
+          "player": "Is room 407 marked as vacant?",
+          "arthur": "Yes. Room 407 is marked vacant and is unlocked for inspection."
+        },
+        {
+          "player": "So if it's vacant, that means whoever was in room 407 must have left their things there when they left.",
+          "arthur": "That may be so, but I can’t tell from the vacancy marking who left the belongings or when. No one else has checked into the room since he left."
+        },
+        {
+          "player": "There was a champagne glass. Did the hotel deliver champagne to the room?",
+          "arthur": "I couldn’t say; I have no information about a champagne delivery to Room 407."
+        },
+        {
+          "player": "The bed also wasn't made. When does the room get cleaned for the next guest?",
+          "arthur": "All rooms are cleaned by noon once someone has checked out. "
+        }
+      ],
+      "authoredResponse": "“I am not sure what you mean. Could you ask me more plainly?”",
+      "B": {
+        "response": "I haven’t seen the pictures, so I can’t say whether anything in them looks familiar.",
+        "model": "gpt-6-luna",
+        "origin": "live-model",
+        "plan": {
+          "contractVersion": 2,
+          "meaning": "Version-4 semantic proposal.",
+          "questionKind": "room-occupancy",
+          "contextReferences": [],
+          "knowledgeIds": [],
+          "disclosedFactIds": [],
+          "uncertaintyIds": [],
+          "leadIds": [],
+          "purpose": "clarify",
+          "response": "I haven’t seen the pictures, so I can’t say whether anything in them looks familiar."
+        },
+        "validation": {
+          "validStructure": false,
+          "status": "rejected",
+          "reason": "No current selected conversational subject supports this reference.",
+          "unsupportedClaims": []
+        },
+        "review": null,
+        "reviewStatus": null,
+        "requestCount": 11,
+        "requestLimit": 20,
+        "retrievedExampleIds": [],
+        "usage": {
+          "input_tokens": 3202,
+          "input_tokens_details": {
+            "cache_write_tokens": 3199,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 3199
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 78,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3280
+        },
+        "policy": {
+          "mode": "hybrid",
+          "authoritative": "reusable NPC policy",
+          "migrated": true,
+          "focus": {
+            "status": "unresolved",
+            "focusId": null,
+            "reason": "No current selected conversational subject supports this reference."
+          },
+          "proposedIntent": "room-occupancy",
+          "effectiveIntent": null,
+          "derivedMetadata": {
+            "contractVersion": 2,
+            "source": "authored-index",
+            "selectedFactCategoryIds": [],
+            "selectedUncertaintyCategoryIds": [],
+            "selectedImpressionIds": [],
+            "selectedLeadCandidateIds": [],
+            "actuallyExpressedIds": [],
+            "verifiedIds": []
+          },
+          "relevantKnowledgeIds": [],
+          "authorizedKnowledgeIds": [],
+          "authorizedLeadIds": [],
+          "decisions": [],
+          "reason": "No current selected conversational subject supports this reference.",
+          "legacyStatus": "rejected",
+          "disagreement": false,
+          "subjectId": null,
+          "renderedText": "“Ask me something specific about the hotel. I will answer what I can confirm.”",
+          "generatedProseStatus": "unverified",
+          "metadataGaps": [],
+          "failureCategory": "unresolved-reference"
+        },
+        "serverValidation": {
+          "validStructure": false,
+          "status": "rejected",
+          "reason": "The proposed room-occupancy interpretation lacks independent question and context support.",
+          "unsupportedClaims": [],
+          "intentAssessment": {
+            "status": "unsupported",
+            "localKind": "open",
+            "proposedKind": "room-occupancy",
+            "authorizedKind": null,
+            "reason": "The proposed room-occupancy interpretation lacks independent question and context support."
+          }
+        },
+        "rawPlan": {
+          "contractVersion": 4,
+          "knowledgeIds": [],
+          "subjectId": "room-407",
+          "referencedSubjectIds": [],
+          "contextReference": null,
+          "hypotheticalRelation": null,
+          "responseAct": "clarify",
+          "leadIds": [],
+          "response": "I haven’t seen the pictures, so I can’t say whether anything in them looks familiar."
+        },
+        "normalizedMetadata": {
+          "contractVersion": 2,
+          "source": "authored-index",
+          "selectedFactCategoryIds": [],
+          "selectedUncertaintyCategoryIds": [],
+          "selectedImpressionIds": [],
+          "selectedLeadCandidateIds": [],
+          "actuallyExpressedIds": [],
+          "verifiedIds": []
+        }
+      },
+      "C": {
+        "response": "I haven’t seen the photographs, so I can’t say whether anything stands out or is recognizable. Could you describe one of them?",
+        "model": "gpt-6-luna",
+        "origin": "live-model",
+        "plan": {
+          "contractVersion": 2,
+          "meaning": "Version-4 semantic proposal.",
+          "questionKind": "room-occupancy",
+          "contextReferences": [
+            4
+          ],
+          "knowledgeIds": [],
+          "disclosedFactIds": [],
+          "uncertaintyIds": [],
+          "leadIds": [],
+          "purpose": "clarify",
+          "response": "I haven’t seen the photographs, so I can’t say whether anything stands out or is recognizable. Could you describe one of them?"
+        },
+        "validation": {
+          "validStructure": false,
+          "status": "rejected",
+          "reason": "No current selected conversational subject supports this reference.",
+          "unsupportedClaims": []
+        },
+        "review": null,
+        "reviewStatus": null,
+        "requestCount": 12,
+        "requestLimit": 20,
+        "retrievedExampleIds": [],
+        "usage": {
+          "input_tokens": 3202,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 3199
+          },
+          "output_tokens": 86,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3288
+        },
+        "policy": {
+          "mode": "hybrid",
+          "authoritative": "reusable NPC policy",
+          "migrated": true,
+          "focus": {
+            "status": "unresolved",
+            "focusId": null,
+            "reason": "No current selected conversational subject supports this reference."
+          },
+          "proposedIntent": "room-occupancy",
+          "effectiveIntent": null,
+          "derivedMetadata": {
+            "contractVersion": 2,
+            "source": "authored-index",
+            "selectedFactCategoryIds": [],
+            "selectedUncertaintyCategoryIds": [],
+            "selectedImpressionIds": [],
+            "selectedLeadCandidateIds": [],
+            "actuallyExpressedIds": [],
+            "verifiedIds": []
+          },
+          "relevantKnowledgeIds": [],
+          "authorizedKnowledgeIds": [],
+          "authorizedLeadIds": [],
+          "decisions": [],
+          "reason": "No current selected conversational subject supports this reference.",
+          "legacyStatus": "rejected",
+          "disagreement": false,
+          "subjectId": null,
+          "renderedText": "“Ask me something specific about the hotel. I will answer what I can confirm.”",
+          "generatedProseStatus": "unverified",
+          "metadataGaps": [],
+          "failureCategory": "unresolved-reference"
+        },
+        "serverValidation": {
+          "validStructure": false,
+          "status": "rejected",
+          "reason": "The proposed room-occupancy interpretation lacks independent question and context support.",
+          "unsupportedClaims": [],
+          "intentAssessment": {
+            "status": "unsupported",
+            "localKind": "open",
+            "proposedKind": "room-occupancy",
+            "authorizedKind": null,
+            "reason": "The proposed room-occupancy interpretation lacks independent question and context support."
+          }
+        },
+        "rawPlan": {
+          "contractVersion": 4,
+          "knowledgeIds": [],
+          "subjectId": "room-407",
+          "referencedSubjectIds": [],
+          "contextReference": 4,
+          "hypotheticalRelation": null,
+          "responseAct": "clarify",
+          "leadIds": [],
+          "response": "I haven’t seen the photographs, so I can’t say whether anything stands out or is recognizable. Could you describe one of them?"
+        },
+        "normalizedMetadata": {
+          "contractVersion": 2,
+          "source": "authored-index",
+          "selectedFactCategoryIds": [],
+          "selectedUncertaintyCategoryIds": [],
+          "selectedImpressionIds": [],
+          "selectedLeadCandidateIds": [],
+          "actuallyExpressedIds": [],
+          "verifiedIds": []
+        }
+      },
+      "retrieval": {
+        "technique": "weighted-lexical-overlap-v1",
+        "candidates": [
+          {
+            "id": "6b3ed8a2-666f-45bd-91d6-35807008005c:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 0,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 0,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": true,
+            "knowledgeCompatible": false,
+            "relevanceEligible": false,
+            "questionClassification": {
+              "kind": "guest-record-check",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Knowledge version arthur-authored-2 differs from arthur-authored-3."
+          },
+          {
+            "id": "ebca3a2c-904d-46dc-b18b-712b529ef8ef:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 4,
+            "signals": {
+              "questionTokens": 1,
+              "contextTokens": 1,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": true,
+            "knowledgeCompatible": false,
+            "relevanceEligible": true,
+            "questionClassification": {
+              "kind": "checkout-record",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Knowledge version arthur-authored-2 differs from arthur-authored-3."
+          },
+          {
+            "id": "b275aced-8330-4aaf-a41d-f7d4cf8c6d62:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 0,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 0,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": false,
+            "knowledgeCompatible": false,
+            "relevanceEligible": false,
+            "questionClassification": {
+              "kind": "open",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Generated example needs explicit review of its selected knowledge IDs."
+          },
+          {
+            "id": "4dad387e-f9b4-48d9-989b-aaff97c7e899:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 1,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 1,
+              "purpose": false,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": false,
+            "knowledgeCompatible": false,
+            "relevanceEligible": false,
+            "questionClassification": {
+              "kind": "open",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Factual review is not approved."
+          },
+          {
+            "id": "6e7ea204-b464-4092-af4c-de6b36185b1b:ai-with-examples",
+            "selected": false,
+            "suppliedToModel": false,
+            "score": 2,
+            "signals": {
+              "questionTokens": 0,
+              "contextTokens": 0,
+              "purpose": true,
+              "knowledgeIds": 0
+            },
+            "reviewEligible": false,
+            "knowledgeCompatible": false,
+            "relevanceEligible": true,
+            "questionClassification": {
+              "kind": "daniel-personal",
+              "compatible": false,
+              "reason": "Not screened: review or knowledge ineligible."
+            },
+            "reason": "Generated wording needs further factual review: Personal acquaintance is not established by selected authored knowledge."
+          }
+        ],
+        "selected": [],
+        "suppliedToModel": false,
+        "summary": "Reviewed examples have stale or unrelated knowledge references.",
+        "sourceCounts": {
+          "loaded": 5,
+          "excludedCurrentTurn": 0
+        }
+      },
+      "responsesDiffer": true,
+      "preference": "C",
+      "explanation": "",
+      "selection": {
+        "origin": "human-override",
+        "text": "I haven’t seen the photographs, so I can’t say whether anything stands out or is recognizable. ",
+        "knowledgeIds": [],
+        "leadIds": [],
+        "validation": "developer-override-untrusted",
+        "reviewStatus": "human-override",
+        "reviewedExampleId": null,
+        "humanReviewKey": "cedc5bf4-6280-4641-a9bb-a39040e168b9:C"
+      },
+      "timestamp": "2026-11-27T20:23:43.417Z",
+      "contextMode": "continuous",
+      "effectiveContinuation": "human-override",
+      "selectedHumanReviewStatus": null,
+      "authorizationMode": "hybrid",
+      "selectedTrust": {
+        "id": "cedc5bf4-6280-4641-a9bb-a39040e168b9",
+        "question": "I found some pictures in the room. Do any of the photos stand out to you? Do you recognize anything from any of the photos?",
+        "focusId": null,
+        "status": "untrusted-or-stale-selection",
+        "source": null,
+        "verifiedIds": [],
+        "claimedIds": []
+      },
+      "contextStale": false,
+      "currentExperimentalContext": [
+        {
+          "player": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+          "arthur": "The register lists Daniel Mercer in Room 407, but I don't know if he’s been back. I didn’t see the person leave a particular room, so I can’t connect the visitor to 407."
+        },
+        {
+          "player": "Is room 407 marked as vacant?",
+          "arthur": "Yes. Room 407 is marked vacant and is unlocked for inspection."
+        },
+        {
+          "player": "So if it's vacant, that means whoever was in room 407 must have left their things there when they left.",
+          "arthur": "That may be so, but I can’t tell from the vacancy marking who left the belongings or when. No one else has checked into the room since he left."
+        },
+        {
+          "player": "There was a champagne glass. Did the hotel deliver champagne to the room?",
+          "arthur": "I couldn’t say; I have no information about a champagne delivery to Room 407."
+        },
+        {
+          "player": "The bed also wasn't made. When does the room get cleaned for the next guest?",
+          "arthur": "All rooms are cleaned by noon once someone has checked out. "
+        }
+      ],
+      "humanReviews": [
+        {
+          "version": 1,
+          "npcId": "receptionist",
+          "profileVersion": "arthur-authored-3",
+          "responseContractVersion": 4,
+          "policyMode": "hybrid",
+          "turnId": "cedc5bf4-6280-4641-a9bb-a39040e168b9",
+          "arm": "C",
+          "question": "I found some pictures in the room. Do any of the photos stand out to you? Do you recognize anything from any of the photos?",
+          "context": [
+            {
+              "player": "You said the room is vacant, but I found some belongings in there. Do you think the person from Room 407 might be back?",
+              "arthur": "The register lists Daniel Mercer in Room 407, but I don't know if he’s been back. I didn’t see the person leave a particular room, so I can’t connect the visitor to 407."
+            },
+            {
+              "player": "Is room 407 marked as vacant?",
+              "arthur": "Yes. Room 407 is marked vacant and is unlocked for inspection."
+            },
+            {
+              "player": "So if it's vacant, that means whoever was in room 407 must have left their things there when they left.",
+              "arthur": "That may be so, but I can’t tell from the vacancy marking who left the belongings or when. No one else has checked into the room since he left."
+            },
+            {
+              "player": "There was a champagne glass. Did the hotel deliver champagne to the room?",
+              "arthur": "I couldn’t say; I have no information about a champagne delivery to Room 407."
+            },
+            {
+              "player": "The bed also wasn't made. When does the room get cleaned for the next guest?",
+              "arthur": "All rooms are cleaned by noon once someone has checked out. "
+            }
+          ],
+          "originalRawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [],
+            "subjectId": "room-407",
+            "referencedSubjectIds": [],
+            "contextReference": 4,
+            "hypotheticalRelation": null,
+            "responseAct": "clarify",
+            "leadIds": [],
+            "response": "I haven’t seen the photographs, so I can’t say whether anything stands out or is recognizable. Could you describe one of them?"
+          },
+          "originalPlan": {
+            "contractVersion": 2,
+            "meaning": "Version-4 semantic proposal.",
+            "questionKind": "room-occupancy",
+            "contextReferences": [
+              4
+            ],
+            "knowledgeIds": [],
+            "disclosedFactIds": [],
+            "uncertaintyIds": [],
+            "leadIds": [],
+            "purpose": "clarify",
+            "response": "I haven’t seen the photographs, so I can’t say whether anything stands out or is recognizable. Could you describe one of them?"
+          },
+          "originalValidation": {
+            "validStructure": false,
+            "status": "rejected",
+            "reason": "No current selected conversational subject supports this reference.",
+            "unsupportedClaims": []
+          },
+          "originalPolicy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "unresolved",
+              "focusId": null,
+              "reason": "No current selected conversational subject supports this reference."
+            },
+            "proposedIntent": "room-occupancy",
+            "effectiveIntent": null,
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [],
+              "selectedUncertaintyCategoryIds": [],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [],
+            "authorizedKnowledgeIds": [],
+            "authorizedLeadIds": [],
+            "decisions": [],
+            "reason": "No current selected conversational subject supports this reference.",
+            "legacyStatus": "rejected",
+            "disagreement": false,
+            "subjectId": null,
+            "renderedText": "“Ask me something specific about the hotel. I will answer what I can confirm.”",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "unresolved-reference"
+          },
+          "originalObjections": [
+            {
+              "kind": "other-structural",
+              "category": "structure",
+              "reason": "No current selected conversational subject supports this reference.",
+              "proposed": "room-occupancy; IDs none",
+              "independentlyDetermined": "focus none (unresolved); no unique intent cue",
+              "correctionMayResolve": true
+            }
+          ],
+          "correction": {
+            "meaning": "Version-4 semantic proposal.",
+            "questionKind": "room-occupancy",
+            "knowledgeIds": [],
+            "purpose": "clarify",
+            "contextReferences": [
+              4
+            ],
+            "response": "I haven’t seen the photographs, so I can’t say whether anything stands out or is recognizable. "
+          },
+          "correctedValidation": {
+            "validStructure": false,
+            "status": "rejected",
+            "reason": "No current selected conversational subject supports this reference.",
+            "unsupportedClaims": []
+          },
+          "correctedPolicy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "unresolved",
+              "focusId": null,
+              "reason": "No current selected conversational subject supports this reference."
+            },
+            "proposedIntent": "room-occupancy",
+            "effectiveIntent": null,
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [],
+              "selectedUncertaintyCategoryIds": [],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [],
+            "authorizedKnowledgeIds": [],
+            "authorizedLeadIds": [],
+            "decisions": [],
+            "reason": "No current selected conversational subject supports this reference.",
+            "legacyStatus": "rejected",
+            "disagreement": false,
+            "subjectId": null,
+            "renderedText": "“Ask me something specific about the hotel. I will answer what I can confirm.”",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "unresolved-reference"
+          },
+          "remainingObjections": [
+            {
+              "kind": "other-structural",
+              "category": "structure",
+              "reason": "No current selected conversational subject supports this reference.",
+              "proposed": "room-occupancy; IDs none",
+              "independentlyDetermined": "focus none (unresolved); no unique intent cue",
+              "correctionMayResolve": true
+            }
+          ],
+          "resolvedObjections": [],
+          "factual": "acceptable",
+          "conversational": "acceptable",
+          "validatorAssessment": "false-rejection",
+          "explanation": "For this Lab test, I consider the response acceptable despite: No current selected conversational subject supports this reference.",
+          "suspectedDefect": "other-structural disagreement between the proposed interpretation and independent policy check.",
+          "knowledgeConfirmed": true,
+          "outcome": "human-accepted-validator-disagreement",
+          "overrideAcknowledged": true,
+          "overrideUsed": true,
+          "selectedContinuation": true,
+          "reviewedExampleEligible": false,
+          "exampleDisposition": "none",
+          "changeKind": "wording",
+          "reviewedAt": "2026-11-27T20:24:30.692Z"
+        }
+      ]
+    }
+  ],
+  "humanReviewMetrics": {
+    "originalAccepted": 4,
+    "originalRejected": 8,
+    "humanAcceptable": 6,
+    "humanUnacceptable": 0,
+    "reEvaluatedAccepted": 2,
+    "overrides": 4,
+    "unresolvedDisagreements": 4,
+    "humanFalseRejections": 4,
+    "humanFalseAcceptances": 0,
+    "assessedValidatorDecisions": 4,
+    "disagreementRate": 1,
+    "unreviewed": 6,
+    "approvedExamples": 4
+  }
+}

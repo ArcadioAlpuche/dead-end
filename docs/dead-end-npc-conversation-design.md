@@ -2,11 +2,15 @@
 
 **Status:** Established design direction. This document describes the intended conversation experience and its authority boundaries; it does not claim that the current M3 prototype understands arbitrary language. See the [game design bible](game-design.md) for overall game direction and [architecture](architecture.md) for implemented behavior.
 
+**Current Arthur canon:** [Phase 8S](npc-policy-phase8s.md) establishes that the register lists Daniel Mercer in Room 407 and Arthur may disclose the room assignment. [Phase 8P](npc-policy-phase8p.md) supersedes earlier Phase 2B/2C/8E examples below that say Arthur did not witness any hotel exit. He witnessed an unidentified visitor leave the hotel, but not Daniel's departure; the visitor's identity, room of origin, and later destination remain unknown. The register has no recorded checkout time. Earlier descriptions of unknown Room 407 occupancy are historical implementation notes, not current canon.
+
 ## Player conversation
 
 Players type questions and statements in their own words. Predefined dialogue choices must not become the required way to speak with an NPC. Explicit controls may help players confirm consequential actions, but they are not a replacement for free-form conversation.
 
 An NPC should interpret conversational meaning in context: follow-up questions, pronouns and other references to earlier statements, and connections among case facts the speaker could know. The interpretation should preserve the player's intent. Uncertain phrasing calls for clarification; it must not silently become an accusation, disclosure, consent, or other commitment. A useful response to an unsupported question should stay in character without claiming unestablished facts.
+
+An investigative reply may combine the direct answer, relevant supporting information, and an appropriate suggestion. It should not force a separate question for every ordinary fact. A suggestion is not evidence of a connection, and no reply should add unrelated or restricted information. The player's challenge is interpreting evidence and testimony, finding contradictions, and deciding what to do.
 
 ## NPC identity, knowledge, and memory
 
@@ -59,7 +63,7 @@ The Phase 2B browser correction also accepts “Did Daniel checkout?” as a spe
 
 The approved setting is autumn 1947 in postwar America during the early Cold War. The exact opening date, city and region remain unresolved. A small deterministic pre-dispatch boundary clarifies complete questions about representative later concepts or years after 1947; it does not supply historical answers or assume that events earlier in 1947 have occurred. Each NPC explicitly declares understood languages, currently English only. A few exact other-language examples receive an unsupported-language clarification. Unrecognized text is not assigned a language speculatively, and no translation or multilingual conversation is implemented. These boundaries prevent unsupported text from reaching either the authored response adapter or any future optional AI adapter. They do not create anachronistic NPC memory or new story facts.
 
-Authored topic stances already distinguish Arthur's direct sighting from Evelyn's claim and Thomas Bell's evasion. A statement in dialogue remains attributed testimony, not a verified case fact. Arthur is a guarded hotel employee who suspects questionable activity but avoids involvement; this does not make him a conspirator. He has not identified the midnight visitor as Daniel. A possible hurried appearance is not yet part of his established testimony; this phase does not add it to dialogue or evidence.
+Authored topic stances distinguish Arthur's direct sighting and hotel-record report from Evelyn's claim and Thomas Bell's evasion. A statement in dialogue remains attributed testimony, not a verified case fact. Phase 8E establishes Arthur as a cooperative, careful receptionist without a concealment motive. He reports a register entry marking Daniel checked out, an empty processing-clerk initials box, and his lack of firsthand departure knowledge. His impression that an unidentified stairway visitor moved quickly is subjective; it does not identify the person or establish flight, crime, or a hotel exit. The earlier Phase 2C account lacked these later-approved details.
 
 ### Phase 2D bounded natural fallbacks
 
