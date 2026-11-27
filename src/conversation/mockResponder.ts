@@ -4,6 +4,8 @@ export const mockResponder: ConversationResponder = {
     async respond(request) {
         if (request.topic === 'accusation') return 'An accusation. I will remember that.';
         if (request.topic === 'account') return 'Here is what I can tell you.';
+        if (request.topic === 'checkout') return 'Here is what the register shows.';
+        if (request.topic === 'checkout-detail') return 'There is one incomplete field in that entry.';
         if (request.topic === 'room') return 'About the room:';
         if (request.topic === 'register') return 'About the register:';
         if (request.topic === 'assignment') return 'About the assignment:';

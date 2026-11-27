@@ -84,7 +84,7 @@ test('English is explicit per NPC; known other-language forms are not translated
 });
 
 test('NPC-specific authored knowledge and protected action routes remain isolated', async () => {
-    assert.match(hotel.conversations.reception.personality, /guarded.*avoids involvement/);
+    assert.match(hotel.conversations.reception.personality, /professional.*cooperative with reasonable questions/);
     assert.doesNotMatch(hotel.conversations.reception.topics.account.line.text, /hurr/i);
     const arthur = atNpc();
     assert.ok(await arthur.submitMessage('Have you seen Daniel Mercer?'));

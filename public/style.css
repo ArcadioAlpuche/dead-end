@@ -1,6 +1,7 @@
 :root { font-family: Georgia, 'Times New Roman', serif; color: #d9d0bb; background: #0b1116; font-synthesis: none; color-scheme: dark; }
 * { box-sizing: border-box; }
 body { margin: 0; background: radial-gradient(ellipse at 50% 0, #20292c 0%, #0b1116 70%); min-width: 620px; }
+body.npc-lab-body { min-width: 0; }
 button { font: inherit; color: inherit; cursor: pointer; border: 1px solid #75664c; background: #222b2d; padding: 11px 16px; }
 button:hover { background: #344043; border-color: #bfa475; }
 button:focus-visible { outline: 2px solid #e5c482; outline-offset: 4px; }

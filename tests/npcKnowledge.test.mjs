@@ -20,7 +20,7 @@ test('Arthur answers the playtested Room 407 question and the existing last-nigh
     assert.equal(session.getSnapshot().entries.length, 0);
     assert.equal(await session.submitMessage('What can you tell me about last night?'), true);
     assert.deepEqual(session.getSnapshot().entries.map(entry => [entry.id, entry.kind]),
-        [['receptionist-account', 'testimony']]);
+        [['receptionist-midnight-account-v3', 'testimony']]);
     assert.equal(await session.submitMessage('What can you tell me about room 407? Daniel is hiding upstairs.'), false);
     assert.match(session.getSnapshot().conversation.error, /Not sent/);
 });
@@ -29,13 +29,13 @@ test('authored paraphrases and pronoun follow-ups depend on the current conversa
     assert.equal(await arthur.submitMessage('Do you know where he went?'), false);
     assert.equal(arthur.getSnapshot().conversation.history.length, 1);
     assert.ok(await arthur.submitMessage('Did you see anything unusual last night?'));
-    assert.deepEqual(arthur.getSnapshot().entries.map(entry => entry.id), ['receptionist-account']);
+    assert.deepEqual(arthur.getSnapshot().entries.map(entry => entry.id), ['receptionist-midnight-account-v3']);
     assert.ok(await arthur.submitMessage('Do you know where he went?'));
-    assert.match(arthur.getSnapshot().conversation.history.at(-1).text, /did not see where they went afterward/);
+    assert.match(arthur.getSnapshot().conversation.history.at(-1).text, /left the hotel.*did not see where they went after that/);
     assert.ok(await arthur.submitMessage('What do you know about Room 407?'));
     assert.ok(await arthur.submitMessage('Did someone leave their things in there?'));
     assert.match(arthur.getSnapshot().conversation.history.at(-1).text, /cannot say what anyone left in 407/);
-    assert.deepEqual(arthur.getSnapshot().entries.map(entry => entry.id), ['receptionist-account'],
+    assert.deepEqual(arthur.getSnapshot().entries.map(entry => entry.id), ['receptionist-midnight-account-v3'],
         'the belongings answer does not create evidence');
     arthur.closeDialogue();
     assert.ok(arthur.interact('test-reception'));
@@ -91,8 +91,8 @@ test('authored NPC statements are isolated and only the receptionist account gra
     assert.equal(hotel.conversations.reception.topics.account.stance, 'observed');
     const arthur = atDesk();
     assert.ok(await arthur.submitMessage('Did anyone come down last night?'));
-    assert.deepEqual(arthur.getSnapshot().entries.map(e => [e.id, e.kind]), [['receptionist-account', 'testimony']]);
-    assert.match(arthur.getSnapshot().conversation.history.at(-1).text, /couldn’t tell you which room/);
+    assert.deepEqual(arthur.getSnapshot().entries.map(e => [e.id, e.kind]), [['receptionist-midnight-account-v3', 'testimony']]);
+    assert.match(arthur.getSnapshot().conversation.history.at(-1).text, /stairway carrying a coat/);
     const thomas = atDesk('porter');
     await thomas.submitMessage('What did you see last night?');
     assert.match(thomas.getSnapshot().conversation.history.at(-1).text, /did not keep an account/);
@@ -108,17 +108,17 @@ test('paraphrases and follow-ups work, repeated topics do not duplicate memory o
     const session = atDesk();
     await session.submitMessage('What did you notice last night?');
     await session.submitMessage('How do you know?');
-    assert.match(session.getSnapshot().conversation.history.at(-1).text, /did not see a face/);
+    assert.match(session.getSnapshot().conversation.history.at(-1).text, /seemed to be moving quickly/);
     await session.submitMessage('How do I get to Room 407?');
     await session.submitMessage('Tell me about last night.');
     await session.submitMessage('Are you sure?');
-    assert.match(session.getSnapshot().conversation.history.at(-1).text, /did not see a face/);
+    assert.match(session.getSnapshot().conversation.history.at(-1).text, /seemed to be moving quickly/);
     assert.equal(session.getSave().npcMemories.filter(e => e.kind === 'topic').length, 2);
     assert.equal(session.getSave().npcMemories.filter(e => e.kind === 'statement').length, 2);
-    assert.deepEqual(session.getSnapshot().entries.map(e => e.id), ['receptionist-account']);
+    assert.deepEqual(session.getSnapshot().entries.map(e => e.id), ['receptionist-midnight-account-v3']);
     const restored = atDesk('reception', mockResponder, parseSave(session.getSave(), hotel));
     await restored.submitMessage('Can you be more specific?');
-    assert.match(restored.getSnapshot().conversation.history.at(-1).text, /did not see a face/);
+    assert.match(restored.getSnapshot().conversation.history.at(-1).text, /seemed to be moving quickly/);
 });
 
 test('irrelevant repeats cause character-specific warning and temporary disengagement; relevant question reengages', async () => {

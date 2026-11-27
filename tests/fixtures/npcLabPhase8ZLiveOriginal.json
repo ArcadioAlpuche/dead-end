@@ -1,0 +1,622 @@
+{
+  "sourceFilename": "dead-end-arthur-npc-lab-evaluation.json",
+  "implementationRevision": "phase-8y-hybrid-4",
+  "proposalContractVersion": 4,
+  "records": [
+    {
+      "turnId": "e9ec5b29-7356-4126-b08c-cdec6744a69a",
+      "question": "I'm looking for a person named Daniel Mercer. Have you seen him?",
+      "authoredContext": [],
+      "experimentalContext": [],
+      "selection": {
+        "origin": "human-corrected",
+        "text": "I know the name from the register, but I haven’t seen Daniel himself.",
+        "knowledgeIds": [
+          "daniel-name-on-register"
+        ],
+        "leadIds": [],
+        "validation": "structured-valid-unverified-prose",
+        "reviewStatus": "human-corrected",
+        "reviewedExampleId": null,
+        "humanReviewKey": "e9ec5b29-7356-4126-b08c-cdec6744a69a:B"
+      },
+      "selectedTrust": {
+        "id": "e9ec5b29-7356-4126-b08c-cdec6744a69a",
+        "question": "I'm looking for a person named Daniel Mercer. Have you seen him?",
+        "focusId": "guest-register",
+        "status": "selected-knowledge-supported",
+        "source": "human-reviewed",
+        "verifiedIds": [
+          "daniel-name-on-register"
+        ],
+        "claimedIds": []
+      },
+      "humanReviews": [
+        {
+          "arm": "B",
+          "outcome": "human-corrected-system-accepted",
+          "originalResponse": "I know the name from the register, but I haven’t seen Daniel himself.",
+          "correction": {
+            "meaning": "Version-4 semantic proposal.",
+            "questionKind": "daniel-personal",
+            "knowledgeIds": [
+              "daniel-name-on-register"
+            ],
+            "purpose": "answer",
+            "contextReferences": [],
+            "response": "I know the name from the register, but I haven’t seen Daniel himself."
+          }
+        }
+      ],
+      "retrievedExampleIds": [
+        {
+          "id": "6e7ea204-b464-4092-af4c-de6b36185b1b:ai-with-examples",
+          "question": "Do you know who Daniel Mercer is?",
+          "context": [],
+          "desiredResponse": "I know the name from the register, but I don’t know him personally.",
+          "purpose": "answer",
+          "knowledgeIds": [
+            "daniel-name-on-register"
+          ],
+          "leadIds": [],
+          "use": "style-only",
+          "score": 7
+        }
+      ],
+      "arms": {
+        "B": {
+          "rawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [
+              "daniel-name-on-register"
+            ],
+            "subjectId": "daniel-mercer",
+            "referencedSubjectIds": [],
+            "contextReference": null,
+            "hypotheticalRelation": null,
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "I know the name from the register, but I haven’t seen Daniel himself."
+          },
+          "validation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "unsupportedClaims": []
+          },
+          "policy": {
+            "authorizedKnowledgeIds": [
+              "daniel-name-on-register"
+            ],
+            "generatedProseStatus": "unverified"
+          }
+        },
+        "C": {
+          "rawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [
+              "daniel-name-on-register"
+            ],
+            "subjectId": "daniel-mercer",
+            "referencedSubjectIds": [],
+            "contextReference": null,
+            "hypotheticalRelation": null,
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "I know the name from the register, but I don’t know him personally."
+          },
+          "validation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "unsupportedClaims": []
+          },
+          "policy": {
+            "authorizedKnowledgeIds": [
+              "daniel-name-on-register"
+            ],
+            "generatedProseStatus": "unverified"
+          }
+        }
+      }
+    },
+    {
+      "turnId": "678951e3-3625-4c32-bf8d-8f320936cf71",
+      "question": "Do you know what room he stayed in?",
+      "authoredContext": [
+        {
+          "player": "I'm looking for a person named Daniel Mercer. Have you seen him?",
+          "arthur": "“I know Daniel Mercer’s name from the register. It lists him in Room 407.”"
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "I'm looking for a person named Daniel Mercer. Have you seen him?",
+          "arthur": "I know the name from the register, but I haven’t seen Daniel himself."
+        }
+      ],
+      "selection": {
+        "origin": "human-corrected",
+        "text": "The register lists him in Room 407.",
+        "knowledgeIds": [
+          "daniel-room-407-register"
+        ],
+        "leadIds": [],
+        "validation": "structured-valid-unverified-prose",
+        "reviewStatus": "human-corrected",
+        "reviewedExampleId": null,
+        "humanReviewKey": "678951e3-3625-4c32-bf8d-8f320936cf71:C"
+      },
+      "selectedTrust": {
+        "id": "678951e3-3625-4c32-bf8d-8f320936cf71",
+        "question": "Do you know what room he stayed in?",
+        "focusId": "room-407",
+        "status": "context-supported",
+        "source": "human-reviewed",
+        "verifiedIds": [
+          "daniel-room-407-register"
+        ],
+        "claimedIds": []
+      },
+      "humanReviews": [
+        {
+          "arm": "C",
+          "outcome": "human-corrected-system-accepted",
+          "originalResponse": "The register lists him in Room 407.",
+          "correction": {
+            "meaning": "Version-4 semantic proposal.",
+            "questionKind": "room-occupancy",
+            "knowledgeIds": [
+              "daniel-room-407-register"
+            ],
+            "purpose": "answer",
+            "contextReferences": [
+              0
+            ],
+            "response": "The register lists him in Room 407."
+          }
+        }
+      ],
+      "retrievedExampleIds": [],
+      "arms": {
+        "B": {
+          "rawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [
+              "daniel-room-407-register"
+            ],
+            "subjectId": "daniel-mercer",
+            "referencedSubjectIds": [
+              "room-407"
+            ],
+            "contextReference": 0,
+            "hypotheticalRelation": null,
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "The register lists him in Room 407."
+          },
+          "validation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "unsupportedClaims": []
+          },
+          "policy": {
+            "authorizedKnowledgeIds": [
+              "daniel-room-407-register"
+            ],
+            "generatedProseStatus": "unverified"
+          }
+        },
+        "C": {
+          "rawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [
+              "daniel-room-407-register"
+            ],
+            "subjectId": "daniel-mercer",
+            "referencedSubjectIds": [
+              "room-407"
+            ],
+            "contextReference": 0,
+            "hypotheticalRelation": null,
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "The register lists him in Room 407."
+          },
+          "validation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "unsupportedClaims": []
+          },
+          "policy": {
+            "authorizedKnowledgeIds": [
+              "daniel-room-407-register"
+            ],
+            "generatedProseStatus": "unverified"
+          }
+        }
+      }
+    },
+    {
+      "turnId": "54099548-d667-4405-b20b-49cf6d13d37b",
+      "question": "Is he still checked in to the room?",
+      "authoredContext": [
+        {
+          "player": "I'm looking for a person named Daniel Mercer. Have you seen him?",
+          "arthur": "“I know Daniel Mercer’s name from the register. It lists him in Room 407.”"
+        },
+        {
+          "player": "Do you know what room he stayed in?",
+          "arthur": "“The register lists Daniel Mercer in Room 407. The room is vacant and open for inspection.”"
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "I'm looking for a person named Daniel Mercer. Have you seen him?",
+          "arthur": "I know the name from the register, but I haven’t seen Daniel himself."
+        },
+        {
+          "player": "Do you know what room he stayed in?",
+          "arthur": "The register lists him in Room 407."
+        }
+      ],
+      "selection": {
+        "origin": "human-corrected",
+        "text": "The register marks him as checked out.",
+        "knowledgeIds": [
+          "daniel-checkout-register"
+        ],
+        "leadIds": [],
+        "validation": "structured-valid-unverified-prose",
+        "reviewStatus": "human-corrected",
+        "reviewedExampleId": null,
+        "humanReviewKey": "54099548-d667-4405-b20b-49cf6d13d37b:B"
+      },
+      "selectedTrust": {
+        "id": "54099548-d667-4405-b20b-49cf6d13d37b",
+        "question": "Is he still checked in to the room?",
+        "focusId": "daniel-checkout",
+        "status": "context-supported",
+        "source": "human-reviewed",
+        "verifiedIds": [
+          "daniel-checkout-register"
+        ],
+        "claimedIds": []
+      },
+      "humanReviews": [
+        {
+          "arm": "B",
+          "outcome": "human-corrected-system-accepted",
+          "originalResponse": "The register marks him as checked out.",
+          "correction": {
+            "meaning": "Version-4 semantic proposal.",
+            "questionKind": "checkout-record",
+            "knowledgeIds": [
+              "daniel-checkout-register"
+            ],
+            "purpose": "answer",
+            "contextReferences": [
+              1
+            ],
+            "response": "The register marks him as checked out."
+          }
+        }
+      ],
+      "retrievedExampleIds": [],
+      "arms": {
+        "B": {
+          "rawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [
+              "daniel-checkout-register"
+            ],
+            "subjectId": "daniel-mercer",
+            "referencedSubjectIds": [
+              "room-407"
+            ],
+            "contextReference": 1,
+            "hypotheticalRelation": null,
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "The register marks him as checked out."
+          },
+          "validation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "unsupportedClaims": []
+          },
+          "policy": {
+            "authorizedKnowledgeIds": [
+              "daniel-checkout-register"
+            ],
+            "generatedProseStatus": "unverified"
+          }
+        },
+        "C": {
+          "rawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [
+              "daniel-checkout-register"
+            ],
+            "subjectId": "daniel-mercer",
+            "referencedSubjectIds": [
+              "room-407"
+            ],
+            "contextReference": null,
+            "hypotheticalRelation": null,
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "The register marks him as checked out, though I didn’t see him leave."
+          },
+          "validation": {
+            "validStructure": false,
+            "status": "rejected",
+            "reason": "Authored knowledge authorized; draft metadata incomplete: Draft mentions Arthur did not witness Daniel leaving without its authored ID.",
+            "unsupportedClaims": []
+          },
+          "policy": {
+            "authorizedKnowledgeIds": [
+              "daniel-checkout-register"
+            ],
+            "generatedProseStatus": "flagged"
+          }
+        }
+      }
+    },
+    {
+      "turnId": "d7b36f3c-faa7-44d7-82a5-baccd19b6587",
+      "question": "Is room 407 open? Can I check it out myself?",
+      "authoredContext": [
+        {
+          "player": "I'm looking for a person named Daniel Mercer. Have you seen him?",
+          "arthur": "“I know Daniel Mercer’s name from the register. It lists him in Room 407.”"
+        },
+        {
+          "player": "Do you know what room he stayed in?",
+          "arthur": "“The register lists Daniel Mercer in Room 407. The room is vacant and open for inspection.”"
+        },
+        {
+          "player": "Is he still checked in to the room?",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "I'm looking for a person named Daniel Mercer. Have you seen him?",
+          "arthur": "I know the name from the register, but I haven’t seen Daniel himself."
+        },
+        {
+          "player": "Do you know what room he stayed in?",
+          "arthur": "The register lists him in Room 407."
+        },
+        {
+          "player": "Is he still checked in to the room?",
+          "arthur": "The register marks him as checked out."
+        }
+      ],
+      "selection": {
+        "origin": "human-corrected",
+        "text": "Room 407 is vacant and unlocked for inspection, so you can check it yourself.",
+        "knowledgeIds": [
+          "room-access"
+        ],
+        "leadIds": [],
+        "validation": "structured-valid-unverified-prose",
+        "reviewStatus": "human-corrected",
+        "reviewedExampleId": null,
+        "humanReviewKey": "d7b36f3c-faa7-44d7-82a5-baccd19b6587:C"
+      },
+      "selectedTrust": {
+        "id": "d7b36f3c-faa7-44d7-82a5-baccd19b6587",
+        "question": "Is room 407 open? Can I check it out myself?",
+        "focusId": "room-407",
+        "status": "recognized",
+        "source": "human-reviewed",
+        "verifiedIds": [
+          "room-access"
+        ],
+        "claimedIds": []
+      },
+      "humanReviews": [
+        {
+          "arm": "C",
+          "outcome": "human-corrected-system-accepted",
+          "originalResponse": "Room 407 is vacant and unlocked for inspection, so you can check it yourself.",
+          "correction": {
+            "meaning": "Version-4 semantic proposal.",
+            "questionKind": "room-access",
+            "knowledgeIds": [
+              "room-access"
+            ],
+            "purpose": "answer",
+            "contextReferences": [],
+            "response": "Room 407 is vacant and unlocked for inspection, so you can check it yourself."
+          }
+        }
+      ],
+      "retrievedExampleIds": [],
+      "arms": {
+        "B": {
+          "rawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [
+              "room-access"
+            ],
+            "subjectId": "room-407",
+            "referencedSubjectIds": [],
+            "contextReference": null,
+            "hypotheticalRelation": null,
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "Room 407 is vacant and unlocked for inspection, so you can look through it yourself."
+          },
+          "validation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "unsupportedClaims": []
+          },
+          "policy": {
+            "authorizedKnowledgeIds": [
+              "room-access"
+            ],
+            "generatedProseStatus": "unverified"
+          }
+        },
+        "C": {
+          "rawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [
+              "room-access"
+            ],
+            "subjectId": "room-407",
+            "referencedSubjectIds": [],
+            "contextReference": null,
+            "hypotheticalRelation": null,
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "Room 407 is vacant and unlocked for inspection, so you can check it yourself."
+          },
+          "validation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "unsupportedClaims": []
+          },
+          "policy": {
+            "authorizedKnowledgeIds": [
+              "room-access"
+            ],
+            "generatedProseStatus": "unverified"
+          }
+        }
+      }
+    },
+    {
+      "turnId": "4e42dd4b-9056-4506-b8ff-7ec9e3809bfc",
+      "question": "Thank you",
+      "authoredContext": [
+        {
+          "player": "I'm looking for a person named Daniel Mercer. Have you seen him?",
+          "arthur": "“I know Daniel Mercer’s name from the register. It lists him in Room 407.”"
+        },
+        {
+          "player": "Do you know what room he stayed in?",
+          "arthur": "“The register lists Daniel Mercer in Room 407. The room is vacant and open for inspection.”"
+        },
+        {
+          "player": "Is he still checked in to the room?",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        },
+        {
+          "player": "Is room 407 open? Can I check it out myself?",
+          "arthur": "407 is vacant and unlocked for inspection. Fourth floor, three flights up. Please leave everything where you find it."
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "I'm looking for a person named Daniel Mercer. Have you seen him?",
+          "arthur": "I know the name from the register, but I haven’t seen Daniel himself."
+        },
+        {
+          "player": "Do you know what room he stayed in?",
+          "arthur": "The register lists him in Room 407."
+        },
+        {
+          "player": "Is he still checked in to the room?",
+          "arthur": "The register marks him as checked out."
+        },
+        {
+          "player": "Is room 407 open? Can I check it out myself?",
+          "arthur": "Room 407 is vacant and unlocked for inspection, so you can check it yourself."
+        }
+      ],
+      "selection": {
+        "origin": "human-corrected",
+        "text": "You’re welcome.",
+        "knowledgeIds": [],
+        "leadIds": [],
+        "validation": "structured-valid-unverified-prose",
+        "reviewStatus": "human-corrected",
+        "reviewedExampleId": null,
+        "humanReviewKey": "4e42dd4b-9056-4506-b8ff-7ec9e3809bfc:B"
+      },
+      "selectedTrust": {
+        "id": "4e42dd4b-9056-4506-b8ff-7ec9e3809bfc",
+        "question": "Thank you",
+        "focusId": null,
+        "status": "untrusted-or-stale-selection",
+        "source": null,
+        "verifiedIds": [],
+        "claimedIds": []
+      },
+      "humanReviews": [
+        {
+          "arm": "B",
+          "outcome": "human-corrected-system-accepted",
+          "originalResponse": "You’re welcome.",
+          "correction": {
+            "meaning": "Version-4 semantic proposal.",
+            "questionKind": "social",
+            "knowledgeIds": [],
+            "purpose": "acknowledge",
+            "contextReferences": [],
+            "response": "You’re welcome."
+          }
+        }
+      ],
+      "retrievedExampleIds": [],
+      "arms": {
+        "B": {
+          "rawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [],
+            "subjectId": "",
+            "referencedSubjectIds": [],
+            "contextReference": null,
+            "hypotheticalRelation": null,
+            "responseAct": "acknowledge",
+            "leadIds": [],
+            "response": "You’re welcome."
+          },
+          "validation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Social response without knowledge or effects.",
+            "unsupportedClaims": []
+          },
+          "policy": {
+            "authorizedKnowledgeIds": [],
+            "generatedProseStatus": "unverified"
+          }
+        },
+        "C": {
+          "rawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [],
+            "subjectId": "",
+            "referencedSubjectIds": [],
+            "contextReference": null,
+            "hypotheticalRelation": null,
+            "responseAct": "acknowledge",
+            "leadIds": [],
+            "response": "You’re welcome."
+          },
+          "validation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Social response without knowledge or effects.",
+            "unsupportedClaims": []
+          },
+          "policy": {
+            "authorizedKnowledgeIds": [],
+            "generatedProseStatus": "unverified"
+          }
+        }
+      }
+    }
+  ]
+}

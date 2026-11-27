@@ -1,0 +1,1348 @@
+{
+  "sourceFilename": "dead-end-arthur-npc-lab-evaluation (3)(1).json",
+  "implementationRevision": "phase-8w-hybrid-3",
+  "proposalContractVersion": 4,
+  "records": [
+    {
+      "turnId": "6e7ea204-b464-4092-af4c-de6b36185b1b",
+      "question": "Do you know who Daniel Mercer is?",
+      "authoredContext": [],
+      "experimentalContext": [],
+      "selection": {
+        "origin": "human-corrected",
+        "text": "I know the name from the register, but I don’t know him personally.",
+        "knowledgeIds": [
+          "daniel-name-on-register"
+        ],
+        "leadIds": [],
+        "validation": "structured-valid-unverified-prose",
+        "reviewStatus": "human-corrected",
+        "reviewedExampleId": null,
+        "humanReviewKey": "6e7ea204-b464-4092-af4c-de6b36185b1b:C"
+      },
+      "selectedTrust": {
+        "id": "6e7ea204-b464-4092-af4c-de6b36185b1b",
+        "question": "Do you know who Daniel Mercer is?",
+        "focusId": null,
+        "status": "unresolved",
+        "source": "human-reviewed",
+        "verifiedIds": [
+          "daniel-name-on-register"
+        ],
+        "claimedIds": []
+      },
+      "arms": {
+        "B": {
+          "rawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [
+              "daniel-name-on-register"
+            ],
+            "subjectId": "daniel-mercer",
+            "referencedSubjectIds": [],
+            "contextReference": null,
+            "hypotheticalRelation": null,
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "I know the name from the register, but I don’t know him personally."
+          },
+          "validation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "unsupportedClaims": []
+          },
+          "policy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "subject-supported",
+              "focusId": "guest-register",
+              "reason": "Authored knowledge authorized; model prose remains unverified."
+            },
+            "proposedIntent": "daniel-personal",
+            "effectiveIntent": "daniel-personal",
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [
+                "daniel-name-on-register"
+              ],
+              "selectedUncertaintyCategoryIds": [],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [
+              "daniel-name-on-register"
+            ],
+            "authorizedKnowledgeIds": [
+              "daniel-name-on-register"
+            ],
+            "authorizedLeadIds": [],
+            "decisions": [
+              {
+                "allowed": true,
+                "reason": "authorized",
+                "knowledgeId": "daniel-name-on-register",
+                "statement": "“I know Daniel Mercer’s name from the register. It lists him in Room 407.”",
+                "fallbackText": "“The register stays at the front desk.”",
+                "previouslyDisclosed": false,
+                "authorizedLeadIds": [],
+                "authorizedEffectIds": [],
+                "diagnostics": [
+                  "primary knowledge",
+                  "reported from src/content/npcs.ts:reception.topics.account.contextualReplies.person-acquaintance",
+                  "first disclosure"
+                ]
+              }
+            ],
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "legacyStatus": "structured-valid-unverified-prose",
+            "disagreement": false,
+            "subjectId": "daniel-mercer",
+            "renderedText": "I know Daniel Mercer’s name from the register.",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "none"
+          }
+        },
+        "C": {
+          "rawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [
+              "daniel-name-on-register"
+            ],
+            "subjectId": "daniel-mercer",
+            "referencedSubjectIds": [],
+            "contextReference": null,
+            "hypotheticalRelation": null,
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "I know the name from the register, but I don’t know him personally."
+          },
+          "validation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "unsupportedClaims": []
+          },
+          "policy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "subject-supported",
+              "focusId": "guest-register",
+              "reason": "Authored knowledge authorized; model prose remains unverified."
+            },
+            "proposedIntent": "daniel-personal",
+            "effectiveIntent": "daniel-personal",
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [
+                "daniel-name-on-register"
+              ],
+              "selectedUncertaintyCategoryIds": [],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [
+              "daniel-name-on-register"
+            ],
+            "authorizedKnowledgeIds": [
+              "daniel-name-on-register"
+            ],
+            "authorizedLeadIds": [],
+            "decisions": [
+              {
+                "allowed": true,
+                "reason": "authorized",
+                "knowledgeId": "daniel-name-on-register",
+                "statement": "“I know Daniel Mercer’s name from the register. It lists him in Room 407.”",
+                "fallbackText": "“The register stays at the front desk.”",
+                "previouslyDisclosed": false,
+                "authorizedLeadIds": [],
+                "authorizedEffectIds": [],
+                "diagnostics": [
+                  "primary knowledge",
+                  "reported from src/content/npcs.ts:reception.topics.account.contextualReplies.person-acquaintance",
+                  "first disclosure"
+                ]
+              }
+            ],
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "legacyStatus": "structured-valid-unverified-prose",
+            "disagreement": false,
+            "subjectId": "daniel-mercer",
+            "renderedText": "I know Daniel Mercer’s name from the register.",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "none"
+          }
+        }
+      }
+    },
+    {
+      "turnId": "6400b4ca-8529-4af4-9c15-706d2f9e9c2e",
+      "question": "I checked room 407, but he wasn't there. Do you know where he is?",
+      "authoredContext": [
+        {
+          "player": "Do you know who Daniel Mercer is?",
+          "arthur": "“I know Daniel Mercer’s name from the register. It lists him in Room 407.”"
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "Do you know who Daniel Mercer is?",
+          "arthur": "I know the name from the register, but I don’t know him personally."
+        }
+      ],
+      "selection": {
+        "origin": "human-override",
+        "text": "I don’t know where Daniel is now.",
+        "knowledgeIds": [],
+        "leadIds": [],
+        "validation": "developer-override-untrusted",
+        "reviewStatus": "human-override",
+        "reviewedExampleId": null,
+        "humanReviewKey": "6400b4ca-8529-4af4-9c15-706d2f9e9c2e:C"
+      },
+      "selectedTrust": {
+        "id": "6400b4ca-8529-4af4-9c15-706d2f9e9c2e",
+        "question": "I checked room 407, but he wasn't there. Do you know where he is?",
+        "focusId": null,
+        "status": "untrusted-or-stale-selection",
+        "source": null,
+        "verifiedIds": [],
+        "claimedIds": []
+      },
+      "arms": {
+        "B": {
+          "rawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [
+              "daniel-current-whereabouts-unknown"
+            ],
+            "subjectId": "daniel-mercer",
+            "referencedSubjectIds": [],
+            "contextReference": null,
+            "hypotheticalRelation": null,
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "I don’t know where Daniel is now."
+          },
+          "validation": {
+            "validStructure": false,
+            "status": "rejected",
+            "reason": "The proposal omits an explicitly referenced subject.",
+            "unsupportedClaims": []
+          },
+          "policy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "unresolved",
+              "focusId": null,
+              "reason": "The proposal omits an explicitly referenced subject."
+            },
+            "proposedIntent": "daniel-personal",
+            "effectiveIntent": null,
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [],
+              "selectedUncertaintyCategoryIds": [
+                "daniel-current-whereabouts-unknown"
+              ],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [
+              "daniel-current-whereabouts-unknown"
+            ],
+            "authorizedKnowledgeIds": [],
+            "authorizedLeadIds": [],
+            "decisions": [],
+            "reason": "The proposal omits an explicitly referenced subject.",
+            "legacyStatus": "rejected",
+            "disagreement": false,
+            "subjectId": null,
+            "renderedText": "“Ask me something specific about the hotel. I will answer what I can confirm.”",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "unresolved-reference"
+          }
+        },
+        "C": {
+          "rawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [
+              "daniel-current-whereabouts-unknown"
+            ],
+            "subjectId": "daniel-mercer",
+            "referencedSubjectIds": [],
+            "contextReference": null,
+            "hypotheticalRelation": null,
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "I don’t know where Daniel is now."
+          },
+          "validation": {
+            "validStructure": false,
+            "status": "rejected",
+            "reason": "The proposal omits an explicitly referenced subject.",
+            "unsupportedClaims": []
+          },
+          "policy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "unresolved",
+              "focusId": null,
+              "reason": "The proposal omits an explicitly referenced subject."
+            },
+            "proposedIntent": "daniel-personal",
+            "effectiveIntent": null,
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [],
+              "selectedUncertaintyCategoryIds": [
+                "daniel-current-whereabouts-unknown"
+              ],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [
+              "daniel-current-whereabouts-unknown"
+            ],
+            "authorizedKnowledgeIds": [],
+            "authorizedLeadIds": [],
+            "decisions": [],
+            "reason": "The proposal omits an explicitly referenced subject.",
+            "legacyStatus": "rejected",
+            "disagreement": false,
+            "subjectId": null,
+            "renderedText": "“Ask me something specific about the hotel. I will answer what I can confirm.”",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "unresolved-reference"
+          }
+        }
+      }
+    },
+    {
+      "turnId": "09edc4e2-2476-4677-a98e-1ee49a359520",
+      "question": "Is there anything you can tell me that might help me find him? His sister reported him as missing.",
+      "authoredContext": [
+        {
+          "player": "Do you know who Daniel Mercer is?",
+          "arthur": "“I know Daniel Mercer’s name from the register. It lists him in Room 407.”"
+        },
+        {
+          "player": "I checked room 407, but he wasn't there. Do you know where he is?",
+          "arthur": "407 is vacant and unlocked for inspection. Fourth floor, three flights up. Please leave everything where you find it."
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "Do you know who Daniel Mercer is?",
+          "arthur": "I know the name from the register, but I don’t know him personally."
+        },
+        {
+          "player": "I checked room 407, but he wasn't there. Do you know where he is?",
+          "arthur": "I don’t know where Daniel is now."
+        }
+      ],
+      "selection": {
+        "origin": "human-corrected",
+        "text": "The register marks him as checked out, but it gives no checkout time. I don’t know where he is now.",
+        "knowledgeIds": [
+          "daniel-checkout-register",
+          "daniel-checkout-time-unrecorded",
+          "daniel-current-whereabouts-unknown"
+        ],
+        "leadIds": [],
+        "validation": "structured-valid-unverified-prose",
+        "reviewStatus": "human-corrected",
+        "reviewedExampleId": null,
+        "humanReviewKey": "09edc4e2-2476-4677-a98e-1ee49a359520:B"
+      },
+      "selectedTrust": {
+        "id": "09edc4e2-2476-4677-a98e-1ee49a359520",
+        "question": "Is there anything you can tell me that might help me find him? His sister reported him as missing.",
+        "focusId": null,
+        "status": "ambiguous",
+        "source": "human-reviewed",
+        "verifiedIds": [
+          "daniel-checkout-register",
+          "daniel-checkout-time-unrecorded",
+          "daniel-current-whereabouts-unknown"
+        ],
+        "claimedIds": []
+      },
+      "arms": {
+        "B": {
+          "rawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [
+              "daniel-checkout-register",
+              "daniel-checkout-time-unrecorded",
+              "daniel-current-whereabouts-unknown"
+            ],
+            "subjectId": "daniel-mercer",
+            "referencedSubjectIds": [],
+            "contextReference": null,
+            "hypotheticalRelation": null,
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "The register marks him as checked out, but it gives no checkout time. I don’t know where he is now."
+          },
+          "validation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "unsupportedClaims": []
+          },
+          "policy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "subject-supported",
+              "focusId": "daniel-checkout",
+              "reason": "Authored knowledge authorized; model prose remains unverified."
+            },
+            "proposedIntent": "checkout-record",
+            "effectiveIntent": "checkout-record",
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [
+                "daniel-checkout-register",
+                "daniel-checkout-time-unrecorded"
+              ],
+              "selectedUncertaintyCategoryIds": [
+                "daniel-current-whereabouts-unknown"
+              ],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [
+              "daniel-checkout-register",
+              "daniel-checkout-time-unrecorded",
+              "daniel-current-whereabouts-unknown"
+            ],
+            "authorizedKnowledgeIds": [
+              "daniel-checkout-register",
+              "daniel-checkout-time-unrecorded",
+              "daniel-current-whereabouts-unknown"
+            ],
+            "authorizedLeadIds": [],
+            "decisions": [
+              {
+                "allowed": true,
+                "reason": "authorized",
+                "knowledgeId": "daniel-checkout-register",
+                "statement": "The register marks Daniel Mercer checked out. I did not process that checkout or see him leave.",
+                "fallbackText": "“That is what the register says; I cannot personally confirm his departure.”",
+                "previouslyDisclosed": false,
+                "authorizedLeadIds": [],
+                "authorizedEffectIds": [],
+                "diagnostics": [
+                  "primary knowledge",
+                  "reported from src/content/npcs.ts:reception.topics.checkout.line",
+                  "first disclosure"
+                ]
+              },
+              {
+                "allowed": true,
+                "reason": "authorized",
+                "knowledgeId": "daniel-checkout-time-unrecorded",
+                "statement": "“The register has no checkout time recorded for Daniel Mercer. I did not handle the entry.”",
+                "fallbackText": "“That is what the register says; I cannot personally confirm his departure.”",
+                "previouslyDisclosed": false,
+                "authorizedLeadIds": [],
+                "authorizedEffectIds": [],
+                "diagnostics": [
+                  "supporting knowledge",
+                  "reported from src/content/npcs.ts:reception.topics.account.contextualReplies.checkout-when",
+                  "first disclosure"
+                ]
+              },
+              {
+                "allowed": true,
+                "reason": "authorized",
+                "knowledgeId": "daniel-current-whereabouts-unknown",
+                "statement": "“The register lists Daniel Mercer in Room 407. I do not know where he is now.”",
+                "fallbackText": "“The register stays at the front desk.”",
+                "previouslyDisclosed": false,
+                "authorizedLeadIds": [],
+                "authorizedEffectIds": [],
+                "diagnostics": [
+                  "primary knowledge",
+                  "uncertainty from src/content/npcs.ts:reception.topics.room.contextualReplies.person-whereabouts",
+                  "first disclosure"
+                ]
+              }
+            ],
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "legacyStatus": "rejected",
+            "disagreement": true,
+            "subjectId": "daniel-mercer",
+            "renderedText": "The register marks Daniel Mercer checked out. The register has no checkout time recorded for Daniel Mercer. I do not know where Daniel Mercer is now.",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "none"
+          }
+        },
+        "C": {
+          "rawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [
+              "daniel-current-whereabouts-unknown"
+            ],
+            "subjectId": "daniel-mercer",
+            "referencedSubjectIds": [],
+            "contextReference": null,
+            "hypotheticalRelation": null,
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "I don’t know where Daniel is now."
+          },
+          "validation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "unsupportedClaims": []
+          },
+          "policy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "subject-supported",
+              "focusId": "guest-register",
+              "reason": "Authored knowledge authorized; model prose remains unverified."
+            },
+            "proposedIntent": "daniel-personal",
+            "effectiveIntent": "daniel-personal",
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [],
+              "selectedUncertaintyCategoryIds": [
+                "daniel-current-whereabouts-unknown"
+              ],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [
+              "daniel-current-whereabouts-unknown"
+            ],
+            "authorizedKnowledgeIds": [
+              "daniel-current-whereabouts-unknown"
+            ],
+            "authorizedLeadIds": [],
+            "decisions": [
+              {
+                "allowed": true,
+                "reason": "authorized",
+                "knowledgeId": "daniel-current-whereabouts-unknown",
+                "statement": "“The register lists Daniel Mercer in Room 407. I do not know where he is now.”",
+                "fallbackText": "“The register stays at the front desk.”",
+                "previouslyDisclosed": false,
+                "authorizedLeadIds": [],
+                "authorizedEffectIds": [],
+                "diagnostics": [
+                  "primary knowledge",
+                  "uncertainty from src/content/npcs.ts:reception.topics.room.contextualReplies.person-whereabouts",
+                  "first disclosure"
+                ]
+              }
+            ],
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "legacyStatus": "rejected",
+            "disagreement": true,
+            "subjectId": "daniel-mercer",
+            "renderedText": "I do not know where Daniel Mercer is now.",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "none"
+          }
+        }
+      }
+    },
+    {
+      "turnId": "e07ba91f-b64b-4395-adeb-483d3c65669c",
+      "question": "Since you didn't see him leave, did you happen to see anyone leave recently?",
+      "authoredContext": [
+        {
+          "player": "Do you know who Daniel Mercer is?",
+          "arthur": "“I know Daniel Mercer’s name from the register. It lists him in Room 407.”"
+        },
+        {
+          "player": "I checked room 407, but he wasn't there. Do you know where he is?",
+          "arthur": "407 is vacant and unlocked for inspection. Fourth floor, three flights up. Please leave everything where you find it."
+        },
+        {
+          "player": "Is there anything you can tell me that might help me find him? His sister reported him as missing.",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "Do you know who Daniel Mercer is?",
+          "arthur": "I know the name from the register, but I don’t know him personally."
+        },
+        {
+          "player": "I checked room 407, but he wasn't there. Do you know where he is?",
+          "arthur": "I don’t know where Daniel is now."
+        },
+        {
+          "player": "Is there anything you can tell me that might help me find him? His sister reported him as missing.",
+          "arthur": "The register marks him as checked out, but it gives no checkout time. I don’t know where he is now."
+        }
+      ],
+      "selection": {
+        "origin": "human-corrected",
+        "text": "Around midnight, I saw someone with a coat cross the lobby and leave the hotel. I couldn’t tell you where they went afterward.",
+        "knowledgeIds": [
+          "midnight-account",
+          "visitor-crossed-lobby",
+          "visitor-left-hotel",
+          "visitor-time-estimate"
+        ],
+        "leadIds": [],
+        "validation": "structured-valid-unverified-prose",
+        "reviewStatus": "human-corrected",
+        "reviewedExampleId": null,
+        "humanReviewKey": "e07ba91f-b64b-4395-adeb-483d3c65669c:C"
+      },
+      "selectedTrust": {
+        "id": "e07ba91f-b64b-4395-adeb-483d3c65669c",
+        "question": "Since you didn't see him leave, did you happen to see anyone leave recently?",
+        "focusId": null,
+        "status": "ambiguous",
+        "source": "human-reviewed",
+        "verifiedIds": [
+          "midnight-account",
+          "visitor-crossed-lobby",
+          "visitor-left-hotel",
+          "visitor-time-estimate"
+        ],
+        "claimedIds": []
+      },
+      "arms": {
+        "B": {
+          "rawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [
+              "midnight-account",
+              "visitor-crossed-lobby",
+              "visitor-left-hotel",
+              "visitor-time-estimate"
+            ],
+            "subjectId": "midnight-visitor",
+            "referencedSubjectIds": [],
+            "contextReference": null,
+            "hypotheticalRelation": null,
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "Around midnight, I saw someone with a coat come down from the stairway, cross the lobby, and leave the hotel. I can’t say where they went afterward."
+          },
+          "validation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "unsupportedClaims": []
+          },
+          "policy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "subject-supported",
+              "focusId": "midnight-sighting",
+              "reason": "Authored knowledge authorized; model prose remains unverified."
+            },
+            "proposedIntent": "observation",
+            "effectiveIntent": "observation",
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [
+                "midnight-account",
+                "visitor-crossed-lobby",
+                "visitor-left-hotel",
+                "visitor-time-estimate"
+              ],
+              "selectedUncertaintyCategoryIds": [],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [
+              "midnight-account",
+              "visitor-crossed-lobby",
+              "visitor-left-hotel",
+              "visitor-time-estimate"
+            ],
+            "authorizedKnowledgeIds": [
+              "midnight-account",
+              "visitor-crossed-lobby",
+              "visitor-left-hotel",
+              "visitor-time-estimate"
+            ],
+            "authorizedLeadIds": [],
+            "decisions": [
+              {
+                "allowed": true,
+                "reason": "authorized",
+                "knowledgeId": "midnight-account",
+                "statement": "“I saw someone emerge from the stairway carrying a coat and leave the hotel. I only looked up briefly.”",
+                "fallbackText": "“Someone carrying a coat came down the stairway, crossed the lobby, and left the hotel. They seemed to be moving quickly. I did not see their face or which room they came from; 407 is vacant and open for inspection, but I cannot connect them to it.”",
+                "previouslyDisclosed": false,
+                "authorizedLeadIds": [],
+                "authorizedEffectIds": [],
+                "diagnostics": [
+                  "primary knowledge",
+                  "observation from src/content/npcs.ts:reception.topics.account.contextualReplies.person-about-context",
+                  "first disclosure"
+                ]
+              },
+              {
+                "allowed": true,
+                "reason": "authorized",
+                "knowledgeId": "visitor-crossed-lobby",
+                "statement": "“They crossed the lobby and left the hotel. I did not see where they went afterward.”",
+                "fallbackText": "“Someone carrying a coat came down the stairway, crossed the lobby, and left the hotel. They seemed to be moving quickly. I did not see their face or which room they came from; 407 is vacant and open for inspection, but I cannot connect them to it.”",
+                "previouslyDisclosed": false,
+                "authorizedLeadIds": [],
+                "authorizedEffectIds": [],
+                "diagnostics": [
+                  "supporting knowledge",
+                  "observation from src/content/npcs.ts:reception.topics.account.contextualReplies.event-next",
+                  "first disclosure"
+                ]
+              },
+              {
+                "allowed": true,
+                "reason": "authorized",
+                "knowledgeId": "visitor-left-hotel",
+                "statement": "“They crossed the lobby and left the hotel. I did not see where they went afterward.”",
+                "fallbackText": "“Someone carrying a coat came down the stairway, crossed the lobby, and left the hotel. They seemed to be moving quickly. I did not see their face or which room they came from; 407 is vacant and open for inspection, but I cannot connect them to it.”",
+                "previouslyDisclosed": false,
+                "authorizedLeadIds": [],
+                "authorizedEffectIds": [],
+                "diagnostics": [
+                  "supporting knowledge",
+                  "observation from src/content/npcs.ts:reception.topics.account.contextualReplies.event-next",
+                  "first disclosure"
+                ]
+              },
+              {
+                "allowed": true,
+                "reason": "authorized",
+                "knowledgeId": "visitor-time-estimate",
+                "statement": "“Around midnight, as far as I could tell.”",
+                "fallbackText": "“Someone carrying a coat came down the stairway, crossed the lobby, and left the hotel. They seemed to be moving quickly. I did not see their face or which room they came from; 407 is vacant and open for inspection, but I cannot connect them to it.”",
+                "previouslyDisclosed": false,
+                "authorizedLeadIds": [],
+                "authorizedEffectIds": [],
+                "diagnostics": [
+                  "supporting knowledge",
+                  "observation from src/content/npcs.ts:reception.topics.account.contextualReplies.sighting-when",
+                  "first disclosure"
+                ]
+              }
+            ],
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "legacyStatus": "rejected",
+            "disagreement": true,
+            "subjectId": "midnight-visitor",
+            "renderedText": "I saw someone emerge from the stairway carrying a coat. They crossed the lobby. They left the hotel. Around midnight, as far as I could tell.",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "none"
+          }
+        },
+        "C": {
+          "rawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [
+              "midnight-account",
+              "visitor-crossed-lobby",
+              "visitor-left-hotel",
+              "visitor-time-estimate"
+            ],
+            "subjectId": "midnight-visitor",
+            "referencedSubjectIds": [],
+            "contextReference": null,
+            "hypotheticalRelation": null,
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "Around midnight, I saw someone with a coat cross the lobby and leave the hotel. I couldn’t tell you where they went afterward."
+          },
+          "validation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "unsupportedClaims": []
+          },
+          "policy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "subject-supported",
+              "focusId": "midnight-sighting",
+              "reason": "Authored knowledge authorized; model prose remains unverified."
+            },
+            "proposedIntent": "observation",
+            "effectiveIntent": "observation",
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [
+                "midnight-account",
+                "visitor-crossed-lobby",
+                "visitor-left-hotel",
+                "visitor-time-estimate"
+              ],
+              "selectedUncertaintyCategoryIds": [],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [
+              "midnight-account",
+              "visitor-crossed-lobby",
+              "visitor-left-hotel",
+              "visitor-time-estimate"
+            ],
+            "authorizedKnowledgeIds": [
+              "midnight-account",
+              "visitor-crossed-lobby",
+              "visitor-left-hotel",
+              "visitor-time-estimate"
+            ],
+            "authorizedLeadIds": [],
+            "decisions": [
+              {
+                "allowed": true,
+                "reason": "authorized",
+                "knowledgeId": "midnight-account",
+                "statement": "“I saw someone emerge from the stairway carrying a coat and leave the hotel. I only looked up briefly.”",
+                "fallbackText": "“Someone carrying a coat came down the stairway, crossed the lobby, and left the hotel. They seemed to be moving quickly. I did not see their face or which room they came from; 407 is vacant and open for inspection, but I cannot connect them to it.”",
+                "previouslyDisclosed": false,
+                "authorizedLeadIds": [],
+                "authorizedEffectIds": [],
+                "diagnostics": [
+                  "primary knowledge",
+                  "observation from src/content/npcs.ts:reception.topics.account.contextualReplies.person-about-context",
+                  "first disclosure"
+                ]
+              },
+              {
+                "allowed": true,
+                "reason": "authorized",
+                "knowledgeId": "visitor-crossed-lobby",
+                "statement": "“They crossed the lobby and left the hotel. I did not see where they went afterward.”",
+                "fallbackText": "“Someone carrying a coat came down the stairway, crossed the lobby, and left the hotel. They seemed to be moving quickly. I did not see their face or which room they came from; 407 is vacant and open for inspection, but I cannot connect them to it.”",
+                "previouslyDisclosed": false,
+                "authorizedLeadIds": [],
+                "authorizedEffectIds": [],
+                "diagnostics": [
+                  "supporting knowledge",
+                  "observation from src/content/npcs.ts:reception.topics.account.contextualReplies.event-next",
+                  "first disclosure"
+                ]
+              },
+              {
+                "allowed": true,
+                "reason": "authorized",
+                "knowledgeId": "visitor-left-hotel",
+                "statement": "“They crossed the lobby and left the hotel. I did not see where they went afterward.”",
+                "fallbackText": "“Someone carrying a coat came down the stairway, crossed the lobby, and left the hotel. They seemed to be moving quickly. I did not see their face or which room they came from; 407 is vacant and open for inspection, but I cannot connect them to it.”",
+                "previouslyDisclosed": false,
+                "authorizedLeadIds": [],
+                "authorizedEffectIds": [],
+                "diagnostics": [
+                  "supporting knowledge",
+                  "observation from src/content/npcs.ts:reception.topics.account.contextualReplies.event-next",
+                  "first disclosure"
+                ]
+              },
+              {
+                "allowed": true,
+                "reason": "authorized",
+                "knowledgeId": "visitor-time-estimate",
+                "statement": "“Around midnight, as far as I could tell.”",
+                "fallbackText": "“Someone carrying a coat came down the stairway, crossed the lobby, and left the hotel. They seemed to be moving quickly. I did not see their face or which room they came from; 407 is vacant and open for inspection, but I cannot connect them to it.”",
+                "previouslyDisclosed": false,
+                "authorizedLeadIds": [],
+                "authorizedEffectIds": [],
+                "diagnostics": [
+                  "supporting knowledge",
+                  "observation from src/content/npcs.ts:reception.topics.account.contextualReplies.sighting-when",
+                  "first disclosure"
+                ]
+              }
+            ],
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "legacyStatus": "rejected",
+            "disagreement": true,
+            "subjectId": "midnight-visitor",
+            "renderedText": "I saw someone emerge from the stairway carrying a coat. They crossed the lobby. They left the hotel. Around midnight, as far as I could tell.",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "none"
+          }
+        }
+      }
+    },
+    {
+      "turnId": "dec83e42-5e90-4fdf-8099-ec415a86732a",
+      "question": "do you think it's possible that was Daniel leaving?",
+      "authoredContext": [
+        {
+          "player": "Do you know who Daniel Mercer is?",
+          "arthur": "“I know Daniel Mercer’s name from the register. It lists him in Room 407.”"
+        },
+        {
+          "player": "I checked room 407, but he wasn't there. Do you know where he is?",
+          "arthur": "407 is vacant and unlocked for inspection. Fourth floor, three flights up. Please leave everything where you find it."
+        },
+        {
+          "player": "Is there anything you can tell me that might help me find him? His sister reported him as missing.",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        },
+        {
+          "player": "Since you didn't see him leave, did you happen to see anyone leave recently?",
+          "arthur": "“They crossed the lobby and left the hotel. I did not see where they went afterward.”"
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "Do you know who Daniel Mercer is?",
+          "arthur": "I know the name from the register, but I don’t know him personally."
+        },
+        {
+          "player": "I checked room 407, but he wasn't there. Do you know where he is?",
+          "arthur": "I don’t know where Daniel is now."
+        },
+        {
+          "player": "Is there anything you can tell me that might help me find him? His sister reported him as missing.",
+          "arthur": "The register marks him as checked out, but it gives no checkout time. I don’t know where he is now."
+        },
+        {
+          "player": "Since you didn't see him leave, did you happen to see anyone leave recently?",
+          "arthur": "Around midnight, I saw someone with a coat cross the lobby and leave the hotel. I couldn’t tell you where they went afterward."
+        }
+      ],
+      "selection": {
+        "origin": "human-corrected",
+        "text": "It’s possible, but I couldn’t identify the person.",
+        "knowledgeIds": [
+          "visitor-identity-unknown"
+        ],
+        "leadIds": [],
+        "validation": "structured-valid-unverified-prose",
+        "reviewStatus": "human-corrected",
+        "reviewedExampleId": null,
+        "humanReviewKey": "dec83e42-5e90-4fdf-8099-ec415a86732a:C"
+      },
+      "selectedTrust": {
+        "id": "dec83e42-5e90-4fdf-8099-ec415a86732a",
+        "question": "do you think it's possible that was Daniel leaving?",
+        "focusId": null,
+        "status": "ambiguous",
+        "source": "human-reviewed",
+        "verifiedIds": [
+          "visitor-identity-unknown"
+        ],
+        "claimedIds": []
+      },
+      "arms": {
+        "B": {
+          "rawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [
+              "visitor-identity-unknown",
+              "visitor-time-estimate"
+            ],
+            "subjectId": "midnight-visitor",
+            "referencedSubjectIds": [
+              "daniel-mercer"
+            ],
+            "contextReference": 3,
+            "hypotheticalRelation": {
+              "subjectId": "midnight-visitor",
+              "objectId": "daniel-mercer"
+            },
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "It’s possible, but I couldn’t identify the person. I saw them around midnight, as far as I could tell."
+          },
+          "validation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "unsupportedClaims": []
+          },
+          "policy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "subject-supported",
+              "focusId": "midnight-sighting",
+              "reason": "Authored knowledge authorized; model prose remains unverified."
+            },
+            "proposedIntent": "observation",
+            "effectiveIntent": "observation",
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [
+                "visitor-time-estimate"
+              ],
+              "selectedUncertaintyCategoryIds": [
+                "visitor-identity-unknown"
+              ],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [
+              "visitor-identity-unknown",
+              "visitor-time-estimate"
+            ],
+            "authorizedKnowledgeIds": [
+              "visitor-identity-unknown",
+              "visitor-time-estimate"
+            ],
+            "authorizedLeadIds": [],
+            "decisions": [
+              {
+                "allowed": true,
+                "reason": "authorized",
+                "knowledgeId": "visitor-identity-unknown",
+                "statement": "“It could have been Daniel Mercer, but I did not see the face clearly enough to identify the person.”",
+                "fallbackText": "“Someone carrying a coat came down the stairway, crossed the lobby, and left the hotel. They seemed to be moving quickly. I did not see their face or which room they came from; 407 is vacant and open for inspection, but I cannot connect them to it.”",
+                "previouslyDisclosed": false,
+                "authorizedLeadIds": [],
+                "authorizedEffectIds": [],
+                "diagnostics": [
+                  "supporting knowledge",
+                  "uncertainty from src/content/npcs.ts:reception.topics.account.contextualReplies.person-identity",
+                  "first disclosure"
+                ]
+              },
+              {
+                "allowed": true,
+                "reason": "authorized",
+                "knowledgeId": "visitor-time-estimate",
+                "statement": "“Around midnight, as far as I could tell.”",
+                "fallbackText": "“Someone carrying a coat came down the stairway, crossed the lobby, and left the hotel. They seemed to be moving quickly. I did not see their face or which room they came from; 407 is vacant and open for inspection, but I cannot connect them to it.”",
+                "previouslyDisclosed": true,
+                "authorizedLeadIds": [],
+                "authorizedEffectIds": [],
+                "diagnostics": [
+                  "supporting knowledge",
+                  "observation from src/content/npcs.ts:reception.topics.account.contextualReplies.sighting-when",
+                  "already disclosed"
+                ]
+              }
+            ],
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "legacyStatus": "rejected",
+            "disagreement": true,
+            "subjectId": "midnight-visitor",
+            "renderedText": "It could have been Daniel Mercer, but I could not identify the person. Around midnight, as far as I could tell.",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "none"
+          }
+        },
+        "C": {
+          "rawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [
+              "visitor-identity-unknown"
+            ],
+            "subjectId": "midnight-visitor",
+            "referencedSubjectIds": [
+              "daniel-mercer"
+            ],
+            "contextReference": 3,
+            "hypotheticalRelation": {
+              "subjectId": "midnight-visitor",
+              "objectId": "daniel-mercer"
+            },
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "It’s possible, but I couldn’t identify the person."
+          },
+          "validation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "unsupportedClaims": []
+          },
+          "policy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "subject-supported",
+              "focusId": "midnight-sighting",
+              "reason": "Authored knowledge authorized; model prose remains unverified."
+            },
+            "proposedIntent": "visitor-identity",
+            "effectiveIntent": "visitor-identity",
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [],
+              "selectedUncertaintyCategoryIds": [
+                "visitor-identity-unknown"
+              ],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [
+              "visitor-identity-unknown"
+            ],
+            "authorizedKnowledgeIds": [
+              "visitor-identity-unknown"
+            ],
+            "authorizedLeadIds": [],
+            "decisions": [
+              {
+                "allowed": true,
+                "reason": "authorized",
+                "knowledgeId": "visitor-identity-unknown",
+                "statement": "“It could have been Daniel Mercer, but I did not see the face clearly enough to identify the person.”",
+                "fallbackText": "“Someone carrying a coat came down the stairway, crossed the lobby, and left the hotel. They seemed to be moving quickly. I did not see their face or which room they came from; 407 is vacant and open for inspection, but I cannot connect them to it.”",
+                "previouslyDisclosed": false,
+                "authorizedLeadIds": [],
+                "authorizedEffectIds": [],
+                "diagnostics": [
+                  "supporting knowledge",
+                  "uncertainty from src/content/npcs.ts:reception.topics.account.contextualReplies.person-identity",
+                  "first disclosure"
+                ]
+              }
+            ],
+            "reason": "Authored knowledge authorized; model prose remains unverified.",
+            "legacyStatus": "rejected",
+            "disagreement": true,
+            "subjectId": "midnight-visitor",
+            "renderedText": "It could have been Daniel Mercer, but I could not identify the person.",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "none"
+          }
+        }
+      }
+    },
+    {
+      "turnId": "c91d6c0d-eb8b-40c4-8d73-9a2a4522dbc9",
+      "question": "Thank you for your time",
+      "authoredContext": [
+        {
+          "player": "Do you know who Daniel Mercer is?",
+          "arthur": "“I know Daniel Mercer’s name from the register. It lists him in Room 407.”"
+        },
+        {
+          "player": "I checked room 407, but he wasn't there. Do you know where he is?",
+          "arthur": "407 is vacant and unlocked for inspection. Fourth floor, three flights up. Please leave everything where you find it."
+        },
+        {
+          "player": "Is there anything you can tell me that might help me find him? His sister reported him as missing.",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        },
+        {
+          "player": "Since you didn't see him leave, did you happen to see anyone leave recently?",
+          "arthur": "“They crossed the lobby and left the hotel. I did not see where they went afterward.”"
+        },
+        {
+          "player": "do you think it's possible that was Daniel leaving?",
+          "arthur": "“It could have been Daniel Mercer, but I did not see the face clearly enough to identify the person.”"
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "Do you know who Daniel Mercer is?",
+          "arthur": "I know the name from the register, but I don’t know him personally."
+        },
+        {
+          "player": "I checked room 407, but he wasn't there. Do you know where he is?",
+          "arthur": "I don’t know where Daniel is now."
+        },
+        {
+          "player": "Is there anything you can tell me that might help me find him? His sister reported him as missing.",
+          "arthur": "The register marks him as checked out, but it gives no checkout time. I don’t know where he is now."
+        },
+        {
+          "player": "Since you didn't see him leave, did you happen to see anyone leave recently?",
+          "arthur": "Around midnight, I saw someone with a coat cross the lobby and leave the hotel. I couldn’t tell you where they went afterward."
+        },
+        {
+          "player": "do you think it's possible that was Daniel leaving?",
+          "arthur": "It’s possible, but I couldn’t identify the person."
+        }
+      ],
+      "selection": {
+        "origin": "human-corrected",
+        "text": "You’re welcome. I hope you find what you’re looking for.",
+        "knowledgeIds": [],
+        "leadIds": [],
+        "validation": "structured-valid-unverified-prose",
+        "reviewStatus": "human-corrected",
+        "reviewedExampleId": null,
+        "humanReviewKey": "c91d6c0d-eb8b-40c4-8d73-9a2a4522dbc9:B"
+      },
+      "selectedTrust": {
+        "id": "c91d6c0d-eb8b-40c4-8d73-9a2a4522dbc9",
+        "question": "Thank you for your time",
+        "focusId": null,
+        "status": "untrusted-or-stale-selection",
+        "source": null,
+        "verifiedIds": [],
+        "claimedIds": []
+      },
+      "arms": {
+        "B": {
+          "rawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [],
+            "subjectId": "",
+            "referencedSubjectIds": [],
+            "contextReference": null,
+            "hypotheticalRelation": null,
+            "responseAct": "acknowledge",
+            "leadIds": [],
+            "response": "You’re welcome. I hope you find what you’re looking for."
+          },
+          "validation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Social response without knowledge or effects.",
+            "unsupportedClaims": []
+          },
+          "policy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "subject-supported",
+              "focusId": "",
+              "reason": "Social response without knowledge or effects."
+            },
+            "proposedIntent": "social",
+            "effectiveIntent": "social",
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [],
+              "selectedUncertaintyCategoryIds": [],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [],
+            "authorizedKnowledgeIds": [],
+            "authorizedLeadIds": [],
+            "decisions": [],
+            "reason": "Social response without knowledge or effects.",
+            "legacyStatus": "rejected",
+            "disagreement": true,
+            "subjectId": null,
+            "renderedText": "You are welcome.",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "none"
+          }
+        },
+        "C": {
+          "rawPlan": {
+            "contractVersion": 4,
+            "knowledgeIds": [],
+            "subjectId": "",
+            "referencedSubjectIds": [],
+            "contextReference": null,
+            "hypotheticalRelation": null,
+            "responseAct": "acknowledge",
+            "leadIds": [],
+            "response": "You’re welcome."
+          },
+          "validation": {
+            "validStructure": true,
+            "status": "structured-valid-unverified-prose",
+            "reason": "Social response without knowledge or effects.",
+            "unsupportedClaims": []
+          },
+          "policy": {
+            "mode": "hybrid",
+            "authoritative": "reusable NPC policy",
+            "migrated": true,
+            "focus": {
+              "status": "subject-supported",
+              "focusId": "",
+              "reason": "Social response without knowledge or effects."
+            },
+            "proposedIntent": "social",
+            "effectiveIntent": "social",
+            "derivedMetadata": {
+              "contractVersion": 2,
+              "source": "authored-index",
+              "selectedFactCategoryIds": [],
+              "selectedUncertaintyCategoryIds": [],
+              "selectedImpressionIds": [],
+              "selectedLeadCandidateIds": [],
+              "actuallyExpressedIds": [],
+              "verifiedIds": []
+            },
+            "relevantKnowledgeIds": [],
+            "authorizedKnowledgeIds": [],
+            "authorizedLeadIds": [],
+            "decisions": [],
+            "reason": "Social response without knowledge or effects.",
+            "legacyStatus": "rejected",
+            "disagreement": true,
+            "subjectId": null,
+            "renderedText": "You are welcome.",
+            "generatedProseStatus": "unverified",
+            "metadataGaps": [],
+            "failureCategory": "none"
+          }
+        }
+      }
+    }
+  ]
+}

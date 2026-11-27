@@ -31,8 +31,8 @@ test('profile-driven recognition accepts complete natural questions and bounded 
         ['Have you seen Daniel Mercer?', 'account', 'person-sighting'],
         ['Tell me about the guy in Room 407.', 'room', 'person-about'],
         ['wat do u know bout daniel?', 'account', 'person-about'],
-        ['did daniel chek out?', 'account', 'person-departure'],
-        ['Did Daniel checkout?', 'account', 'person-departure'],
+        ['did daniel chek out?', 'checkout', undefined],
+        ['Did Daniel checkout?', 'checkout', undefined],
         ['Who is Daniel?', 'account', 'person-identity-inquiry'],
         ['Who stayed in Room 407?', 'room', 'place-occupant'],
         ['where did daniel go', 'account', 'person-whereabouts'],
@@ -64,16 +64,16 @@ test('the same question grammar resolves subjects through each NPC profile', () 
 test('Daniel questions keep acquaintance, sighting, and whereabouts distinct without granting evidence', async () => {
     const session = atNpc();
     assert.ok(await session.submitMessage('What do you know about Daniel Mercer?'));
-    assert.match(session.getSnapshot().conversation.history.at(-1).text, /cannot identify that person as Daniel Mercer/);
+    assert.match(session.getSnapshot().conversation.history.at(-1).text, /register lists Daniel Mercer in Room 407/);
     assert.deepEqual(session.getSnapshot().entries, []);
     assert.deepEqual(session.getSave().cases, {});
     assert.deepEqual(session.getSave().npcContacts.receptionist.disclosures, {});
     assert.ok(await session.submitMessage('Do you know Daniel Mercer?'));
-    assert.match(session.getSnapshot().conversation.history.at(-1).text, /name alone/);
+    assert.match(session.getSnapshot().conversation.history.at(-1).text, /name from the register.*Room 407/i);
     assert.ok(await session.submitMessage('Have you seen Daniel Mercer?'));
     assert.match(session.getSnapshot().conversation.history.at(-1).text, /cannot say it was Daniel Mercer/);
     assert.ok(await session.submitMessage('where did daniel go'));
-    assert.match(session.getSnapshot().conversation.history.at(-1).text, /did not see where the person went/);
+    assert.match(session.getSnapshot().conversation.history.at(-1).text, /did not see where they went after that/);
     assert.deepEqual(session.getSnapshot().entries, []);
     assert.equal(session.getSave().npcMemories.some(event => event.kind === 'statement'), false);
 });
@@ -93,7 +93,7 @@ test('NPC-specific authored boundaries remain intact for Daniel, Room 407, and t
     assert.equal(client.getSave().npcMemories.filter(event => event.kind === 'statement').length, 1);
     const arthur = atNpc();
     assert.ok(await arthur.submitMessage('Tell me about the guy in Room 407.'));
-    assert.match(arthur.getSnapshot().conversation.history.at(-1).text, /who, if anyone, was in 407/);
+    assert.match(arthur.getSnapshot().conversation.history.at(-1).text, /register lists Daniel Mercer in Room 407/);
     assert.ok(await arthur.submitMessage('What can you tell me about the guest register?'));
     assert.match(arthur.getSnapshot().conversation.history.at(-1).text, /guest register is here at the front desk/);
     assert.deepEqual(arthur.getSnapshot().entries, []);

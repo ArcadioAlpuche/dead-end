@@ -65,7 +65,7 @@ test('testimony is recorded only when heard and remains attributed after repeati
     await session.submitMessage('What did you see last night?');
     const testimony = session.getSnapshot().entries[0];
     assert.equal(testimony.kind, 'testimony');
-    assert.match(testimony.source, /Receptionist/);
+    assert.match(testimony.source, /Arthur Finch/);
     assert.match(testimony.eventTime, /according to/);
     session.closeDialogue(); approach(session, 'receptionist');
     await session.submitMessage('What did you see last night?');

@@ -23,9 +23,9 @@ test('Arthur’s reply referent stays distinct from Daniel in Kane’s question'
     assert.match(session.getSnapshot().conversation.history.at(-1).text, /cannot say it was Daniel Mercer/);
     for (const [question, answer] of [
         ['What was he wearing?', /carrying a coat.*could not tell you what they wore/],
-        ['Did you see his face?', /did not see a face/],
-        ['What about him?', /saw someone come down.*did not see a face/],
-        ['Who?', /cannot identify the person/],
+        ['Did you see his face?', /did not get a clear view of their face/],
+        ['What about him?', /saw someone emerge from the stairway.*only looked up briefly/],
+        ['Who?', /did not see the face clearly enough to identify the person/],
     ]) {
         assert.ok(await session.submitMessage(question), question);
         assert.equal(session.getSnapshot().conversation.history.at(-2).text, question);
@@ -40,17 +40,17 @@ test('Arthur’s reply referent stays distinct from Daniel in Kane’s question'
 test('contextual questions use room, sighting, and checkout replies without adding facts', async () => {
     const cases = [
         ['What do you know about Room 407?', [
-            ['Who stayed there?', /cannot tell you who, if anyone, stayed in 407/],
+            ['Who stayed there?', /register lists Daniel Mercer in Room 407/],
             ['Where?', /Fourth floor/],
         ]],
         ['Did you see anything unusual last night?', [
             ['When?', /Around midnight/],
-            ['Where?', /Coming down from upstairs/],
+            ['Where?', /came out of the stairway/],
             ['What happened next?', /did not see where they went afterward/],
         ]],
         ['did daniel chek out?', [
-            ['When?', /cannot say whether or when Daniel Mercer checked out/],
-            ['Are you sure?', /cannot say that Daniel Mercer checked out/],
+            ['When?', /no checkout time recorded/],
+            ['Are you sure?', /certain of what the register says, not that I saw him leave/],
         ]],
     ];
     for (const [opening, followUps] of cases) {
@@ -68,24 +68,24 @@ test('contextual questions use room, sighting, and checkout replies without addi
 test('checkout spelling, explicit room occupant, and Daniel identity use bounded authored replies', async () => {
     const arthur = atNpc();
     for (const [question, reply] of [
-        ['DiD Daniel Checkout?', /cannot say whether Daniel Mercer checked out/],
-        ['Who stayed in Room 407?', /cannot tell you who, if anyone, stayed in 407/],
-        ['Who is Daniel?', /cannot tell you who Daniel Mercer is/],
+        ['DiD Daniel Checkout?', /register marks Daniel Mercer checked out.*did not process/],
+        ['Who stayed in Room 407?', /register lists Daniel Mercer in Room 407/],
+        ['Who is Daniel?', /register has a checkout entry under Daniel Mercer’s name/],
     ]) {
         assert.ok(await arthur.submitMessage(question), question);
-        assert.equal(arthur.getSnapshot().conversation.history.at(-2).text, question);
+        assert.equal(arthur.getSnapshot().conversation.history.findLast(line => line.speaker === 'Detective').text, question);
         assert.match(arthur.getSnapshot().conversation.history.at(-1).text, reply);
         if (question === 'DiD Daniel Checkout?') {
             assert.ok(await arthur.submitMessage('When?'));
-            assert.match(arthur.getSnapshot().conversation.history.at(-1).text, /cannot say whether or when Daniel Mercer checked out/);
+            assert.match(arthur.getSnapshot().conversation.history.at(-1).text, /no checkout time recorded/);
         }
     }
-    assert.deepEqual(arthur.getSnapshot().entries, []);
-    assert.equal(arthur.getSave().npcMemories.some(event => event.kind === 'statement'), false);
+    assert.deepEqual(arthur.getSnapshot().entries.map(entry => entry.id), ['receptionist-checkout-account']);
+    assert.equal(arthur.getSave().npcMemories.some(event => event.kind === 'statement'), true);
     assert.deepEqual(arthur.getSave().cases, {});
     const directRoom = atNpc();
     assert.ok(await directRoom.submitMessage('Who stayed in Room 407?'), 'the explicit room question needs no prior topic');
-    assert.match(directRoom.getSnapshot().conversation.history.at(-1).text, /cannot tell you who, if anyone, stayed in 407/);
+    assert.match(directRoom.getSnapshot().conversation.history.at(-1).text, /register lists Daniel Mercer in Room 407/);
     assert.deepEqual(directRoom.getSnapshot().entries, []);
     const evelyn = atNpc('client');
     assert.ok(await evelyn.submitMessage('Who is Daniel?'));
@@ -102,13 +102,15 @@ test('a downstairs sighting never becomes a hotel departure', async () => {
     assert.ok(await session.submitMessage('Did you see anyone last night?'));
     const before = session.getSave();
     const historyLength = session.getSnapshot().conversation.history.length;
-    for (const question of ['Did you see anyone leave?', 'Did anyone leave the hotel?', 'Did you see Daniel leave?']) {
+    for (const question of ['Did you see anyone leave?', 'Did anyone leave the hotel?']) {
         assert.equal(await session.submitMessage(question), false, question);
         assert.equal(session.getSnapshot().conversation.history.length, historyLength);
         assert.deepEqual(session.getSave(), before);
     }
     assert.ok(await session.submitMessage('What was he wearing?'), 'unsupported departure questions do not replace sighting context');
     assert.match(session.getSnapshot().conversation.history.at(-1).text, /carrying a coat/);
+    assert.equal(await session.submitMessage('Did you see Daniel leave?'), true);
+    assert.match(session.getSnapshot().conversation.history.at(-1).text, /did not see Daniel Mercer leave/);
 });
 
 test('topic switches replace context, while rejected input and repeated questions do not', async () => {
@@ -125,7 +127,7 @@ test('topic switches replace context, while rejected input and repeated question
     assert.ok(await session.submitMessage('Who stayed there?'));
     assert.ok(await session.submitMessage('What do you know about Daniel Mercer?'));
     assert.ok(await session.submitMessage('Did you see his face?'));
-    assert.deepEqual(session.getSnapshot().entries.map(entry => entry.id), ['receptionist-account']);
+    assert.deepEqual(session.getSnapshot().entries.map(entry => entry.id), ['receptionist-midnight-account-v3']);
 });
 
 test('a new authored generic follow-up line supplies the next referent', async () => {
@@ -133,7 +135,7 @@ test('a new authored generic follow-up line supplies the next referent', async (
     assert.ok(await session.submitMessage('Do you know Daniel Mercer?'));
     assert.equal(await session.submitMessage('What was he wearing?'), false);
     assert.ok(await session.submitMessage('Can you be more specific?'));
-    assert.match(session.getSnapshot().conversation.history.at(-1).text, /someone coming down/);
+    assert.match(session.getSnapshot().conversation.history.at(-1).text, /Someone carrying a coat came down the stairway/);
     assert.ok(await session.submitMessage('What was he wearing?'));
     assert.match(session.getSnapshot().conversation.history.at(-1).text, /carrying a coat/);
 });

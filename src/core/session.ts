@@ -7,7 +7,8 @@ import type { ActionRequest } from './actions.ts';
 import { caseActionPolicy } from './caseActions.ts';
 import type { CaseActionContext } from './caseActions.ts';
 import { questionSubject, routeConversationInput } from './conversationBoundary.ts';
-import type { ConversationResponder } from './conversation.ts';
+import type { ConversationResponder, InvestigativeAssistant, InvestigativeAssistDecision,
+    InvestigativeRoutePolicy } from './conversation.ts';
 import { frictionCount, lastDiscussedTopic, rememberOnce, setFriction } from './npcMemory.ts';
 import { establishNpcIdentity, npcDisplayName } from './npcIdentity.ts';
 import { kaneFactKnowledge, recordPlayerDisclosure, registerEncounter } from './npcContact.ts';
@@ -25,17 +26,24 @@ export class GameSession {
     private npcContacts: Readonly<Record<string, NpcContactState>>;
     private requestGeneration = 0;
     private conversationContext: ConversationContext | null = null;
+    private authorizedInvestigationQuestions: readonly string[] = [];
+    private classificationAbort: AbortController | null = null;
     private fallbackTurn = 0;
     private paused = false;
     private readonly actions: ActionConfirmation<CaseActionContext>;
     private readonly responder: ConversationResponder;
+    private readonly investigativePolicy?: InvestigativeRoutePolicy;
+    private readonly investigativeAssistant?: InvestigativeAssistant;
     private readonly listeners = new Set<() => void>();
 
-    constructor(world: WorldDefinition, saved?: SavedGame, responder?: ConversationResponder) {
+    constructor(world: WorldDefinition, saved?: SavedGame, responder?: ConversationResponder,
+        investigativePolicy?: InvestigativeRoutePolicy, investigativeAssistant?: InvestigativeAssistant) {
         this.world = world;
         this.actions = new ActionConfirmation(caseActionPolicy(world));
         this.cases = copyCaseStates(saved?.cases ?? {});
         this.responder = responder ?? { async respond() { throw new Error('No conversation responder configured'); } };
+        this.investigativePolicy = investigativePolicy;
+        this.investigativeAssistant = investigativeAssistant;
         this.npcMemories = saved?.npcMemories ?? [];
         this.npcIdentities = saved?.npcIdentities ?? {};
         this.npcContacts = saved?.npcContacts ?? {};
@@ -57,6 +65,11 @@ export class GameSession {
         return () => { this.listeners.delete(listener); };
     };
     getPlayer(): Player { return this.player; }
+    dispose(): void {
+        ++this.requestGeneration;
+        this.classificationAbort?.abort();
+        this.classificationAbort = null;
+    }
     getNpcKaneKnowledge(npcId: string, factId: KaneFactId): KaneFactKnowledge | null {
         const profile = Object.values(this.world.conversations).find(item => item.npcId === npcId);
         return profile ? kaneFactKnowledge(profile, this.npcContacts[npcId], factId) : null;
@@ -119,6 +132,7 @@ export class GameSession {
             const definition = this.world.conversations[target.conversationId];
             const name = npcDisplayName(definition, this.npcIdentities[definition.npcId]);
             this.conversationContext = null;
+            this.authorizedInvestigationQuestions = [];
             this.fallbackTurn = 0;
             const remembers = this.npcMemories.some(event => event.npcId === definition.npcId && event.kind === 'accused');
             const returning = this.npcContacts[definition.npcId] !== undefined;
@@ -138,8 +152,95 @@ export class GameSession {
         if (!conversation || conversation.pending || this.view.pendingAction || !text || text.length > MAX_MESSAGE_LENGTH) return false;
         const definition = this.world.conversations[conversation.id];
         // This boundary precedes transcript, memory, authored testimony and responder dispatch.
-        const route = routeConversationInput(text, definition.npcId, [], this.conversationContext?.topicId ?? null,
+        let route = routeConversationInput(text, definition.npcId, [], this.conversationContext?.topicId ?? null,
             definition, this.conversationContext, this.world.setting);
+        let assisted: InvestigativeAssistDecision | null = null;
+        // A trusted local policy can propose an investigative route. Recheck
+        // the original question and canonical authored route against current
+        // context before any transcript, memory, or testimony change.
+        if (this.investigativePolicy
+            && (route.kind === 'clarify' || route.kind === 'ordinary'
+                && (route.topic === 'account' || route.topic === 'room' || route.topic === 'follow-up'))) {
+            const request = { question: text, npcId: definition.npcId, context: this.conversationContext };
+            const proposal = this.investigativePolicy.resolve(request);
+            if (!this.investigativePolicy.revalidate(request, proposal)) {
+                this.publish({ conversation: { ...conversation, error: 'Not sent. That question has no authorized answer here.' } });
+                return false;
+            }
+            if (proposal.kind === 'clarification') {
+                const history = [...conversation.history, { speaker: 'Detective', text },
+                    { speaker: conversation.name, text: proposal.message }].slice(-MAX_HISTORY_LINES);
+                this.publish({ conversation: { ...conversation, history, error: '' } });
+                return true;
+            }
+            if (proposal.kind === 'direct' || proposal.kind === 'contextual' || proposal.kind === 'alias') {
+                const verified = routeConversationInput(proposal.canonicalQuestion, definition.npcId, [],
+                    this.conversationContext?.topicId ?? null, definition, this.conversationContext, this.world.setting);
+                const topicId = verified.kind === 'ordinary' && verified.topic === 'follow-up'
+                    ? this.conversationContext?.topicId : verified.kind === 'ordinary' ? verified.topic : null;
+                if (verified.kind !== 'ordinary' || topicId !== proposal.topicId
+                    || verified.intent !== proposal.intent
+                    || route.kind === 'clarify' && proposal.kind !== 'alias'
+                    || proposal.kind !== 'alias' && route.kind === 'ordinary'
+                        && (route.topic !== verified.topic || route.intent !== verified.intent)) {
+                    this.publish({ conversation: { ...conversation, error: 'Not sent. That question has no authorized answer here.' } });
+                    return false;
+                }
+                route = verified;
+            }
+        }
+        if (route.kind === 'clarify' && this.investigativeAssistant && this.investigativePolicy) {
+            const fallback = route.message;
+            const generation = ++this.requestGeneration;
+            const controller = new AbortController();
+            this.classificationAbort = controller;
+            const savedBefore = JSON.stringify(this.getSave());
+            const contextBefore = this.conversationContext;
+            const questionsBefore = this.authorizedInvestigationQuestions;
+            this.publish({ conversation: { ...conversation, pending: true, error: '' } });
+            const request = { npcId: definition.npcId, question: text,
+                authorizedQuestions: [...questionsBefore], signal: controller.signal };
+            try {
+                const proposal = await this.investigativeAssistant.propose(request);
+                if (generation !== this.requestGeneration || controller.signal.aborted
+                    || this.view.conversation?.id !== conversation.id) return false;
+                const decision = proposal === null ? null : await this.investigativeAssistant.authorize(request, proposal);
+                if (generation !== this.requestGeneration || controller.signal.aborted
+                    || this.view.conversation?.id !== conversation.id) return false;
+                if (decision && this.conversationContext === contextBefore
+                    && this.authorizedInvestigationQuestions === questionsBefore
+                    && JSON.stringify(this.getSave()) === savedBefore) {
+                    const verified = routeConversationInput(decision.canonicalQuestion, definition.npcId, [],
+                        this.conversationContext?.topicId ?? null, definition, this.conversationContext, this.world.setting);
+                    const topicId = verified.kind === 'ordinary' && verified.topic === 'follow-up'
+                        ? this.conversationContext?.topicId : verified.kind === 'ordinary' ? verified.topic : null;
+                    const authored = topicId ? definition.topics[topicId] : null;
+                    const selectedText = verified.kind === 'ordinary' && verified.intent
+                        ? authored?.contextualReplies?.[verified.intent] : authored?.line.text;
+                    const routeId = verified.kind === 'ordinary' ? `${topicId}:${verified.intent ?? 'default'}` : null;
+                    const correction = decision.responseId === `${definition.npcId}:${routeId}:attribution-correction`
+                        && routeId === 'account:sighting-where' && this.conversationContext?.topicId === 'account'
+                        && definition.topics.account?.contextualReplies?.['speaker-attribution'] === decision.authorizedText;
+                    if (verified.kind === 'ordinary' && (topicId === 'account' || topicId === 'room')
+                        && decision.npcId === definition.npcId && decision.question === text
+                        && decision.routeId === routeId
+                        && (decision.responseId === `${definition.npcId}:${routeId}` && decision.authorizedText === selectedText
+                            || correction)) {
+                        route = verified;
+                        assisted = decision;
+                    }
+                }
+            } catch { /* A failed classifier leaves the original safe clarification. */ }
+            finally {
+                if (this.classificationAbort === controller) this.classificationAbort = null;
+            }
+            if (generation !== this.requestGeneration || controller.signal.aborted
+                || this.view.conversation?.id !== conversation.id) return false;
+            if (!assisted) {
+                this.publish({ conversation: { ...conversation, pending: false, error: fallback } });
+                return false;
+            }
+        }
         if (route.kind === 'clarify') {
             this.publish({ conversation: { ...conversation, error: route.message } });
             return false;
@@ -178,7 +279,7 @@ export class GameSession {
             ? route.intent ? this.conversationContext?.topicId ?? ''
                 : this.conversationContext?.topicId ?? lastDiscussedTopic(this.npcMemories, definition.npcId) ?? ''
             : topic];
-        if (['account', 'room', 'register', 'assignment', 'introduction', 'follow-up'].includes(topic) && !authored) {
+        if (['account', 'checkout', 'checkout-detail', 'room', 'register', 'assignment', 'introduction', 'follow-up'].includes(topic) && !authored) {
             this.publish({ conversation: { ...conversation, error: 'Not sent. Ask about a specific topic first.' } });
             return false;
         }
@@ -201,7 +302,7 @@ export class GameSession {
         const generation = ++this.requestGeneration;
         this.publish({ conversation: { ...conversation, history, pending: true, error: '' } });
         try {
-            const scripted = contextualReply ?? (topic === 'introduction' && authored?.establishesIdentity ? authored.line.text
+            const scripted = assisted?.authorizedText ?? contextualReply ?? (topic === 'introduction' && authored?.establishesIdentity ? authored.line.text
                 : topic === 'irrelevant' ? irritation > definition.patience + 1 ? definition.silent
                 : irritation > definition.patience ? definition.disengaged
                 : irritation === definition.patience ? definition.warning : definition.irrelevant
@@ -221,14 +322,15 @@ export class GameSession {
             }
             const name = npcDisplayName(definition, this.npcIdentities[definition.npcId]);
             const isAuthoredStatement = !!authored && topic !== 'follow-up' && topic !== 'introduction' && !route.intent;
-            const line = route.intent || topic === 'introduction' ? null : topic === 'follow-up' && authored ? { speaker: name, text: authored.followUp }
+            const line = assisted || route.intent || topic === 'introduction' ? null : topic === 'follow-up' && authored ? { speaker: name, text: authored.followUp }
                 : authored?.line && { ...authored.line, speaker: name };
             const lines = [...history, { speaker: name, text: response }, ...(line ? [line] : [])].slice(-MAX_HISTORY_LINES);
             this.publish({ conversation: { ...conversation, name, history: lines, pending: false, error: '' } });
             if (authored && (topic !== 'follow-up' || !route.intent)) {
                 const replyContext = authored.replyContext?.[route.intent ?? 'default'] ?? authored.replyContext?.default;
                 this.conversationContext = { npcId: definition.npcId, topicId: authored.id,
-                    questionSubject: topic === 'follow-up' ? undefined : questionSubject(text, definition) ?? undefined,
+                    questionSubject: topic === 'follow-up' ? this.conversationContext?.questionSubject
+                        : questionSubject(text, definition) ?? undefined,
                     replyReferents: replyContext?.referents ?? [], focus: replyContext?.focus,
                     statementId: isAuthoredStatement ? `${definition.npcId}:${authored.id}` : undefined };
             } else if (!authored) this.conversationContext = null;
@@ -240,7 +342,12 @@ export class GameSession {
                 this.npcMemories = rememberOnce(this.npcMemories, { kind: 'statement', npcId: definition.npcId,
                     statementId: `${definition.npcId}:${authored.id}`, locationId: this.player.locationId, recordedAt: Date.now() });
             }
-            if (line?.recordId) this.discover(line.recordId);
+            if (isAuthoredStatement && authored?.line.recordId) this.discover(authored.line.recordId);
+            if (authored && (topic === 'account' || topic === 'room' || topic === 'follow-up')
+                && (!assisted || !assisted.responseId.endsWith(':attribution-correction'))) {
+                this.authorizedInvestigationQuestions = [...this.authorizedInvestigationQuestions,
+                    assisted?.canonicalQuestion ?? text].slice(-40);
+            }
         } catch {
             if (generation === this.requestGeneration && this.view.conversation) {
                 this.publish({ conversation: { ...conversation, history, pending: false,
@@ -250,8 +357,9 @@ export class GameSession {
         return true;
     }
     closeDialogue(): void {
-        ++this.requestGeneration; // A late reply must not enter a later conversation or grant testimony.
+        this.dispose(); // A late reply must not enter a later conversation or grant testimony.
         this.conversationContext = null;
+        this.authorizedInvestigationQuestions = [];
         this.fallbackTurn = 0;
         if (this.view.conversation) {
             this.actions.clear();

@@ -1,0 +1,662 @@
+{
+  "format": "dead-end-npc-lab-phase8m-offline-fixture",
+  "source": "user-provided evaluation (4); model output is test data, not canon",
+  "records": [
+    {
+      "turnId": "15974d2a-153e-442d-879a-ec3a2fe294ee",
+      "question": "Did you notice anything unusual around midnight?",
+      "authoredContext": [],
+      "experimentalContext": [],
+      "authoredResponse": "Around midnight I looked up from desk paperwork and saw someone come out of the stairway carrying a coat. They seemed to be moving quickly.",
+      "authoredPlan": null,
+      "selection": {
+        "origin": "C",
+        "text": "I saw someone come out of the stairway carrying a coat. I only looked up briefly.",
+        "knowledgeIds": [
+          "midnight-account"
+        ],
+        "leadIds": [],
+        "validation": "structured-valid-unverified-prose",
+        "reviewStatus": "acknowledged-unverified",
+        "reviewedExampleId": null
+      },
+      "B": {
+        "plan": {
+          "meaning": "Arthur saw someone emerge from the stairway carrying a coat and only looked up briefly. He has no further established detail relevant to whether it was unusual.",
+          "questionKind": "observation",
+          "contextReferences": [],
+          "knowledgeIds": [
+            "midnight-account"
+          ],
+          "disclosedFactIds": [
+            "midnight-account"
+          ],
+          "uncertaintyIds": [],
+          "leadIds": [],
+          "purpose": "answer",
+          "response": "I saw someone come out of the stairway carrying a coat. I only looked up briefly, so I can’t say whether anything else was unusual."
+        },
+        "originalStatus": "structured-valid-unverified-prose"
+      },
+      "C": {
+        "plan": {
+          "meaning": "Arthur saw someone emerge from the stairway carrying a coat and only looked up briefly.",
+          "questionKind": "observation",
+          "contextReferences": [],
+          "knowledgeIds": [
+            "midnight-account"
+          ],
+          "disclosedFactIds": [
+            "midnight-account"
+          ],
+          "uncertaintyIds": [],
+          "leadIds": [],
+          "purpose": "answer",
+          "response": "I saw someone come out of the stairway carrying a coat. I only looked up briefly."
+        },
+        "originalStatus": "structured-valid-unverified-prose"
+      }
+    },
+    {
+      "turnId": "b275aced-8330-4aaf-a41d-f7d4cf8c6d62",
+      "question": "What were you doing at the time?",
+      "authoredContext": [
+        {
+          "player": "Did you notice anything unusual around midnight?",
+          "arthur": "Around midnight I looked up from desk paperwork and saw someone come out of the stairway carrying a coat. They seemed to be moving quickly."
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "Did you notice anything unusual around midnight?",
+          "arthur": "I saw someone come out of the stairway carrying a coat. I only looked up briefly."
+        }
+      ],
+      "authoredResponse": "“I am not sure what you mean. Could you ask me more plainly?”",
+      "authoredPlan": {
+        "origin": "A",
+        "text": "“I am not sure what you mean. Could you ask me more plainly?”",
+        "knowledgeIds": [],
+        "leadIds": [],
+        "validation": "authorized-template",
+        "reviewStatus": "authored",
+        "reviewedExampleId": null
+      },
+      "selection": {
+        "origin": "A",
+        "text": "“I am not sure what you mean. Could you ask me more plainly?”",
+        "knowledgeIds": [],
+        "leadIds": [],
+        "validation": "authorized-template",
+        "reviewStatus": "authored",
+        "reviewedExampleId": null
+      },
+      "B": {
+        "plan": {
+          "meaning": "Arthur was occupied with desk paperwork when he briefly looked up.",
+          "questionKind": "observation-gap",
+          "contextReferences": [
+            0
+          ],
+          "knowledgeIds": [
+            "desk-task-and-brief-look"
+          ],
+          "disclosedFactIds": [
+            "desk-task-and-brief-look"
+          ],
+          "uncertaintyIds": [],
+          "leadIds": [],
+          "purpose": "answer",
+          "response": "I was occupied with desk paperwork and only looked up briefly. I can’t tell you more about their face."
+        },
+        "originalStatus": "rejected"
+      },
+      "C": {
+        "plan": {
+          "meaning": "Arthur was occupied with desk paperwork and only looked up briefly; he could not see the visitor’s face clearly.",
+          "questionKind": "observation-gap",
+          "contextReferences": [],
+          "knowledgeIds": [
+            "desk-task-and-brief-look"
+          ],
+          "disclosedFactIds": [
+            "desk-task-and-brief-look"
+          ],
+          "uncertaintyIds": [],
+          "leadIds": [],
+          "purpose": "answer",
+          "response": "I was occupied with desk paperwork and only looked up briefly. I didn’t get a clear view of their face."
+        },
+        "originalStatus": "rejected"
+      }
+    },
+    {
+      "turnId": "f4830a5d-d1ee-4f2b-b1d8-8f7669fa6ea8",
+      "question": "Could you get a good look at the person?",
+      "authoredContext": [
+        {
+          "player": "Did you notice anything unusual around midnight?",
+          "arthur": "Around midnight I looked up from desk paperwork and saw someone come out of the stairway carrying a coat. They seemed to be moving quickly."
+        },
+        {
+          "player": "What were you doing at the time?",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "Did you notice anything unusual around midnight?",
+          "arthur": "I saw someone come out of the stairway carrying a coat. I only looked up briefly."
+        },
+        {
+          "player": "What were you doing at the time?",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        }
+      ],
+      "authoredResponse": "“I am not sure what you mean. Could you ask me more plainly?”",
+      "authoredPlan": {
+        "origin": "A",
+        "text": "“I am not sure what you mean. Could you ask me more plainly?”",
+        "knowledgeIds": [],
+        "leadIds": [],
+        "validation": "authorized-template",
+        "reviewStatus": "authored",
+        "reviewedExampleId": null
+      },
+      "selection": {
+        "origin": "A",
+        "text": "“I am not sure what you mean. Could you ask me more plainly?”",
+        "knowledgeIds": [],
+        "leadIds": [],
+        "validation": "authorized-template",
+        "reviewStatus": "authored",
+        "reviewedExampleId": null
+      },
+      "B": {
+        "plan": {
+          "meaning": "Arthur only looked up briefly and did not get a clear view of the person's face.",
+          "questionKind": "observation",
+          "contextReferences": [
+            0,
+            1
+          ],
+          "knowledgeIds": [
+            "desk-task-and-brief-look",
+            "visitor-face-unknown"
+          ],
+          "disclosedFactIds": [
+            "desk-task-and-brief-look"
+          ],
+          "uncertaintyIds": [
+            "visitor-face-unknown"
+          ],
+          "leadIds": [],
+          "purpose": "answer",
+          "response": "No. I only looked up briefly and didn’t get a clear view of their face."
+        },
+        "originalStatus": "rejected"
+      },
+      "C": {
+        "plan": {
+          "meaning": "Arthur only looked up briefly and did not get a clear view of the person's face.",
+          "questionKind": "observation",
+          "contextReferences": [
+            0,
+            1
+          ],
+          "knowledgeIds": [
+            "visitor-face-unknown",
+            "desk-task-and-brief-look"
+          ],
+          "disclosedFactIds": [
+            "desk-task-and-brief-look"
+          ],
+          "uncertaintyIds": [
+            "visitor-face-unknown"
+          ],
+          "leadIds": [],
+          "purpose": "answer",
+          "response": "No. I only looked up briefly and didn’t get a clear view of their face."
+        },
+        "originalStatus": "rejected"
+      }
+    },
+    {
+      "turnId": "4dad387e-f9b4-48d9-989b-aaff97c7e899",
+      "question": "Did they seem to be in a hurry?",
+      "authoredContext": [
+        {
+          "player": "Did you notice anything unusual around midnight?",
+          "arthur": "Around midnight I looked up from desk paperwork and saw someone come out of the stairway carrying a coat. They seemed to be moving quickly."
+        },
+        {
+          "player": "What were you doing at the time?",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        },
+        {
+          "player": "Could you get a good look at the person?",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "Did you notice anything unusual around midnight?",
+          "arthur": "I saw someone come out of the stairway carrying a coat. I only looked up briefly."
+        },
+        {
+          "player": "What were you doing at the time?",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        },
+        {
+          "player": "Could you get a good look at the person?",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        }
+      ],
+      "authoredResponse": "“They seemed to be moving quickly. That was my impression; I cannot say they were nervous.”",
+      "authoredPlan": {
+        "origin": "A",
+        "text": "“They seemed to be moving quickly. That was my impression; I cannot say they were nervous.”",
+        "knowledgeIds": [
+          "visitor-pace-impression"
+        ],
+        "leadIds": [],
+        "validation": "authorized-template",
+        "reviewStatus": "authored",
+        "reviewedExampleId": null
+      },
+      "selection": {
+        "origin": "A",
+        "text": "“They seemed to be moving quickly. That was my impression; I cannot say they were nervous.”",
+        "knowledgeIds": [
+          "visitor-pace-impression"
+        ],
+        "leadIds": [],
+        "validation": "authorized-template",
+        "reviewStatus": "authored",
+        "reviewedExampleId": null
+      },
+      "B": {
+        "plan": {
+          "meaning": "Arthur’s impression was that the person seemed to be moving quickly, though he cannot say they were nervous.",
+          "questionKind": "visitor-impression",
+          "contextReferences": [
+            0
+          ],
+          "knowledgeIds": [
+            "visitor-pace-impression"
+          ],
+          "disclosedFactIds": [],
+          "uncertaintyIds": [],
+          "leadIds": [],
+          "purpose": "answer",
+          "response": "They seemed to be moving quickly. That was my impression; I can’t say they were nervous."
+        },
+        "originalStatus": "rejected"
+      },
+      "C": {
+        "plan": {
+          "meaning": "The person seemed to be moving quickly, though that was only Arthur's impression; he cannot say they were nervous.",
+          "questionKind": "visitor-impression",
+          "contextReferences": [
+            0
+          ],
+          "knowledgeIds": [
+            "visitor-pace-impression"
+          ],
+          "disclosedFactIds": [],
+          "uncertaintyIds": [],
+          "leadIds": [],
+          "purpose": "answer",
+          "response": "They seemed to be moving quickly. That was my impression; I can’t say they were nervous."
+        },
+        "originalStatus": "rejected"
+      }
+    },
+    {
+      "turnId": "47d1a8b4-4848-43a6-a627-845279953b63",
+      "question": "Is it possible that the person you saw was Daniel Mercer?",
+      "authoredContext": [
+        {
+          "player": "Did you notice anything unusual around midnight?",
+          "arthur": "Around midnight I looked up from desk paperwork and saw someone come out of the stairway carrying a coat. They seemed to be moving quickly."
+        },
+        {
+          "player": "What were you doing at the time?",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        },
+        {
+          "player": "Could you get a good look at the person?",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        },
+        {
+          "player": "Did they seem to be in a hurry?",
+          "arthur": "“They seemed to be moving quickly. That was my impression; I cannot say they were nervous.”"
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "Did you notice anything unusual around midnight?",
+          "arthur": "I saw someone come out of the stairway carrying a coat. I only looked up briefly."
+        },
+        {
+          "player": "What were you doing at the time?",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        },
+        {
+          "player": "Could you get a good look at the person?",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        },
+        {
+          "player": "Did they seem to be in a hurry?",
+          "arthur": "“They seemed to be moving quickly. That was my impression; I cannot say they were nervous.”"
+        }
+      ],
+      "authoredResponse": "“It could have been Daniel Mercer, but I did not see the face clearly enough to identify the person.”",
+      "authoredPlan": {
+        "origin": "A",
+        "text": "“It could have been Daniel Mercer, but I did not see the face clearly enough to identify the person.”",
+        "knowledgeIds": [
+          "visitor-face-unknown",
+          "visitor-identity-not-established"
+        ],
+        "leadIds": [],
+        "validation": "authorized-template",
+        "reviewStatus": "authored",
+        "reviewedExampleId": null
+      },
+      "selection": {
+        "origin": "A",
+        "text": "“It could have been Daniel Mercer, but I did not see the face clearly enough to identify the person.”",
+        "knowledgeIds": [
+          "visitor-face-unknown",
+          "visitor-identity-not-established"
+        ],
+        "leadIds": [],
+        "validation": "authorized-template",
+        "reviewStatus": "authored",
+        "reviewedExampleId": null
+      },
+      "B": {
+        "plan": {
+          "meaning": "Arthur did not establish the identity of the person he saw, so he cannot say whether it was Daniel Mercer.",
+          "questionKind": "visitor-identity",
+          "contextReferences": [
+            0,
+            3
+          ],
+          "knowledgeIds": [
+            "midnight-account",
+            "visitor-identity-not-established"
+          ],
+          "disclosedFactIds": [
+            "midnight-account"
+          ],
+          "uncertaintyIds": [
+            "visitor-identity-not-established"
+          ],
+          "leadIds": [],
+          "purpose": "answer",
+          "response": "I cannot say. I only looked up briefly, and I did not establish who it was."
+        },
+        "originalStatus": "rejected"
+      },
+      "C": {
+        "plan": {
+          "meaning": "Arthur cannot identify the person he saw as Daniel Mercer; he only looked up briefly and did not get a clear view of the face.",
+          "questionKind": "visitor-identity",
+          "contextReferences": [
+            0,
+            2
+          ],
+          "knowledgeIds": [
+            "visitor-face-unknown",
+            "visitor-identity-not-established"
+          ],
+          "disclosedFactIds": [],
+          "uncertaintyIds": [
+            "visitor-face-unknown"
+          ],
+          "leadIds": [],
+          "purpose": "answer",
+          "response": "I can’t say. I only looked up briefly and didn’t get a clear view of their face."
+        },
+        "originalStatus": "rejected"
+      }
+    },
+    {
+      "turnId": "55be9fd1-59c0-4137-b5e1-675211b86bb5",
+      "question": "Do you know which room they came from?",
+      "authoredContext": [
+        {
+          "player": "Did you notice anything unusual around midnight?",
+          "arthur": "Around midnight I looked up from desk paperwork and saw someone come out of the stairway carrying a coat. They seemed to be moving quickly."
+        },
+        {
+          "player": "What were you doing at the time?",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        },
+        {
+          "player": "Could you get a good look at the person?",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        },
+        {
+          "player": "Did they seem to be in a hurry?",
+          "arthur": "“They seemed to be moving quickly. That was my impression; I cannot say they were nervous.”"
+        },
+        {
+          "player": "Is it possible that the person you saw was Daniel Mercer?",
+          "arthur": "“It could have been Daniel Mercer, but I did not see the face clearly enough to identify the person.”"
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "Did you notice anything unusual around midnight?",
+          "arthur": "I saw someone come out of the stairway carrying a coat. I only looked up briefly."
+        },
+        {
+          "player": "What were you doing at the time?",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        },
+        {
+          "player": "Could you get a good look at the person?",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        },
+        {
+          "player": "Did they seem to be in a hurry?",
+          "arthur": "“They seemed to be moving quickly. That was my impression; I cannot say they were nervous.”"
+        },
+        {
+          "player": "Is it possible that the person you saw was Daniel Mercer?",
+          "arthur": "“It could have been Daniel Mercer, but I did not see the face clearly enough to identify the person.”"
+        }
+      ],
+      "authoredResponse": "“They came out of the stairway. I did not see them leave a particular room.”",
+      "authoredPlan": {
+        "origin": "A",
+        "text": "“They came out of the stairway. I did not see them leave a particular room.”",
+        "knowledgeIds": [
+          "room-origin-unknown",
+          "visitor-room-not-established"
+        ],
+        "leadIds": [],
+        "validation": "authorized-template",
+        "reviewStatus": "authored",
+        "reviewedExampleId": null
+      },
+      "selection": {
+        "origin": "A",
+        "text": "“They came out of the stairway. I did not see them leave a particular room.”",
+        "knowledgeIds": [
+          "room-origin-unknown",
+          "visitor-room-not-established"
+        ],
+        "leadIds": [],
+        "validation": "authorized-template",
+        "reviewStatus": "authored",
+        "reviewedExampleId": null
+      },
+      "B": {
+        "plan": {
+          "meaning": "Arthur saw the person emerge from the stairway, but did not see them leave a particular room.",
+          "questionKind": "visitor-room-origin",
+          "contextReferences": [],
+          "knowledgeIds": [
+            "room-origin-unknown",
+            "visitor-room-not-established"
+          ],
+          "disclosedFactIds": [],
+          "uncertaintyIds": [
+            "room-origin-unknown"
+          ],
+          "leadIds": [],
+          "purpose": "answer",
+          "response": "No. I saw them come out of the stairway, but I didn’t see them leave a particular room."
+        },
+        "originalStatus": "rejected"
+      },
+      "C": {
+        "plan": {
+          "meaning": "Arthur saw the person come out of the stairway, but did not see them leave a particular room.",
+          "questionKind": "visitor-room-origin",
+          "contextReferences": [
+            0
+          ],
+          "knowledgeIds": [
+            "midnight-account",
+            "room-origin-unknown",
+            "visitor-room-not-established"
+          ],
+          "disclosedFactIds": [
+            "midnight-account"
+          ],
+          "uncertaintyIds": [
+            "room-origin-unknown"
+          ],
+          "leadIds": [],
+          "purpose": "answer",
+          "response": "No. I saw them come out of the stairway, but didn’t see them leave a particular room."
+        },
+        "originalStatus": "rejected"
+      }
+    },
+    {
+      "turnId": "b0a4c98b-a649-4091-997a-da4e2675a59e",
+      "question": "Where did they go after crossing the lobby?",
+      "authoredContext": [
+        {
+          "player": "Did you notice anything unusual around midnight?",
+          "arthur": "Around midnight I looked up from desk paperwork and saw someone come out of the stairway carrying a coat. They seemed to be moving quickly."
+        },
+        {
+          "player": "What were you doing at the time?",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        },
+        {
+          "player": "Could you get a good look at the person?",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        },
+        {
+          "player": "Did they seem to be in a hurry?",
+          "arthur": "“They seemed to be moving quickly. That was my impression; I cannot say they were nervous.”"
+        },
+        {
+          "player": "Is it possible that the person you saw was Daniel Mercer?",
+          "arthur": "“It could have been Daniel Mercer, but I did not see the face clearly enough to identify the person.”"
+        },
+        {
+          "player": "Do you know which room they came from?",
+          "arthur": "“They came out of the stairway. I did not see them leave a particular room.”"
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "Did you notice anything unusual around midnight?",
+          "arthur": "I saw someone come out of the stairway carrying a coat. I only looked up briefly."
+        },
+        {
+          "player": "What were you doing at the time?",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        },
+        {
+          "player": "Could you get a good look at the person?",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        },
+        {
+          "player": "Did they seem to be in a hurry?",
+          "arthur": "“They seemed to be moving quickly. That was my impression; I cannot say they were nervous.”"
+        },
+        {
+          "player": "Is it possible that the person you saw was Daniel Mercer?",
+          "arthur": "“It could have been Daniel Mercer, but I did not see the face clearly enough to identify the person.”"
+        },
+        {
+          "player": "Do you know which room they came from?",
+          "arthur": "“They came out of the stairway. I did not see them leave a particular room.”"
+        }
+      ],
+      "authoredResponse": "“I am not sure what you mean. Could you ask me more plainly?”",
+      "authoredPlan": {
+        "origin": "A",
+        "text": "“I am not sure what you mean. Could you ask me more plainly?”",
+        "knowledgeIds": [],
+        "leadIds": [],
+        "validation": "authorized-template",
+        "reviewStatus": "authored",
+        "reviewedExampleId": null
+      },
+      "selection": {
+        "origin": "A",
+        "text": "“I am not sure what you mean. Could you ask me more plainly?”",
+        "knowledgeIds": [],
+        "leadIds": [],
+        "validation": "authorized-template",
+        "reviewStatus": "authored",
+        "reviewedExampleId": null
+      },
+      "B": {
+        "plan": {
+          "meaning": "Arthur saw the person cross the lobby but did not see where they went afterward.",
+          "questionKind": "observation",
+          "contextReferences": [],
+          "knowledgeIds": [
+            "visitor-crossed-lobby",
+            "visitor-next-unknown"
+          ],
+          "disclosedFactIds": [
+            "visitor-crossed-lobby"
+          ],
+          "uncertaintyIds": [
+            "visitor-next-unknown"
+          ],
+          "leadIds": [],
+          "purpose": "answer",
+          "response": "I saw them cross the lobby, but I didn’t see where they went afterward."
+        },
+        "originalStatus": "rejected"
+      },
+      "C": {
+        "plan": {
+          "meaning": "Arthur saw the person cross the lobby but did not see where they went afterward.",
+          "questionKind": "observation",
+          "contextReferences": [
+            5
+          ],
+          "knowledgeIds": [
+            "visitor-crossed-lobby",
+            "visitor-next-unknown"
+          ],
+          "disclosedFactIds": [
+            "visitor-crossed-lobby"
+          ],
+          "uncertaintyIds": [
+            "visitor-next-unknown"
+          ],
+          "leadIds": [],
+          "purpose": "answer",
+          "response": "I saw them cross the lobby, but didn’t see where they went afterward."
+        },
+        "originalStatus": "rejected"
+      }
+    }
+  ]
+}

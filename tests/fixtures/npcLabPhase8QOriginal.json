@@ -1,0 +1,138 @@
+{
+  "source": "Phase 8Q original export (1); raw proposals copied for regression, no canonical reinterpretation",
+  "records": [
+    {
+      "question": "Do you know if a person named Daniel Mercer stayed at this hotel?",
+      "authoredContext": [],
+      "experimentalContext": [],
+      "arms": {
+        "B": {
+          "rawPlan": {
+            "contractVersion": 2,
+            "meaning": "Arthur knows Daniel Mercer’s name from the register, but the record does not establish whether he stayed at the hotel.",
+            "questionKind": "guest-record-check",
+            "contextReferences": [],
+            "knowledgeIds": [
+              "daniel-name-on-register"
+            ],
+            "purpose": "answer",
+            "response": "I know the name from the register, but I can’t tell from that alone whether he stayed here."
+          },
+          "historicalStatus": "rejected"
+        },
+        "C": {
+          "rawPlan": {
+            "contractVersion": 2,
+            "meaning": "The register shows Daniel Mercer checked out, but that alone does not establish who stayed at the hotel.",
+            "questionKind": "guest-record-check",
+            "contextReferences": [],
+            "knowledgeIds": [
+              "daniel-checkout-register"
+            ],
+            "purpose": "answer",
+            "response": "The register marks Daniel Mercer as checked out. That’s what I can tell you from the record."
+          },
+          "historicalStatus": "rejected"
+        }
+      }
+    },
+    {
+      "question": "his sister is looking for him. Do you have any information you can share about him?",
+      "authoredContext": [
+        {
+          "player": "Do you know if a person named Daniel Mercer stayed at this hotel?",
+          "arthur": "“I know Daniel Mercer’s name from the register. What would you like to know?”"
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "Do you know if a person named Daniel Mercer stayed at this hotel?",
+          "arthur": "Yes, however, the register marks Daniel Mercer as checked out."
+        }
+      ],
+      "arms": {
+        "B": {
+          "rawPlan": {
+            "contractVersion": 2,
+            "meaning": "Arthur knows Daniel Mercer’s name from the hotel register, but has no authorized information to disclose about him based on the sister’s request.",
+            "questionKind": "guest-disclosure",
+            "contextReferences": [],
+            "knowledgeIds": [
+              "daniel-name-on-register"
+            ],
+            "purpose": "clarify",
+            "response": "I know the name from the register, but I can’t share guest information."
+          },
+          "historicalStatus": "rejected"
+        },
+        "C": {
+          "rawPlan": {
+            "contractVersion": 2,
+            "meaning": "Arthur knows Daniel Mercer’s name from the hotel register, but has no authorized guest information to share beyond that.",
+            "questionKind": "guest-disclosure",
+            "contextReferences": [
+              0
+            ],
+            "knowledgeIds": [
+              "daniel-name-on-register"
+            ],
+            "purpose": "answer",
+            "response": "I know the name from the register, but I can’t share any further information about him."
+          },
+          "historicalStatus": "rejected"
+        }
+      }
+    },
+    {
+      "question": "Can you tell me what room he stayed in?",
+      "authoredContext": [
+        {
+          "player": "Do you know if a person named Daniel Mercer stayed at this hotel?",
+          "arthur": "“I know Daniel Mercer’s name from the register. What would you like to know?”"
+        },
+        {
+          "player": "his sister is looking for him. Do you have any information you can share about him?",
+          "arthur": "“Good day. Is there something you need?”"
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "Do you know if a person named Daniel Mercer stayed at this hotel?",
+          "arthur": "Yes, however, the register marks Daniel Mercer as checked out."
+        },
+        {
+          "player": "his sister is looking for him. Do you have any information you can share about him?",
+          "arthur": "I know the name from the register, but I can’t share any further information about him."
+        }
+      ],
+      "arms": {
+        "B": {
+          "rawPlan": {
+            "contractVersion": 2,
+            "meaning": "Arthur does not have an established room assignment for Daniel to share.",
+            "questionKind": "room-location",
+            "contextReferences": [],
+            "knowledgeIds": [
+              "room-occupant-unknown"
+            ],
+            "purpose": "answer",
+            "response": "I can’t tell you what room he stayed in. I don’t know who, if anyone, stayed in 407."
+          },
+          "historicalStatus": "rejected"
+        },
+        "C": {
+          "rawPlan": {
+            "contractVersion": 2,
+            "meaning": "Arthur can say he does not know which room Daniel stayed in; the package contains no room assignment for Daniel.",
+            "questionKind": "room-location",
+            "contextReferences": [],
+            "knowledgeIds": [],
+            "purpose": "answer",
+            "response": "I can’t tell you which room he stayed in; I don’t have that information."
+          },
+          "historicalStatus": "rejected"
+        }
+      }
+    }
+  ]
+}

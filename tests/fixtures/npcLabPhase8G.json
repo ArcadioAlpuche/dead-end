@@ -1,0 +1,262 @@
+{
+  "sourceFile": "dead-end-arthur-npc-lab-evaluation (2).json",
+  "failures": [
+    {
+      "turn": 1,
+      "arm": "B",
+      "question": "Did you see him leave?",
+      "authoredContext": [
+        {
+          "player": "Did Daniel check out?",
+          "arthur": "The register marks Daniel Mercer checked out. I did not process that checkout or see him leave."
+        }
+      ],
+      "plan": {
+        "meaning": "The earlier question was whether Arthur saw Daniel leave. Answer that directly: he did not witness Daniel leave, and the register marks Daniel checked out.",
+        "questionKind": "checkout-witness",
+        "contextReferences": [
+          1
+        ],
+        "knowledgeIds": [
+          "daniel-checkout-unwitnessed"
+        ],
+        "disclosedFactIds": [
+          "daniel-checkout-register"
+        ],
+        "uncertaintyIds": [],
+        "leadIds": [],
+        "purpose": "answer",
+        "response": "No, I didn’t see Daniel leave. The register marks him checked out, but I didn’t process it."
+      },
+      "historicalReason": "Invalid structured fields or context references."
+    },
+    {
+      "turn": 2,
+      "arm": "B",
+      "question": "Was there anything unusual about his checkout?",
+      "authoredContext": [
+        {
+          "player": "Did Daniel check out?",
+          "arthur": "The register marks Daniel Mercer checked out. I did not process that checkout or see him leave."
+        },
+        {
+          "player": "Did you see him leave?",
+          "arthur": "“No, I did not see Daniel Mercer leave. The register marks him checked out, but I did not process it.”"
+        }
+      ],
+      "plan": {
+        "meaning": "Arthur says the processing clerk’s initials box on Daniel Mercer’s checkout entry is blank. He did not handle the checkout, does not know who processed it or why the box is blank, and the blank entry alone does not prove anything improper.",
+        "questionKind": "checkout-irregularity",
+        "contextReferences": [],
+        "knowledgeIds": [
+          "daniel-checkout-initials-blank"
+        ],
+        "disclosedFactIds": [
+          "daniel-checkout-initials-blank"
+        ],
+        "uncertaintyIds": [
+          "daniel-checkout-handler-unknown"
+        ],
+        "leadIds": [],
+        "purpose": "answer",
+        "response": "The processing clerk’s initials box on Daniel’s checkout entry is blank. I don’t know why, and that alone doesn’t prove anything improper."
+      },
+      "historicalReason": "Knowledge is unrelated to the independently established question kind."
+    },
+    {
+      "turn": 2,
+      "arm": "C",
+      "question": "Was there anything unusual about his checkout?",
+      "authoredContext": [
+        {
+          "player": "Did Daniel check out?",
+          "arthur": "The register marks Daniel Mercer checked out. I did not process that checkout or see him leave."
+        },
+        {
+          "player": "Did you see him leave?",
+          "arthur": "“No, I did not see Daniel Mercer leave. The register marks him checked out, but I did not process it.”"
+        }
+      ],
+      "plan": {
+        "meaning": "Arthur says the processing clerk’s initials box on Daniel Mercer’s checkout entry is blank. He did not handle the checkout, does not know who did or why the box is blank, and the blank box alone does not establish impropriety.",
+        "questionKind": "checkout-irregularity",
+        "contextReferences": [],
+        "knowledgeIds": [
+          "daniel-checkout-initials-blank"
+        ],
+        "disclosedFactIds": [
+          "daniel-checkout-initials-blank"
+        ],
+        "uncertaintyIds": [
+          "daniel-checkout-handler-unknown"
+        ],
+        "leadIds": [],
+        "purpose": "answer",
+        "response": "The processing clerk’s initials box is blank. I didn’t handle the checkout, and I don’t know why; that alone doesn’t prove anything improper."
+      },
+      "historicalReason": "Knowledge is unrelated to the independently established question kind."
+    },
+    {
+      "turn": 3,
+      "arm": "B",
+      "question": "Do you know who processed it?",
+      "authoredContext": [
+        {
+          "player": "Did Daniel check out?",
+          "arthur": "The register marks Daniel Mercer checked out. I did not process that checkout or see him leave."
+        },
+        {
+          "player": "Did you see him leave?",
+          "arthur": "“No, I did not see Daniel Mercer leave. The register marks him checked out, but I did not process it.”"
+        },
+        {
+          "player": "Was there anything unusual about his checkout?",
+          "arthur": "The processing clerk’s initials box on Daniel Mercer’s checkout entry is blank. I did not handle it and cannot tell who did. I do not know why, and it does not by itself prove anything improper."
+        }
+      ],
+      "plan": {
+        "meaning": "Arthur did not handle Daniel Mercer’s checkout and does not know who processed it.",
+        "questionKind": "checkout-handler",
+        "contextReferences": [
+          2
+        ],
+        "knowledgeIds": [
+          "daniel-checkout-handler-unknown"
+        ],
+        "disclosedFactIds": [
+          "daniel-checkout-handler-unknown"
+        ],
+        "uncertaintyIds": [
+          "daniel-checkout-handler-unknown"
+        ],
+        "leadIds": [],
+        "purpose": "answer",
+        "response": "No. I didn’t handle the checkout, and I don’t know who did."
+      },
+      "historicalReason": "Unsupported disclosure, uncertainty, or lead."
+    },
+    {
+      "turn": 3,
+      "arm": "C",
+      "question": "Do you know who processed it?",
+      "authoredContext": [
+        {
+          "player": "Did Daniel check out?",
+          "arthur": "The register marks Daniel Mercer checked out. I did not process that checkout or see him leave."
+        },
+        {
+          "player": "Did you see him leave?",
+          "arthur": "“No, I did not see Daniel Mercer leave. The register marks him checked out, but I did not process it.”"
+        },
+        {
+          "player": "Was there anything unusual about his checkout?",
+          "arthur": "The processing clerk’s initials box on Daniel Mercer’s checkout entry is blank. I did not handle it and cannot tell who did. I do not know why, and it does not by itself prove anything improper."
+        }
+      ],
+      "plan": {
+        "meaning": "The initials box is blank, and Arthur does not know who processed Daniel Mercer's checkout.",
+        "questionKind": "checkout-handler",
+        "contextReferences": [
+          2,
+          3
+        ],
+        "knowledgeIds": [
+          "daniel-checkout-initials-blank",
+          "daniel-checkout-handler-unknown"
+        ],
+        "disclosedFactIds": [
+          "daniel-checkout-initials-blank"
+        ],
+        "uncertaintyIds": [
+          "daniel-checkout-handler-unknown"
+        ],
+        "leadIds": [],
+        "purpose": "answer",
+        "response": "No. I did not handle the checkout, and I do not know who did."
+      },
+      "historicalReason": "Invalid structured fields or context references."
+    },
+    {
+      "turn": 4,
+      "arm": "B",
+      "question": "You mentioned someone coming down the stairs. Tell me about that.",
+      "authoredContext": [
+        {
+          "player": "Did Daniel check out?",
+          "arthur": "The register marks Daniel Mercer checked out. I did not process that checkout or see him leave."
+        },
+        {
+          "player": "Did you see him leave?",
+          "arthur": "“No, I did not see Daniel Mercer leave. The register marks him checked out, but I did not process it.”"
+        },
+        {
+          "player": "Was there anything unusual about his checkout?",
+          "arthur": "The processing clerk’s initials box on Daniel Mercer’s checkout entry is blank. I did not handle it and cannot tell who did. I do not know why, and it does not by itself prove anything improper."
+        },
+        {
+          "player": "Do you know who processed it?",
+          "arthur": "“No, I did not handle the checkout, and I do not know who did.”"
+        }
+      ],
+      "plan": {
+        "meaning": "Arthur saw someone emerge from the stairway carrying a coat, but only looked up briefly.",
+        "questionKind": "observation",
+        "contextReferences": [
+          4
+        ],
+        "knowledgeIds": [
+          "midnight-account"
+        ],
+        "disclosedFactIds": [
+          "midnight-account"
+        ],
+        "uncertaintyIds": [],
+        "leadIds": [],
+        "purpose": "answer",
+        "response": "I saw someone emerge from the stairway carrying a coat. I only looked up briefly."
+      },
+      "historicalReason": "Invalid structured fields or context references."
+    },
+    {
+      "turn": 4,
+      "arm": "C",
+      "question": "You mentioned someone coming down the stairs. Tell me about that.",
+      "authoredContext": [
+        {
+          "player": "Did Daniel check out?",
+          "arthur": "The register marks Daniel Mercer checked out. I did not process that checkout or see him leave."
+        },
+        {
+          "player": "Did you see him leave?",
+          "arthur": "“No, I did not see Daniel Mercer leave. The register marks him checked out, but I did not process it.”"
+        },
+        {
+          "player": "Was there anything unusual about his checkout?",
+          "arthur": "The processing clerk’s initials box on Daniel Mercer’s checkout entry is blank. I did not handle it and cannot tell who did. I do not know why, and it does not by itself prove anything improper."
+        },
+        {
+          "player": "Do you know who processed it?",
+          "arthur": "“No, I did not handle the checkout, and I do not know who did.”"
+        }
+      ],
+      "plan": {
+        "meaning": "Arthur saw someone emerge from the stairway carrying a coat, but only looked up briefly.",
+        "questionKind": "observation",
+        "contextReferences": [
+          4
+        ],
+        "knowledgeIds": [
+          "midnight-account"
+        ],
+        "disclosedFactIds": [
+          "midnight-account"
+        ],
+        "uncertaintyIds": [],
+        "leadIds": [],
+        "purpose": "answer",
+        "response": "I saw someone come out of the stairway carrying a coat. I only looked up briefly."
+      },
+      "historicalReason": "Invalid structured fields or context references."
+    }
+  ]
+}

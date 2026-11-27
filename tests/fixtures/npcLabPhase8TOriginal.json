@@ -1,0 +1,531 @@
+{
+  "sourceFilename": "dead-end-arthur-npc-lab-evaluation (2).json",
+  "implementationRevision": "phase-8s-hybrid-1",
+  "records": [
+    {
+      "turnId": "e86c6fab-7278-4036-adc4-8bcd03395c4a",
+      "question": "Do you know who Daniel Mercer is?",
+      "authoredContext": [],
+      "experimentalContext": [],
+      "selection": {
+        "origin": "A",
+        "text": "“I know Daniel Mercer’s name from the register. It lists him in Room 407.”",
+        "knowledgeIds": [
+          "daniel-name-on-register",
+          "daniel-room-407-register"
+        ],
+        "leadIds": [],
+        "validation": "authorized-template",
+        "reviewStatus": "authored",
+        "reviewedExampleId": null
+      },
+      "selectedTrust": {
+        "id": "e86c6fab-7278-4036-adc4-8bcd03395c4a",
+        "question": "Do you know who Daniel Mercer is?",
+        "focusId": null,
+        "status": "untrusted-or-stale-selection",
+        "source": null,
+        "verifiedIds": [],
+        "claimedIds": []
+      },
+      "arms": {
+        "B": {
+          "rawPlan": {
+            "contractVersion": 3,
+            "meaning": "Arthur knows Daniel Mercer’s name from the guest register, which lists him in Room 407.",
+            "questionKind": "visitor-identity",
+            "contextReferences": [],
+            "knowledgeIds": [
+              "daniel-name-on-register"
+            ],
+            "subjectId": "daniel-mercer",
+            "focusId": "guest-register",
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "Only by name from the register; it lists him in Room 407."
+          },
+          "status": "rejected",
+          "reason": "No authored capability supports the proposed focus and request."
+        },
+        "C": {
+          "rawPlan": {
+            "contractVersion": 3,
+            "meaning": "I know his name from the register; it lists him in Room 407.",
+            "questionKind": "visitor-identity",
+            "contextReferences": [],
+            "knowledgeIds": [
+              "daniel-name-on-register"
+            ],
+            "subjectId": "daniel-mercer",
+            "focusId": "guest-register",
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "I know his name from the register; it lists him in Room 407."
+          },
+          "status": "rejected",
+          "reason": "No authored capability supports the proposed focus and request."
+        }
+      }
+    },
+    {
+      "turnId": "7713755f-841a-435a-aa75-367751226c59",
+      "question": "I checked room 407, but he wasn't there. Do you know where he is?",
+      "authoredContext": [
+        {
+          "player": "Do you know who Daniel Mercer is?",
+          "arthur": "“I know Daniel Mercer’s name from the register. It lists him in Room 407.”"
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "Do you know who Daniel Mercer is?",
+          "arthur": "“I know Daniel Mercer’s name from the register. It lists him in Room 407.”"
+        }
+      ],
+      "selection": {
+        "origin": "human-override",
+        "text": "I’m afraid the register only tells me he was listed in Room 407. I don’t know where he is now.",
+        "knowledgeIds": [],
+        "leadIds": [],
+        "validation": "developer-override-untrusted",
+        "reviewStatus": "human-override",
+        "reviewedExampleId": null,
+        "humanReviewKey": "7713755f-841a-435a-aa75-367751226c59:C"
+      },
+      "selectedTrust": {
+        "id": "7713755f-841a-435a-aa75-367751226c59",
+        "question": "I checked room 407, but he wasn't there. Do you know where he is?",
+        "focusId": null,
+        "status": "untrusted-or-stale-selection",
+        "source": null,
+        "verifiedIds": [],
+        "claimedIds": []
+      },
+      "arms": {
+        "B": {
+          "rawPlan": {
+            "contractVersion": 3,
+            "meaning": "The player asks Daniel's current whereabouts, which are not established by the available knowledge. The asserted room search is not evidence.",
+            "questionKind": "daniel-personal",
+            "contextReferences": [],
+            "knowledgeIds": [],
+            "subjectId": "daniel-mercer",
+            "focusId": "guest-register",
+            "responseAct": "clarify",
+            "leadIds": [],
+            "response": "I don't know where he is. The register only gives his room assignment; it doesn't tell me where he is now."
+          },
+          "status": "rejected",
+          "reason": "The proposal conflicts with the player’s explicit subject or combines unresolved subjects."
+        },
+        "C": {
+          "rawPlan": {
+            "contractVersion": 3,
+            "meaning": "Daniel’s registered room does not establish his current whereabouts.",
+            "questionKind": "room-location",
+            "contextReferences": [
+              0
+            ],
+            "knowledgeIds": [
+              "daniel-name-on-register",
+              "daniel-room-407-register"
+            ],
+            "subjectId": "daniel-mercer",
+            "focusId": "room-407",
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "I’m afraid the register only tells me he was listed in Room 407. I don’t know where he is now."
+          },
+          "status": "rejected",
+          "reason": "The proposal conflicts with the player’s explicit subject or combines unresolved subjects."
+        }
+      }
+    },
+    {
+      "turnId": "5045a86d-97e6-4282-8ad1-8f1c98208f8a",
+      "question": "Is there anything you can tell me that might help me find him? His sister reported him as missing.",
+      "authoredContext": [
+        {
+          "player": "Do you know who Daniel Mercer is?",
+          "arthur": "“I know Daniel Mercer’s name from the register. It lists him in Room 407.”"
+        },
+        {
+          "player": "I checked room 407, but he wasn't there. Do you know where he is?",
+          "arthur": "407 is vacant and unlocked for inspection. Fourth floor, three flights up. Please leave everything where you find it."
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "Do you know who Daniel Mercer is?",
+          "arthur": "“I know Daniel Mercer’s name from the register. It lists him in Room 407.”"
+        },
+        {
+          "player": "I checked room 407, but he wasn't there. Do you know where he is?",
+          "arthur": "I’m afraid the register only tells me he was listed in Room 407. I don’t know where he is now."
+        }
+      ],
+      "selection": {
+        "origin": "human-override",
+        "text": "The register marks him as checked out, though I didn’t process it or see him leave.",
+        "knowledgeIds": [],
+        "leadIds": [],
+        "validation": "developer-override-untrusted",
+        "reviewStatus": "human-override",
+        "reviewedExampleId": null,
+        "humanReviewKey": "5045a86d-97e6-4282-8ad1-8f1c98208f8a:C"
+      },
+      "selectedTrust": {
+        "id": "5045a86d-97e6-4282-8ad1-8f1c98208f8a",
+        "question": "Is there anything you can tell me that might help me find him? His sister reported him as missing.",
+        "focusId": null,
+        "status": "untrusted-or-stale-selection",
+        "source": null,
+        "verifiedIds": [],
+        "claimedIds": []
+      },
+      "arms": {
+        "B": {
+          "rawPlan": {
+            "contractVersion": 3,
+            "meaning": "Experimental reply draft only; the engine must determine what may be disclosed.",
+            "questionKind": "investigative-lead",
+            "contextReferences": [
+              0,
+              1
+            ],
+            "knowledgeIds": [
+              "daniel-checkout-register",
+              "daniel-checkout-time-unrecorded"
+            ],
+            "subjectId": "daniel-mercer",
+            "focusId": "daniel-checkout",
+            "responseAct": "offer-lead",
+            "leadIds": [],
+            "response": "The register marks him checked out, though I did not process it. It records no checkout time, either; that may give you something to follow up on."
+          },
+          "status": "rejected",
+          "reason": "No current selected conversational subject supports this reference."
+        },
+        "C": {
+          "rawPlan": {
+            "contractVersion": 3,
+            "meaning": "Offer the relevant investigative lead without treating the player's statement as established evidence.",
+            "questionKind": "investigative-lead",
+            "contextReferences": [
+              0,
+              1
+            ],
+            "knowledgeIds": [
+              "daniel-checkout-register"
+            ],
+            "subjectId": "daniel-mercer",
+            "focusId": "daniel-checkout",
+            "responseAct": "offer-lead",
+            "leadIds": [
+              "daniel-checkout-register"
+            ],
+            "response": "The register marks him checked out, though I didn’t process it or see him leave. That may be worth following up."
+          },
+          "status": "rejected",
+          "reason": "No current selected conversational subject supports this reference."
+        }
+      }
+    },
+    {
+      "turnId": "454165ea-8301-41fd-bba6-5d41ecb8d3e4",
+      "question": "Since you didn't see him leave, did you happen to see anyone leave recently?",
+      "authoredContext": [
+        {
+          "player": "Do you know who Daniel Mercer is?",
+          "arthur": "“I know Daniel Mercer’s name from the register. It lists him in Room 407.”"
+        },
+        {
+          "player": "I checked room 407, but he wasn't there. Do you know where he is?",
+          "arthur": "407 is vacant and unlocked for inspection. Fourth floor, three flights up. Please leave everything where you find it."
+        },
+        {
+          "player": "Is there anything you can tell me that might help me find him? His sister reported him as missing.",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "Do you know who Daniel Mercer is?",
+          "arthur": "“I know Daniel Mercer’s name from the register. It lists him in Room 407.”"
+        },
+        {
+          "player": "I checked room 407, but he wasn't there. Do you know where he is?",
+          "arthur": "I’m afraid the register only tells me he was listed in Room 407. I don’t know where he is now."
+        },
+        {
+          "player": "Is there anything you can tell me that might help me find him? His sister reported him as missing.",
+          "arthur": "The register marks him as checked out, though I didn’t process it or see him leave."
+        }
+      ],
+      "selection": {
+        "origin": "human-override",
+        "text": "I saw someone come out of the stairway carrying a coat and leave the hotel. I only caught a brief look.",
+        "knowledgeIds": [],
+        "leadIds": [],
+        "validation": "developer-override-untrusted",
+        "reviewStatus": "human-override",
+        "reviewedExampleId": null,
+        "humanReviewKey": "454165ea-8301-41fd-bba6-5d41ecb8d3e4:B"
+      },
+      "selectedTrust": {
+        "id": "454165ea-8301-41fd-bba6-5d41ecb8d3e4",
+        "question": "Since you didn't see him leave, did you happen to see anyone leave recently?",
+        "focusId": null,
+        "status": "untrusted-or-stale-selection",
+        "source": null,
+        "verifiedIds": [],
+        "claimedIds": []
+      },
+      "arms": {
+        "B": {
+          "rawPlan": {
+            "contractVersion": 3,
+            "meaning": "Arthur offers the relevant observation about the person he saw leave the hotel, without identifying them as Daniel.",
+            "questionKind": "observation",
+            "contextReferences": [],
+            "knowledgeIds": [
+              "midnight-account",
+              "visitor-left-hotel"
+            ],
+            "subjectId": "midnight-visitor",
+            "focusId": "midnight-sighting",
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "I saw someone come out of the stairway carrying a coat and leave the hotel. I only caught a brief look."
+          },
+          "status": "rejected",
+          "reason": "No current selected conversational subject supports this reference."
+        },
+        "C": {
+          "rawPlan": {
+            "contractVersion": 3,
+            "meaning": "Arthur reports a brief sighting of someone leaving the hotel, without identifying them as Daniel.",
+            "questionKind": "observation",
+            "contextReferences": [
+              2
+            ],
+            "knowledgeIds": [
+              "midnight-account",
+              "visitor-crossed-lobby"
+            ],
+            "subjectId": "midnight-visitor",
+            "focusId": "midnight-sighting",
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "I did see someone emerge from the stairway carrying a coat and leave the hotel. I only looked up briefly."
+          },
+          "status": "rejected",
+          "reason": "No current selected conversational subject supports this reference."
+        }
+      }
+    },
+    {
+      "turnId": "ddc8ac17-b1e8-4fd4-a22c-e7e212ad5353",
+      "question": "do you think it's possible that was Daniel leaving?",
+      "authoredContext": [
+        {
+          "player": "Do you know who Daniel Mercer is?",
+          "arthur": "“I know Daniel Mercer’s name from the register. It lists him in Room 407.”"
+        },
+        {
+          "player": "I checked room 407, but he wasn't there. Do you know where he is?",
+          "arthur": "407 is vacant and unlocked for inspection. Fourth floor, three flights up. Please leave everything where you find it."
+        },
+        {
+          "player": "Is there anything you can tell me that might help me find him? His sister reported him as missing.",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        },
+        {
+          "player": "Since you didn't see him leave, did you happen to see anyone leave recently?",
+          "arthur": "“They crossed the lobby and left the hotel. I did not see where they went afterward.”"
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "Do you know who Daniel Mercer is?",
+          "arthur": "“I know Daniel Mercer’s name from the register. It lists him in Room 407.”"
+        },
+        {
+          "player": "I checked room 407, but he wasn't there. Do you know where he is?",
+          "arthur": "I’m afraid the register only tells me he was listed in Room 407. I don’t know where he is now."
+        },
+        {
+          "player": "Is there anything you can tell me that might help me find him? His sister reported him as missing.",
+          "arthur": "The register marks him as checked out, though I didn’t process it or see him leave."
+        },
+        {
+          "player": "Since you didn't see him leave, did you happen to see anyone leave recently?",
+          "arthur": "I saw someone come out of the stairway carrying a coat and leave the hotel. I only caught a brief look."
+        }
+      ],
+      "selection": {
+        "origin": "human-override",
+        "text": "It could have been Daniel, but I didn’t see the person’s face clearly enough to identify them.",
+        "knowledgeIds": [],
+        "leadIds": [],
+        "validation": "developer-override-untrusted",
+        "reviewStatus": "human-override",
+        "reviewedExampleId": null,
+        "humanReviewKey": "ddc8ac17-b1e8-4fd4-a22c-e7e212ad5353:B"
+      },
+      "selectedTrust": {
+        "id": "ddc8ac17-b1e8-4fd4-a22c-e7e212ad5353",
+        "question": "do you think it's possible that was Daniel leaving?",
+        "focusId": null,
+        "status": "untrusted-or-stale-selection",
+        "source": null,
+        "verifiedIds": [],
+        "claimedIds": []
+      },
+      "arms": {
+        "B": {
+          "rawPlan": {
+            "contractVersion": 3,
+            "meaning": "Arthur cannot rule out that the person was Daniel, but he did not see the face clearly enough to identify them.",
+            "questionKind": "visitor-identity",
+            "contextReferences": [
+              3
+            ],
+            "knowledgeIds": [
+              "visitor-identity-unknown",
+              "visitor-face-unknown"
+            ],
+            "subjectId": "midnight-visitor",
+            "focusId": "midnight-sighting",
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "It could have been Daniel, but I didn’t see the person’s face clearly enough to identify them."
+          },
+          "status": "rejected",
+          "reason": "The proposal conflicts with the player’s explicit subject or combines unresolved subjects."
+        },
+        "C": {
+          "rawPlan": {
+            "contractVersion": 3,
+            "meaning": "The player asks whether the unidentified person Arthur saw could have been Daniel Mercer.",
+            "questionKind": "visitor-identity",
+            "contextReferences": [
+              3
+            ],
+            "knowledgeIds": [
+              "visitor-identity-unknown"
+            ],
+            "subjectId": "midnight-visitor",
+            "focusId": "midnight-sighting",
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "It’s possible, but I didn’t get a clear enough look at the person’s face to identify them as Daniel."
+          },
+          "status": "rejected",
+          "reason": "The proposal conflicts with the player’s explicit subject or combines unresolved subjects."
+        }
+      }
+    },
+    {
+      "turnId": "42609b4f-8d7a-4e11-9b5e-3c1778af911c",
+      "question": "Thank you for your time.",
+      "authoredContext": [
+        {
+          "player": "Do you know who Daniel Mercer is?",
+          "arthur": "“I know Daniel Mercer’s name from the register. It lists him in Room 407.”"
+        },
+        {
+          "player": "I checked room 407, but he wasn't there. Do you know where he is?",
+          "arthur": "407 is vacant and unlocked for inspection. Fourth floor, three flights up. Please leave everything where you find it."
+        },
+        {
+          "player": "Is there anything you can tell me that might help me find him? His sister reported him as missing.",
+          "arthur": "“I am not sure what you mean. Could you ask me more plainly?”"
+        },
+        {
+          "player": "Since you didn't see him leave, did you happen to see anyone leave recently?",
+          "arthur": "“They crossed the lobby and left the hotel. I did not see where they went afterward.”"
+        },
+        {
+          "player": "do you think it's possible that was Daniel leaving?",
+          "arthur": "“It could have been Daniel Mercer, but I did not see the face clearly enough to identify the person.”"
+        }
+      ],
+      "experimentalContext": [
+        {
+          "player": "Do you know who Daniel Mercer is?",
+          "arthur": "“I know Daniel Mercer’s name from the register. It lists him in Room 407.”"
+        },
+        {
+          "player": "I checked room 407, but he wasn't there. Do you know where he is?",
+          "arthur": "I’m afraid the register only tells me he was listed in Room 407. I don’t know where he is now."
+        },
+        {
+          "player": "Is there anything you can tell me that might help me find him? His sister reported him as missing.",
+          "arthur": "The register marks him as checked out, though I didn’t process it or see him leave."
+        },
+        {
+          "player": "Since you didn't see him leave, did you happen to see anyone leave recently?",
+          "arthur": "I saw someone come out of the stairway carrying a coat and leave the hotel. I only caught a brief look."
+        },
+        {
+          "player": "do you think it's possible that was Daniel leaving?",
+          "arthur": "It could have been Daniel, but I didn’t see the person’s face clearly enough to identify them."
+        }
+      ],
+      "selection": {
+        "origin": "human-override",
+        "text": "You’re welcome. I hope you find what you’re looking for.",
+        "knowledgeIds": [],
+        "leadIds": [],
+        "validation": "developer-override-untrusted",
+        "reviewStatus": "human-override",
+        "reviewedExampleId": null,
+        "humanReviewKey": "42609b4f-8d7a-4e11-9b5e-3c1778af911c:B"
+      },
+      "selectedTrust": {
+        "id": "42609b4f-8d7a-4e11-9b5e-3c1778af911c",
+        "question": "Thank you for your time.",
+        "focusId": null,
+        "status": "untrusted-or-stale-selection",
+        "source": null,
+        "verifiedIds": [],
+        "claimedIds": []
+      },
+      "arms": {
+        "B": {
+          "rawPlan": {
+            "contractVersion": 3,
+            "meaning": "Offer a courteous closing; no factual answer or lead is needed.",
+            "questionKind": "social",
+            "contextReferences": [],
+            "knowledgeIds": [],
+            "subjectId": "",
+            "focusId": "",
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "You’re welcome. I hope you find what you’re looking for."
+          },
+          "status": "rejected",
+          "reason": "Malformed hybrid proposal."
+        },
+        "C": {
+          "rawPlan": {
+            "contractVersion": 3,
+            "meaning": "The player is politely ending the exchange.",
+            "questionKind": "social",
+            "contextReferences": [],
+            "knowledgeIds": [],
+            "subjectId": "",
+            "focusId": "",
+            "responseAct": "answer",
+            "leadIds": [],
+            "response": "You’re welcome. I hope you find him."
+          },
+          "status": "rejected",
+          "reason": "Malformed hybrid proposal."
+        }
+      }
+    }
+  ]
+}

@@ -152,5 +152,5 @@ test('transient transcript is bounded and authored testimony is idempotent', asy
     const session = open();
     for (let i = 0; i < 50; i++) await session.submitMessage('What did you see last night?');
     assert.equal(session.getSnapshot().conversation.history.length, MAX_HISTORY_LINES);
-    assert.deepEqual(session.getSnapshot().entries.map(entry => entry.id), ['receptionist-account']);
+    assert.deepEqual(session.getSnapshot().entries.map(entry => entry.id), ['receptionist-midnight-account-v3']);
 });

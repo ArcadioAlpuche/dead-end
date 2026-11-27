@@ -15,7 +15,7 @@ export type ConversationRoute =
         | 'person-about' | 'person-acquaintance' | 'person-sighting' | 'person-departure' | 'person-whereabouts'
         | 'person-clothing' | 'person-face' | 'person-identity' | 'person-identity-inquiry' | 'person-about-context' | 'person-speech'
         | 'place-occupant' | 'place-where' | 'sighting-when' | 'sighting-where' | 'event-next'
-        | 'checkout-when' | 'checkout-sure' }
+        | 'checkout-when' | 'checkout-sure' | 'checkout-witness' | 'checkout-handler' | 'observation-gap' | 'visitor-pace' }
     | { readonly kind: 'player-disclosure'; readonly facts: readonly KaneFactId[] }
     | { readonly kind: 'action'; readonly request: ActionRequest }
     | { readonly kind: 'fallback'; readonly category: FallbackCategory }
@@ -43,7 +43,7 @@ const playerDisclosures = new Map<string, readonly KaneFactId[]>([
 const ordinary = new Map<string, ConversationTopic>();
 for (const [topic, phrases] of Object.entries({
     general: ['hello', 'hello again', 'good evening', 'thank you', 'thanks', 'good morning'],
-    account: ['what did you see last night', 'what did you see', 'tell me about last night', 'what can you tell me about last night',
+    account: ['what did you see last night', 'what did you see', 'what did you see around midnight', 'tell me about last night', 'what can you tell me about last night',
         'what happened around midnight', 'did you see anyone last night', 'did anyone come down last night',
         'who came downstairs around midnight', 'what did you notice last night'],
     room: ['tell me about room 407', 'what can you tell me about room 407', 'what about room 407', 'where is room 407', 'where are the stairs',
@@ -67,6 +67,7 @@ const authoredQuestions: readonly { pattern: RegExp; topic: ConversationTopic }[
     { pattern: /^did you (?:see|notice) (?:anything unusual|anything strange|something unusual|something strange) (?:last night|around midnight)$/, topic: 'account' },
     { pattern: /^was there anything (?:unusual|strange) (?:last night|around midnight)$/, topic: 'account' },
     { pattern: /^(?:what can you tell me|what do you know) about (?:room )?407$/, topic: 'room' },
+    { pattern: /^you (?:mentioned|said you saw) someone (?:coming down|come down|emerging from) the (?:stairs|stairway)(?:\. (?:tell me about that|what did you see))?$/, topic: 'account' },
 ];
 const contextualQuestions = [
     { pattern: /^do you know where (?:he|she|they|that person) went$/, context: 'account', intent: 'where-seen-person-went' },
@@ -134,6 +135,18 @@ function resolveReferent(context: ConversationContext, kind: 'person' | 'place')
 function routeContextualQuestion(text: string, context: ConversationContext): ConversationRoute | null {
     const followUp = (intent: Extract<ConversationRoute, { kind: 'ordinary' }>['intent']): ConversationRoute =>
         ({ kind: 'ordinary', topic: 'follow-up', intent });
+    if ((context.topicId === 'checkout' || context.topicId === 'checkout-detail')
+        && context.replyReferents.some(item => item.id === 'daniel-mercer')) {
+        if (/^(?:do you know )?who (?:processed|handled) it$/.test(text)) return followUp('checkout-handler');
+        if (/^did you (?:personally )?see him (?:leave|depart)(?: the hotel)?$/.test(text)) return followUp('checkout-witness');
+    }
+    if (context.topicId === 'account' && context.focus === 'sighting'
+        && context.replyReferents.some(item => item.id === 'bellweather-midnight-visitor')) {
+        if (/^why (?:didn't|did not) you get a better look(?: at (?:them|the person))?$/.test(text))
+            return followUp('observation-gap');
+        if (/^did (?:they|that person) seem (?:nervous|hurried|in a hurry)$/.test(text))
+            return followUp('visitor-pace');
+    }
     const person = /^(?:what was (?:he|she|they) wearing|did you see (?:his|her|their) face|what about (?:him|her|them)|what did (?:he|she|they) say|do you know where (?:he|she|they|that person) went)$/.test(text);
     if (person) {
         const referent = resolveReferent(context, 'person');
@@ -197,6 +210,27 @@ export function routeConversationInput(text: string, recipientId: string, disclo
     const contextual = contextualQuestions.find(question => question.context === activeTopic && question.pattern.test(casual));
     if (contextual) return { kind: 'ordinary', topic: 'follow-up', intent: contextual.intent };
     if (profile?.npcId === recipientId) {
+        if (profile.npcId === 'receptionist') {
+            if (/^(?:did|has|was) (?:daniel(?: mercer)?|mercer) (?:check ?out|checked out)$/.test(casual)
+                || /^did daniel(?: mercer)? leave(?: the hotel)?$/.test(casual))
+                return { kind: 'ordinary', topic: 'checkout' };
+            if (/^did you see daniel(?: mercer)? leave(?: the hotel)?$/.test(casual)
+                || /^did you see (?:him|daniel) leave(?: the hotel)?$/.test(casual)
+                    && context?.topicId === 'checkout'
+                    && context.replyReferents.some(item => item.id === 'daniel-mercer'))
+                return { kind: 'ordinary', topic: 'checkout', intent: 'checkout-witness' };
+            const danielCheckout = /\bdaniel(?: mercer)?(?:'s|s)? checkout\b/.test(casual);
+            const checkoutContext = (context?.topicId === 'checkout' || context?.topicId === 'checkout-detail')
+                && context.replyReferents.some(item => item.id === 'daniel-mercer');
+            if (/\b(?:register|entry)\b/.test(casual)
+                && /\b(?:what|which|any|a|the|say|show|record|give)\b/.test(casual)
+                && /\btime\b/.test(casual)
+                && /\b(?:check ?out|checked out|checkout)\b/.test(casual)
+                && (danielCheckout || checkoutContext))
+                return { kind: 'ordinary', topic: 'checkout', intent: 'checkout-when' };
+            if (/^(?:was there anything (?:unusual|odd|irregular) about (?:his|daniel(?: mercer)?(?:'s)?) checkout|what was missing from (?:the|daniel(?: mercer)?(?:'s)?) (?:checkout )?(?:record|entry)|who handled (?:the|daniel(?: mercer)?(?:'s)?) checkout)$/.test(casual)
+                && (danielCheckout || checkoutContext)) return { kind: 'ordinary', topic: 'checkout-detail' };
+        }
         const question = matchSubjectQuestion(casual, profile);
         if (question) return question.route;
     }

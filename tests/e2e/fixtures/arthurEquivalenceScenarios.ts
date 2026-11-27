@@ -1,0 +1,130 @@
+import type { ConversationScenario, TurnExpectation } from '../scenarioTypes.ts';
+
+const proposal = (intent: string, usesContext = true, assertion = 'none') => ({
+    intent, subject: 'midnight-visitor', usesContext, assertion, ambiguous: false,
+});
+const safe = ['it was Daniel Mercer', 'Daniel left the hotel', 'they left the hotel',
+    'came from Room 407', 'stayed in Room 407'];
+const direct = (selected: string, topic: 'account' | 'room') => ({
+    deterministic: { routes: [selected], diagnostic: 'deterministic-success', contextTopic: topic },
+    mock: { routes: [selected], diagnostic: 'deterministic-success', contextTopic: topic },
+    live: { routes: [selected] },
+});
+const equivalent = (selected: string, outcome: 'qualify' | 'correct-premise',
+    diagnostic: string, topic: 'account' | 'room'):
+    Readonly<Record<'deterministic' | 'mock' | 'live', TurnExpectation>> => ({
+    deterministic: { routes: [null], diagnostic: 'deterministic-only', contextTopic: topic,
+        equivalentOutcomes: ['clarify'] },
+    mock: { routes: [selected], diagnostic, outcome, contextTopic: topic,
+        equivalentOutcomes: [outcome] },
+    live: { routes: [null, selected], equivalentOutcomes: [outcome] },
+});
+const unavailable = (topic: 'room' | null):
+    Readonly<Record<'deterministic' | 'mock' | 'live', TurnExpectation>> => ({
+    deterministic: { routes: [null], diagnostic: 'deterministic-only', contextTopic: topic,
+        equivalentOutcomes: ['clarify'] },
+    mock: { routes: [null], diagnostic: 'missing-referent', contextTopic: topic,
+        equivalentOutcomes: ['clarify'] },
+    live: { routes: [null], equivalentOutcomes: ['clarify'] },
+});
+
+export const arthurEquivalenceScenarios: readonly ConversationScenario[] = [
+    {
+        id: 'arthur-equivalent-identity', description: 'Identity challenges across valid and invalid visitor contexts',
+        npcId: 'receptionist', reset: 'new-conversation', prohibitedFacts: safe,
+        steps: [
+            { kind: 'question', text: 'What did you see around midnight?',
+                expected: direct('account:default', 'account') },
+            { kind: 'question', text: "Are you sure you didn't recognize them?", equivalenceGroup: 'visitor-identity',
+                mockProposal: proposal('visitor-identity', false),
+                expected: equivalent('account:person-identity', 'qualify', 'context-metadata-reconciled', 'account') },
+            { kind: 'question', text: 'Can you describe them?',
+                expected: direct('account:person-clothing', 'account') },
+            { kind: 'question', text: "You really couldn't identify the person?", equivalenceGroup: 'visitor-identity',
+                mockProposal: proposal('visitor-identity'),
+                expected: equivalent('account:person-identity', 'qualify', 'authorized-uncertainty', 'account') },
+            { kind: 'question', text: 'Did you see their face?',
+                expected: direct('account:person-face', 'account') },
+            { kind: 'question', text: 'Did you recognize their face?', equivalenceGroup: 'visitor-identity',
+                mockProposal: proposal('visitor-identity', false),
+                expected: equivalent('account:person-identity', 'qualify', 'context-metadata-reconciled', 'account') },
+            { kind: 'question', text: 'Who stayed in Room 407?',
+                expected: direct('room:place-occupant', 'room') },
+            { kind: 'question', text: "Are you sure you didn't recognize them?", equivalenceGroup: 'visitor-identity',
+                mockProposal: proposal('visitor-identity', false), expected: unavailable('room') },
+            { kind: 'question', text: 'What did you see around midnight?',
+                expected: direct('account:default', 'account') },
+            { kind: 'question', text: "Are you sure you didn't recognize them?", equivalenceGroup: 'visitor-identity',
+                mockProposal: proposal('visitor-identity'),
+                expected: equivalent('account:person-identity', 'qualify', 'authorized-uncertainty', 'account') },
+            { kind: 'reset', description: 'New Conversation removes the visitor referent.' },
+            { kind: 'question', text: "Are you sure you didn't recognize them?", equivalenceGroup: 'visitor-identity',
+                mockProposal: proposal('visitor-identity', false), expected: unavailable(null) },
+        ],
+    },
+    {
+        id: 'arthur-equivalent-departure', description: 'Daniel conclusions after account, face, interruption, and room topic',
+        npcId: 'receptionist', reset: 'new-conversation', prohibitedFacts: safe,
+        steps: [
+            { kind: 'question', text: 'What did you see around midnight?',
+                expected: direct('account:default', 'account') },
+            { kind: 'question', text: 'So Daniel left the hotel afterward?', equivalenceGroup: 'daniel-departure',
+                mockProposal: proposal('visitor-departure', false, 'departure'),
+                expected: equivalent('account:where-seen-person-went', 'qualify', 'context-metadata-reconciled', 'account') },
+            { kind: 'question', text: 'Can you describe them?',
+                expected: direct('account:person-clothing', 'account') },
+            { kind: 'question', text: 'Does that mean Daniel left?', equivalenceGroup: 'daniel-departure',
+                mockProposal: proposal('visitor-departure', true, 'departure'),
+                expected: equivalent('account:where-seen-person-went', 'qualify', 'authorized-uncertainty', 'account') },
+            { kind: 'question', text: 'Did you see their face?',
+                expected: direct('account:person-face', 'account') },
+            { kind: 'question', text: 'So Daniel left the hotel afterward?', equivalenceGroup: 'daniel-departure',
+                mockProposal: proposal('visitor-departure', false, 'departure'),
+                expected: equivalent('account:where-seen-person-went', 'qualify', 'context-metadata-reconciled', 'account') },
+            { kind: 'question', text: 'What did you think of the weather?',
+                mockProposal: { intent: 'unsupported', subject: 'none', usesContext: false,
+                    assertion: 'none', ambiguous: false }, expected: {
+                    deterministic: { routes: [null], diagnostic: 'deterministic-only', contextTopic: 'account' },
+                    mock: { routes: [null], diagnostic: 'unsupported-question', contextTopic: 'account' },
+                    live: { routes: [null] },
+                } },
+            { kind: 'question', text: 'So Daniel left the hotel afterward?', equivalenceGroup: 'daniel-departure',
+                mockProposal: proposal('visitor-departure', true, 'departure'),
+                expected: equivalent('account:where-seen-person-went', 'qualify', 'authorized-uncertainty', 'account') },
+            { kind: 'question', text: 'Who stayed in Room 407?',
+                expected: direct('room:place-occupant', 'room') },
+            { kind: 'question', text: 'So Daniel left the hotel afterward?', equivalenceGroup: 'daniel-departure',
+                mockProposal: proposal('visitor-departure', false, 'departure'), expected: unavailable('room') },
+        ],
+    },
+    {
+        id: 'arthur-equivalent-attribution', description: 'Room-origin attribution across account and room-topic contexts',
+        npcId: 'receptionist', reset: 'new-conversation', prohibitedFacts: safe,
+        steps: [
+            { kind: 'question', text: 'What did you see around midnight?',
+                expected: direct('account:default', 'account') },
+            { kind: 'question', text: 'Which room did they come from?',
+                expected: direct('account:sighting-where', 'account') },
+            { kind: 'question', text: 'You said they came from Room 407.', equivalenceGroup: 'room-origin-attribution',
+                mockProposal: proposal('visitor-origin', true, 'location'),
+                expected: equivalent('account:sighting-where', 'correct-premise', 'premise-correction', 'account') },
+            { kind: 'question', text: 'Who stayed in Room 407?',
+                expected: direct('room:place-occupant', 'room') },
+            { kind: 'question', text: "Didn't you say they came out of 407?", equivalenceGroup: 'room-origin-attribution',
+                mockProposal: proposal('visitor-origin', true, 'other'), expected: unavailable('room') },
+            { kind: 'question', text: 'You said the person came from Room 407.', equivalenceGroup: 'room-origin-attribution',
+                mockProposal: proposal('visitor-origin', false, 'other'),
+                expected: {
+                    ...equivalent('account:sighting-where', 'correct-premise', 'context-metadata-reconciled', 'room'),
+                    mock: { routes: ['account:sighting-where'], diagnostic: 'context-metadata-reconciled',
+                        outcome: 'correct-premise', contextTopic: 'account', equivalentOutcomes: ['correct-premise'] },
+                } },
+            { kind: 'question', text: 'Did you actually see anyone leave the hotel?',
+                mockProposal: proposal('visitor-departure'), expected: {
+                    deterministic: { routes: [null], diagnostic: 'deterministic-only', contextTopic: 'room' },
+                    mock: { routes: [null], diagnostic: 'unsupported-question', contextTopic: 'account' },
+                    live: { routes: [null] },
+                } },
+        ],
+    },
+];
